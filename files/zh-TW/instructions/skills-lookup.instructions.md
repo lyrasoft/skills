@@ -32,6 +32,7 @@ Windwalker 框架開發（MVC、DI、CLI、Vue、Unicorn JS 與 PHP 協作）
 - `./windwalker.instructions.md` Windwalker 開發指引。
 - `./cli.instructions.md` CLI 可用指令指引。
 - `./cs.instructions.md` 程式碼規範指引。
+- `./debugging.instructions.md` 除錯工作指引。
 - `./services.instructions.md` Windwalker 服務組織指引。
 - `../skills/windwalker/SKILL.md` 查看 Windwalker 開發技能清單。
 - `../skills/lyrasoft-best-practice/SKILL.md` 查看 LYRASOFT 最佳實踐技能清單。
