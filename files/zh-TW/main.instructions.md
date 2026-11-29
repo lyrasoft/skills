@@ -42,3 +42,7 @@
 - 若不確定要看哪個 docs，先讀 `docs/index.md`，再依主題定位到需要的長文件。
 
 這些段落需保持簡短、可擴充，方便未來新增新的 docs 分類而不必重寫整份指引。
+
+## Skills 搜索
+
+@instructions/skills-lookup.instructions.md

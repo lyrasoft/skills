@@ -42,3 +42,7 @@ See `instructions/architecture.instructions.md`
 - If unsure which document to read, start with `docs/index.md`, then locate only the relevant long-form document for the topic.
 
 Keep these sections concise and extensible so new documentation categories can be added without rewriting the whole file.
+
+## Skills lookup
+
+@instructions/skills-lookup.instructions.md
