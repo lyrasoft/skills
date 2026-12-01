@@ -8,6 +8,14 @@ This file provides in-repository agent guidance, including operating rules and c
 
 <!-- You can fill here -->
 
+## Project environment
+
+- PHP 8.4 up (see the `platform` setting in `composer.json`)
+- Node 24 up
+- Windwalker 4.2
+
+<!-- Add more details if needed -->
+
 ## Project structure
 
 See `instructions/architecture.instructions.md`

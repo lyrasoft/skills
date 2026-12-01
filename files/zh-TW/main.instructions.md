@@ -8,6 +8,14 @@
 
 <!-- 可在此填寫 -->
 
+## 專案環境
+
+- PHP 8.4 up (依 `composer.json` 內的 `platform` 設定為準)
+- Node 24 up
+- Windwalker 4.2
+
+<!-- 可額外補充 -->
+
 ## 專案結構
 
 請見 `instructions/architecture.instructions.md`

@@ -45,4 +45,4 @@ Before starting any work, build a deep understanding of the relevant project con
 
 ## Verification
 
-- Code must comply with LYRASOFT quality standards: `../skills/lyrasoft-best-practice/references/cs/code-quality.md`.
+- Code must comply with LYRASOFT quality standards. Follow `../prompts/quality-fix.prompt.md` strictly.

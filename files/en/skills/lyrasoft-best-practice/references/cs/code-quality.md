@@ -70,6 +70,20 @@ $barService = $this->app->retrieve(BarService::class);
 $bar = $barService->getBar($bar);
 ```
 
+## Avoid nested ternary operators
+
+```php
+// Bad
+$foo = $bar ? ($baz ? 'foo' : 'bar') : 'baz';
+
+// Good
+if ($bar) {
+    $foo = $baz ? 'foo' : 'bar';
+} else {
+    $foo = 'baz';
+}
+```
+
 ## Find the Windwalker standard approach for each feature
 
 For example, file writing:

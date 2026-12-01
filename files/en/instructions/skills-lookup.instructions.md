@@ -64,7 +64,7 @@ For modifying Windwalker Components / Core / Unicorn / Luna packages, or develop
 
 ## Working in a git worktree
 
-- `./worktree.instructions.md` Worktree mode guidance (naming, committing every change, squash merge, vendor link).
+- `./worktree.instructions.md` Worktree mode guidance (naming, committing every change, merge, vendor link).
 
 ## Creating or editing instructions / skills / docs
 
