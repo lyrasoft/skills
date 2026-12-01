@@ -32,6 +32,7 @@ Windwalker 框架開發（MVC、DI、CLI、Vue、Unicorn JS 與 PHP 協作）
 - `./windwalker.instructions.md` Windwalker 開發指引。
 - `./cli.instructions.md` CLI 可用指令指引。
 - `./cs.instructions.md` 程式碼規範指引。
+- `./debugging.instructions.md` 除錯工作指引。
 - `./services.instructions.md` Windwalker 服務組織指引。
 - `../skills/windwalker/SKILL.md` 查看 Windwalker 開發技能清單。
 - `../skills/lyrasoft-best-practice/SKILL.md` 查看 LYRASOFT 最佳實踐技能清單。
@@ -60,6 +61,10 @@ Windwalker 內進行前端 js 開發或者 HTML / Blade / CSS / SCSS / Vue 套�
 
 - `./architecture.instructions.md` 整體專案架構指引。
 - `../skills/lyrasoft-best-practice/references/packages/lyrasoft-package-develoment.md` LYRASOFT 套件開發指引。
+
+## 使用 git worktree 執行任務時
+
+- `./worktree.instructions.md` Worktree 模式指引（命名、每次變更提交、squash 合併、vendor 連結）。
 
 ## 建立或編輯 instructions / skills / docs 時
 

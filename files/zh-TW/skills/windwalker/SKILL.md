@@ -39,6 +39,8 @@ description: Windwalker 框架的技能，提供 Windwalker 專案開發相關�
 - 應用開發 `references/development-app/`
   - 建立 MVC 模組的產生器指令與注意事項: `references/development-app/mvc-generation.md`
   - Vue 元件、掛載與外掛設定: `references/development-app/vue-development.md`
+- 除錯
+  - 應用內建除錯工具與 MCP 工具: `references/debug/debugging.md`
 - 核心開發 `references/development-core/`
   - Package 開發與編輯: `references/development-core/package-development.md`
 - 測試

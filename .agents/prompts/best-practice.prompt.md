@@ -1,8 +1,8 @@
 ---
-agent: ''
+agent: 'master-writer'
 ---
 
-可以開 sub-agent 執行，主 agent 審查結果。
+可以開至少一個 sub-agent 執行，主 agent 審查結果。
 
 ## 指令
 

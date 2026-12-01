@@ -32,6 +32,7 @@ For Windwalker framework development (MVC, DI, CLI, Vue, and Unicorn JS / PHP co
 - `./windwalker.instructions.md` Windwalker development guidance.
 - `./cli.instructions.md` Available CLI commands.
 - `./cs.instructions.md` Code style guidance.
+- `./debugging.instructions.md` Debugging work guidance.
 - `./services.instructions.md` Windwalker service organization guidance.
 - `../skills/windwalker/SKILL.md` See the list of Windwalker development skills.
 - `../skills/lyrasoft-best-practice/SKILL.md` See the list of LYRASOFT best-practice skills.
@@ -60,6 +61,10 @@ For modifying Windwalker Components / Core / Unicorn / Luna packages, or develop
 
 - `./architecture.instructions.md` Overall project architecture guidance.
 - `../skills/lyrasoft-best-practice/references/packages/lyrasoft-package-develoment.md` LYRASOFT package development guidance.
+
+## Working in a git worktree
+
+- `./worktree.instructions.md` Worktree mode guidance (naming, committing every change, squash merge, vendor link).
 
 ## Creating or editing instructions / skills / docs
 
