@@ -2,6 +2,8 @@
 agent: ''
 ---
 
+可以開 sub-agent 執行，主 agent 審查結果。
+
 ## 指令
 
 開始前，閱讀 `../instructions/instruction.instructions.md` 內的規範，理解正確的文件結構、命名規則與連結方式。

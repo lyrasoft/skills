@@ -47,10 +47,11 @@
 ## Form Fields
 
 <!-- agent: 盡量條列且結構化格式，讓 User 可以修改 -->
+<!-- agent: Field 指示通常呈現成 Field class name，不存在的 Field 可能需要自訂，無法決定或規模太龐大時詢問 User 意見 -->
 
 只列出手動指定的，其他欄位由產生器自動生成。
 
-- type: `FlowerTypeField` -> FlowerType enum
+- type: `ListField` -> FlowerType enum
 - prefix: `FlowerPrefixField`
 - details: `RepeatableField`，可新增多個 `FlowerDetail`，每個 `FlowerDetail` 有：
   - title: `TextField`
