@@ -6,7 +6,7 @@ This file provides in-repository agent guidance, including operating rules and c
 
 ## Project overview
 
-See `../AGENTS.md`
+<!-- You can fill here -->
 
 ## Project structure
 

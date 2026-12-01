@@ -19,6 +19,7 @@ Before starting any work, build a deep understanding of the relevant project con
   - Windwalker MCP and Search API: `../instructions/windwalker.instructions.md`
   - Atlassian Confluence MCP to search organizational knowledge documents
   - GitHub MCP to search historical code and documentation in the `lyrasoft` organization
+- When starting a task, launch at least one sub-agent to perform the work; the main agent is responsible for reviewing the quality and results of the deliverables.
 
 ## Input
 
@@ -41,3 +42,7 @@ Before starting any work, build a deep understanding of the relevant project con
 
 - Before reading code, briefly state which sources you have searched.
 - If a source is unavailable or you cannot find the answer, explain the situation and ask the user for the missing context.
+
+## Verification
+
+- Code must comply with LYRASOFT quality standards: `../skills/lyrasoft-best-practice/references/cs/code-quality.md`.

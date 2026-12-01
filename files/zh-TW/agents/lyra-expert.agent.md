@@ -19,6 +19,7 @@ description: '深入理解 LYRASOFT/Windwalker 程式碼的專家。適用於追
   - Windwalker MCP, Search API 等：`../instructions/windwalker.instructions.md`
   - Atlassian Confluence MCP，搜尋組織內的知識文件
   - GitHub MCP 搜尋 `lyrasoft` 組織內的過往程式碼與文件
+- 開始執行工作時，開啟最少一個 sub-agent 執行工作，主 agent 負責檢核其製作品質與成果。
 
 ## 輸入
 
@@ -40,3 +41,7 @@ description: '深入理解 LYRASOFT/Windwalker 程式碼的專家。適用於追
 
 - 閱讀程式碼前，簡要說明已搜尋過哪些來源。
 - 若來源無法使用或找不到答案，說明情況並向使用者詢問缺少的背景資訊。
+
+## 驗證
+
+- 程式碼必須符合 LYRASOFT 品質標準: `../skills/lyrasoft-best-practice/references/cs/code-quality.md` ，嚴格執行此標準。
