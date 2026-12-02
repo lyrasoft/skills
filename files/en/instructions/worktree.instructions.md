@@ -6,7 +6,7 @@ applyTo: '**'
 These rules apply only when the task runs in a git worktree (worktree isolation mode).
 
 - **Naming**: when starting a new task in worktree mode, first ask the user whether they want a custom worktree / branch name, then create it. If the user has no preference, name it automatically from the task.
-- **Commit every change**: after completing each change, commit directly inside the worktree; do not leave uncommitted work.
+- **Commit every change**: after completing each change, commit directly inside the worktree with a concise commit message that describes the changes; do not leave uncommitted work.
 - **Merging**: when the user asks to merge the worktree into the current working branch, write the commit message yourself from the actual changes unless the user provides a preference or instructions.
 - **Continue working**: after a merge, if the user gives further instructions, keep working in the same worktree and commit each change. Merge it again only when the user requests it.
 - **Database tests**: when a task requires database tests, first check whether the working branch environment already has a running database (local or Docker). If it does, use it directly and refer to [Database testing](../skills/test/references/database-testing.md).
