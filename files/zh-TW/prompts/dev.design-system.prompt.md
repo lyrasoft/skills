@@ -9,7 +9,7 @@ description: "建立 Design System 初始頁面，並依照 Figma 設計稿建�
 
 ## 準備
 
-- 開始前，優先讀取切版總指引 `../instructions/design-to-code.instructions.md`
+- 開始前，優先讀取切版總指引: `../instructions/design-to-code.instructions.md`
 
 ## 工作流程
 

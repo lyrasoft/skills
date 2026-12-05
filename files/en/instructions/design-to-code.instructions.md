@@ -15,6 +15,12 @@ Read these documents first:
   - The top navigation menu is usually at `resources/menu/front/mainmenu.menu.php`.
   - See the menu documentation: <https://windwalker.io/documentation/luna/systems/menu/static-menus.html#loading-from-files>
 
+### Icons and images
+
+- We have a Font Awesome Pro license. Prefer the v6 CSS class approach, use icon classes that match the Figma design, and apply the specified size and color.
+- If the design uses a custom icon or there is not enough information to find a suitable Font Awesome icon, try converting it to SVG and placing it in an appropriate location.
+- See `fontAwesomeScript` in `FrontMiddleware|AdminMiddleware` for the included CSS class set.
+
 ### Figma layout implementation
 
 If the `figma-design-to-code` skill is not installed in the project, ask the user to install it or, with the user's consent, install it with:

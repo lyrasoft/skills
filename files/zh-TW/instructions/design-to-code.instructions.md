@@ -15,6 +15,12 @@
   - 頂部導航選單通常位在: `resources/menu/front/mainmenu.menu.php`
   - 選單編寫文件請見: <https://windwalker.io/documentation/luna/systems/menu/static-menus.html#loading-from-files> 
 
+### Icons 與圖片
+
+- 我們有 FontAwesome Pro 授權，通常優先採用 v6 CSS class 引入方式，請根據 figma 設計稿使用對應的 icon class，並依照 figma 設計稿的尺寸與顏色套用。
+- 若設計稿使用了自訂 icon，或資訊不足以找到 FontAwesome icon，則嘗試將 icon 轉成 SVG，並放置在合適的位置。
+- 引入的 CSS class set 請見 `FrontMiddleware|AdminMiddleware` 的 `fontAwesomeScript`
+
 ### Figma 切版相關
 
 如果專案內尚未安裝 figma-design-to-code skill，可以請使用者安裝，或是在使用者同意下自行安裝，指令如下：
