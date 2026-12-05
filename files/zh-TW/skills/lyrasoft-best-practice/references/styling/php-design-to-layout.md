@@ -25,7 +25,6 @@
   - 主要共享 CSS / SCSS 檔案放置在 `/resources/assets/scss` 目錄下，包含元件樣式、版面樣式等。
   - 各 MVC 頁面 CSS / SCSS 檔案放在 `/src/Module/{Stage}/{Subject}/assets/` 目錄下。
   - 靜態頁面沒有自己的 assets 目錄，可以考慮先用 Blade macro 或放在 `/assets/scss/front/page/` 下。
-    - Blade macro 參考 <https://windwalker.io/documentation/framework/frontend/blade-macros.md>
 - Images 檔案
   - Images 檔案放置在 `/resources/assets/images` 目錄下，包含元件圖片、版面圖片等。
   - 依照頁面或 MVC 結構切分子目錄
@@ -40,4 +39,31 @@
 - 可以從專案現有的 `design-system` 頁面取得可用元件資訊，以及 SCSS 檔案中取用共用樣式。
 - 你需要依照設計稿，將頁面切成 Blade 模版檔案，放置在正確位置，並將樣式寫在 SCSS 檔案中。
 - 將圖片抽取出來放置到合適的位置，依照其功能正確命名，不要使用亂數編碼。
-- 可開啟 E2E 測試，確認版面正確符合 Figma 數據。
+
+## 注意事項
+
+### CSS/JS 引入
+
+- 如果有需要全域 js 代碼，請不要寫在 `main.ts` 內，應該要放置到 `resources/assets/src/{front|admin}` 內，並依照需求 import
+- MVC page 本身的 ts 代碼可以放在該 page 的 assets 目錄下。
+- Static page 的 ts 代碼，較短可以考慮放在 Blade macro 內，較長或有重用需求，可以放在 `resources/assets/src/{front|admin}`。
+- 需引入第三方套件的話，可以在該頁面直接用正常 ES import，Vite 會處理編譯問題。並可根據需要補上 `resources/assets/src/types`。 `
+
+### Design System 合規
+
+- 如果 Design System 有提供專屬元件，可優先採用，並依照頁面需求延伸樣式。
+- 非必要不要把 Design System 元件改掉，或全域覆蓋，有疑問時可以詢問使用者。
+- 如果發現明顯是 Design System 的錯誤，請回報給使用者，並等待使用者確認後再進行修改或發送新 Issue。
+- Design System 未覆蓋的樣式或元件，先獨立包在頁面 scope 內編寫，但可詢問使用者是否要加入到 Design System 內建立專屬元件。
+
+## 驗證
+
+- 結束後，請使用 e2e 測試檢查頁面是否有壞掉的版面或不符合設計稿之處。
+- 如果本次工作範疇包含 RWD 或手機版，請同時檢查各版面寬度顯示狀態。
+- 確認樣式正確符合 Design System 規範，並且沒有覆蓋到原有的元件樣式，也正確重用或延伸 Design System 提供的專用元件。
+
+## 參考文件
+
+- Blade Macro: <https://windwalker.io/documentation/framework/frontend/blade-macros.md>
+- Windwalker JS Flow: <https://windwalker.io/documentation/framework/frontend/javascript.md>
+- Unicorn JS Flow: <https://windwalker.io/documentation/unicorn/javascript-frontend/unicorn-js.md>

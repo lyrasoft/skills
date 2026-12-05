@@ -1,5 +1,16 @@
 # Vite 與 Fusion 資產
 
+## CSS/JS/Images 原始檔資產位置
+
+- CSS/JS 原始檔案放置位置
+  - `resources/assets/scss/`：專案共用樣式，分 front / admin 等
+  - `resources/assets/src/`：專案共用 TS，分 front / admin 等，可在 main.ts 或 MVC ts 中用 import `~js/...` 引入
+  - ts 可寫成 composable 樣式引入，例如 `useCustomAlert()`
+- Images 原始檔案放置位置
+  - `resources/assets/images/`：專案共用圖片，分 front / admin 等
+- Fronts 等其他資產皆放置在 `resources/assets/` 下，可用 `~/xxx` 指定路徑。
+- Vite 編譯後的資產輸出位置在 `www/assets/`，可用 `$asset->path('~/xxx')` 取得 URL。
+
 ## Fusion 建置
 
 - 主機的 `vite.config.mts` 透過 `useFusion(() => import('./fusionfile'))` 載入 `fusionfile.ts`。建置的入口、任務、別名與輸出路徑都在 `fusionfile.ts` 中設定。
