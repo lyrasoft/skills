@@ -216,6 +216,10 @@ $special-color: #D18B3B;
 }
 ```
 
+## Class 命名與組織
+
+見 [CSS / SCSS Best Practices：Class 命名與組織](../organizing/css-scss-organizing.md#class-命名與組織)
+
 ## 常見問題
 
 ### 按鈕文字變黑色

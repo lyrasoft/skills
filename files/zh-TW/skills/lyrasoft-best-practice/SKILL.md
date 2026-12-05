@@ -40,6 +40,7 @@ description: LYRASOFT 專案開發最佳實踐，涵蓋 Windwalker ORM、程式�
   - Bootstrap SCSS 客製化與變數覆蓋：`references/styling/bootstrap-scss.md`
   - Bootstrap Dark Mode 最佳實踐：`references/styling/bootstrap-dark-mode.md`
   - Design System 切版標準規範：`references/styling/design-system.md`
+  - PHP / Blade 設計稿轉切版指引：`references/styling/php-design-to-layout.md`
 - 審查（`references/review/`）：
   - PHP 程式碼審查指引：`references/review/review-php.md`
 - 刻意不涵蓋：框架安裝、部署設定與單一專案的私有規則

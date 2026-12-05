@@ -12,6 +12,7 @@ description: "Implement the page layout by turning the Figma design into a Blade
   - `../instructions/assets.instructions.md` Asset and compilation guide
   - `../instructions/cs.instructions.md` Coding standards guide
   - `../instructions/windwalker.instructions.md` Windwalker development guide
+  - `../skills/lyrasoft-best-practice/references/organizing/css-scss-organizing.md` CSS / SCSS organization guide
 - Follow `../skills/lyrasoft-best-practice/references/styling/php-design-to-layout.md` for the layout implementation.
 - Clarify which page and scope the user wants implemented. If the instructions are unclear, ask the user rather than guessing.
 - Before starting, check whether the project has an existing Design System page under `/views/front/page`. If not, ask whether the user can provide one or whether implementation may proceed without it.

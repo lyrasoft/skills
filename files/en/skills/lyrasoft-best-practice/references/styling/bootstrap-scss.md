@@ -216,6 +216,10 @@ $special-color: #D18B3B;
 }
 ```
 
+## Class Naming and Organization
+
+See [CSS / SCSS Best Practices: Class Naming and Organization](../organizing/css-scss-organizing.md#class-naming-and-organization).
+
 ## Common issue
 
 ### Button text turns black

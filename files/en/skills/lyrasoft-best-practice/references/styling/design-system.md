@@ -26,11 +26,12 @@ Adjust component styles to match the Figma Design System, and ensure the followi
 
 ## Cautions
 
-### CSS/JS imports
+### CSS/JS
 
 - If Design System components need new TypeScript scripts or global JavaScript code, do not add them to `main.ts`.
   - For short scripts, embed them in a Blade macro.
   - Place longer scripts under `resources/assets/src/{front|admin}` and import them as needed.
+- For CSS class naming and organization, see [CSS / SCSS Best Practices: Class Naming and Organization](../organizing/css-scss-organizing.md#class-naming-and-organization).
 
 ### Layout and components
 

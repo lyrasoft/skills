@@ -40,6 +40,7 @@ Provide shared development best practices for LYRASOFT projects so developers ca
   - Bootstrap SCSS customization and variable overrides: `references/styling/bootstrap-scss.md`
   - Bootstrap Dark Mode best practices: `references/styling/bootstrap-dark-mode.md`
   - Design System implementation standards: `references/styling/design-system.md`
+  - PHP / Blade design-to-layout guide: `references/styling/php-design-to-layout.md`
 - Review (`references/review/`):
   - PHP code review guidance: `references/review/review-php.md`
 - Deliberately out of scope: framework installation, deployment configuration, and private rules for a single project.

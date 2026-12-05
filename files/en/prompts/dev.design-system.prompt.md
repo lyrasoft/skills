@@ -14,6 +14,7 @@ Create the first required page before implementing any layouts, and define SCSS 
   - `../instructions/assets.instructions.md` Asset and compilation guide
   - `../instructions/cs.instructions.md` Coding standards guide
   - `../instructions/windwalker.instructions.md` Windwalker development guide
+  - `../skills/lyrasoft-best-practice/references/organizing/css-scss-organizing.md` CSS / SCSS organization guide
 - Follow `../skills/lyrasoft-best-practice/references/styling/design-system.md` to create the Design System page and SCSS variables.
 - Use the Figma MCP to inspect the design and create SCSS variables and component styles accordingly.
   - If the specified design does not match the existing Design System or appears to be the wrong page, report this to the user and wait for confirmation before making changes.

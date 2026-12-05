@@ -107,3 +107,21 @@ Example body classes for a frontend page: `stage-front module-front-article view
   }
 }
 ```
+
+## Class Naming and Organization
+
+### Put the adjective last when there are many style variants
+
+For example, use `card-shadow` and `card-rounded` rather than `shadow-card` and `rounded-card`.
+
+### Consider `h-*` classes for additional style controls
+
+For example, use `.card.h-shadow` and `.card.h-rounded` rather than `.card.card-shadow` and `.card.card-rounded`.
+
+### Prefer composition class names
+
+For example, `.btn.btn-article-cta` inherits the existing `.btn` styles, rather than redefining those styles in a standalone `.btn-article-cta` class.
+
+### Prefer extending Bootstrap utilities for global styles
+
+For example, use `.rounded-1|2|3|4|5` and `.shadow-lg|xl|xxl` instead of defining `.h-shadow-xxl` yourself, to avoid duplicate maintenance.

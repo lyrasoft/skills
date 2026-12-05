@@ -26,11 +26,12 @@ Design System 頁面是切版前第一個必要步驟，用以正確規範後續
 
 ## 注意事項
 
-### CSS/JS 引入
+### CSS/JS
 
 - 如果有需要替 Design System 元件新增 ts scripts ，或者元件有需要全域 js 代碼，請不要寫在 `main.ts` 內
   - 較短的話，請使用 Blade macro 內嵌
   - 較長的應該要放置到 `resources/assets/src/{front|admin}` 內，並依照需求 import
+- CSS Class 樣式命名與組織，見 [CSS / SCSS Best Practices：Class 命名與組織](../organizing/css-scss-organizing.md#class-命名與組織)
 
 ### 版面與元件
 

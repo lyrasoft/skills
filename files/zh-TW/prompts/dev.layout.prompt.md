@@ -12,6 +12,7 @@ description: "執行切版工作，將 Figma 設計稿轉換成 Blade 模版。"
   - `../instructions/assets.instructions.md` Asset 與編譯指引
   - `../instructions/cs.instructions.md` 程式碼規範指引
   - `../instructions/windwalker.instructions.md` Windwalker 開發指引
+  - `../skills/lyrasoft-best-practice/references/organizing/css-scss-organizing.md` CSS / SCSS 組織規範指引
 - 依照 `../skills/lyrasoft-best-practice/references/styling/php-design-to-layout.md` 執行切版工作。
 - 確認這次的切版頁面、範疇等，如果指示不夠明確，應詢問使用者，避免自行猜測。
 - 開始執行前，確認專案 `/views/front/page` 有沒有既有的 Design System 頁面，如果沒有，先詢問是否可提供，或者是否在沒有 Design System 的情況下切版。

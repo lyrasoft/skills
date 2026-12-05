@@ -107,3 +107,21 @@ yarn dev # 監聽修改
   }
 }
 ```
+
+## Class 命名與組織
+
+### 樣式 variants 多時，可考慮形容詞在後
+
+例如 `card-shadow`、`card-rounded`，而不是 `shadow-card`、`rounded-card`。
+
+### 附加樣式控制，可考慮用 `h-*`
+
+例如 `.card.h-shadow`、`.card.h-rounded`，而不是 `.card.card-shadow`、`.card.card-rounded`。
+
+### 優先用 composition class names
+
+例如 `.btn.btn-article-cta` 已繼承原本的 btn 。而不是 `.btn-article-cta` 再重寫樣式到上面
+
+### 全域使用的 utilities 可以考慮繼承 BS 而不用自己來
+
+例如 `.rounded-1|2|3|4|5` `.shadow-lg|xl|xxl` 而不用自己寫 `.h-shadow-xxl`，避免重複維護。
