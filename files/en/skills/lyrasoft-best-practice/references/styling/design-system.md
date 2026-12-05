@@ -28,7 +28,9 @@ Adjust component styles to match the Figma Design System, and ensure the followi
 
 ### CSS/JS imports
 
-- If Design System components need new TypeScript scripts or global JavaScript code, do not add them to `main.ts`. Place them under `resources/assets/src/{front|admin}` and import them as needed.
+- If Design System components need new TypeScript scripts or global JavaScript code, do not add them to `main.ts`.
+  - For short scripts, embed them in a Blade macro.
+  - Place longer scripts under `resources/assets/src/{front|admin}` and import them as needed.
 
 ### Layout and components
 
@@ -60,3 +62,11 @@ Good: Inherit and modify additional styles (see the link above); create a separa
   - Changing a component through variables may break other components.
 - When finished, use E2E tests to check for broken components on the page.
 - Confirm that new component styles are complete so unstyled HTML does not show through.
+
+## References
+
+- Blade macros: <https://windwalker.io/documentation/framework/frontend/blade-macros.md>
+- Frontend JavaScript flow: <https://windwalker.io/documentation/framework/frontend/javascript.md>
+- Unicorn JavaScript flow: <https://windwalker.io/documentation/unicorn/javascript-frontend/unicorn-js.md>
+- Bootstrap 5 documentation (Markdown): <https://github.com/twbs/bootstrap/tree/v5.3.9/site/src/content/docs>
+- Full internal documentation index: <https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/>

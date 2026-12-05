@@ -28,7 +28,9 @@ Design System 頁面是切版前第一個必要步驟，用以正確規範後續
 
 ### CSS/JS 引入
 
-- 如果有需要替 Design System 元件新增 ts scripts ，或者元件有需要全域 js 代碼，請不要寫在 `main.ts` 內，應該要放置到 `resources/assets/src/{front|admin}` 內，並依照需求 import
+- 如果有需要替 Design System 元件新增 ts scripts ，或者元件有需要全域 js 代碼，請不要寫在 `main.ts` 內
+  - 較短的話，請使用 Blade macro 內嵌
+  - 較長的應該要放置到 `resources/assets/src/{front|admin}` 內，並依照需求 import
 
 ### 版面與元件
 
@@ -60,3 +62,11 @@ Good: 繼承並修改額外樣式（見上方連結），專屬元件另建新�
   - 藉由變數修改某個元件後，可能造成其他元件壞掉
 - 結束後，請使用 e2e 測試檢查頁面是否有壞掉的元件。
 - 確認新增元件的樣式沒有漏掉造成原始 HTML 樣式露出
+
+## 文件
+
+- Blade Macro: <https://windwalker.io/documentation/framework/frontend/blade-macros.md>
+- Frontend JS Flow: <https://windwalker.io/documentation/framework/frontend/javascript.md>
+- Unicorn JS Flow: <https://windwalker.io/documentation/unicorn/javascript-frontend/unicorn-js.md>
+- Bootstrap 5 Docs (Markdown): <https://github.com/twbs/bootstrap/tree/v5.3.9/site/src/content/docs>
+- 完整內部文件入口: <https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/>
