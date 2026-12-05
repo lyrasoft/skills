@@ -10,7 +10,11 @@
 2. 安全性：輸入驗證、授權檢查、SQL／XSS／注入風險、機敏資訊外洩。
 3. 專案規範：`.github/instructions/` 內的模式（PHP DDD 結構、Nuxt 結構、路由、DTO、enum）。
 4. 測試：新行為有 `tests/` 下的測試；既有測試仍符合變更後的行為。
-5. 風格：PHP 遵循 PSR-12，前端遵循 Airbnb ESLint。
+5. 風格：PHP 遵循 PER-CS，前端遵循 Airbnb ESLint。
+
+## 品質指引
+
+風格與品質指引見 `../cs/php-code-quality.md`
 
 ## PHP 型別反射性
 

@@ -18,9 +18,11 @@
 - Blade 模版檔案
   - 主要共享模版檔案放置在 `/views` 目錄下，包含頁面框架、元件等。
     - 前台版面放在 `/views/global` 下面，包含 body / header / footer / layout 等。
-  - 各 MVC 頁面檔案放在 `/src/Module/{Stage}/{Subject}/views` 目錄下，但初期切版不放這裡。
+  - 各 MVC 頁面檔案放在 `/src/Module/{Stage}/{Subject}/views` 目錄下，但初期切版 MVC 未建立時不放這裡。
   - 靜態頁面放在 `/views/front/page/{aaa/bbb}` 下，對應網址會是 `page/{aaa/bbb}` 。
-    - `/views/front/page/theme/` 是受到保護的目錄，要啟用 `dev.php/` 才看的到，通常用於初期切版檔案放置。
+    - `/views/front/page/theme/` 是受到保護的目錄，要啟用 `dev.php/` 才看的到，通常用於 MVC 尚未建立時的初期切版檔案放置。
+  - Home 本身一開始就有 Home MVC，所以初次切版就直接放 MVC 內即可。
+  - 若使用者指示初期切版，但偵測到有對應 MVC 已存在，請詢問使用者放置位置。
 - CSS / SCSS 檔案
   - 主要共享 CSS / SCSS 檔案放置在 `/resources/assets/scss` 目錄下，包含元件樣式、版面樣式等。
   - 各 MVC 頁面 CSS / SCSS 檔案放在 `/src/Module/{Stage}/{Subject}/assets/` 目錄下。

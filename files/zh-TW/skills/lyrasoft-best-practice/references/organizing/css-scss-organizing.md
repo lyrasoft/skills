@@ -75,15 +75,50 @@ yarn dev # 監聽修改
 這是一個前台頁面可能的 Body class 範例: `stage-front module-front-article view-article-list layout-article-list h-no-transition env-env`
 
 - View Body class 規則見: <https://windwalker.io/documentation/framework/core-concepts/views/views.md#body-classes>
+- 所有頁面的 scss 並不會自動包覆 body class，請自行在該檔案內包覆。
+  - MVC 內的 `assets/xxx.scss` 通常會有自動產生的 `.view-xxx` 包覆。
 - Body class 不可當做 BEM block，否則將無法跨頁共用
   - MVC View 通常用 `.view-*` class 包覆
-  - 靜態 page 通常用 `.view-page .layout-*` class 包覆
+  - 靜態 page 或首次切版放至於 page 內時，用 `.view-page.layout-*` class 包覆
+
+包覆方式
+
+```scss
+.view-home {
+  // Banner
+  .l-banner {
+    &--style1 {
+      background: $primary;
+    }
+    
+    &__title {
+      // ...
+    }
+  }
+  
+  // Sections
+  .l-section {
+    // Shared style
+    margin: 3rem 0;
+    
+    &__title {
+      // ...
+    }
+  }
+  
+  .l-section--features {
+    // Per-section style
+  }
+}
+```
+
+Bad/Good 範例
 
 ```scss
 // Bad: 頁面 class 感染整頁，內部 BEM element 無法跨頁共用
 .view-article {
-  padding: 3rem;
-  &__header {}
+  padding: 3rem; // <-- 不要加樣式在頂層包覆上
+  &__header {} // <-- 不要把頂層包覆當成 BEM block
   &__title {}
 }
 
