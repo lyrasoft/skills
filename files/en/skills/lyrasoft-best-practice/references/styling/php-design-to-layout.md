@@ -25,7 +25,6 @@ For Windwalker projects:
   - Shared CSS / SCSS files, including component and layout styles, are under `/resources/assets/scss`.
   - MVC page CSS / SCSS files are under `/src/Module/{Stage}/{Subject}/assets/`.
   - Static pages do not have their own assets directory. Consider using a Blade macro or placing styles under `/assets/scss/front/page/`.
-    - See the Blade macro documentation: <https://windwalker.io/documentation/framework/frontend/blade-macros.md>
 - Images
   - Store image files, including component and layout images, under `/resources/assets/images`.
   - Organize them into subdirectories by page or MVC structure:
@@ -40,4 +39,31 @@ For Windwalker projects:
 - Use the project's existing `design-system` page to identify available components and shared styles in its SCSS files.
 - Implement the page from the design as a Blade template in the correct location, and write its styles in an SCSS file.
 - Extract images into suitable locations and give them descriptive names; do not use random codes.
-- You may run E2E tests to confirm the layout matches the Figma specifications.
+
+## Cautions
+
+### CSS/JS imports
+
+- Do not put global JavaScript code in `main.ts`; place it under `resources/assets/src/{front|admin}` and import it as needed.
+- TypeScript for an MVC page can go in that page's `assets` directory.
+- For a static page, short TypeScript snippets can go in a Blade macro; longer code or code that needs reuse can go under `resources/assets/src/{front|admin}`.
+- Import third-party packages normally in the page; Vite will handle compilation. Add types under `resources/assets/src/types` as needed.
+
+### Design System compliance
+
+- Prefer dedicated components provided by the Design System, and extend their styles to meet page requirements.
+- Avoid changing Design System components or overriding them globally unless necessary. Ask the user if unsure.
+- If you find an obvious Design System issue, report it to the user and wait for confirmation before making changes or filing an issue.
+- For styles or components not covered by the Design System, first implement them within the page scope. Ask the user whether they should be added to the Design System as dedicated components.
+
+## Validation
+
+- After implementation, run E2E tests to check for broken layouts or deviations from the design.
+- If the task includes responsive or mobile layouts, check the page at the relevant viewport widths.
+- Confirm that styles follow the Design System, do not override existing component styles, and reuse or extend its dedicated components correctly.
+
+## References
+
+- Blade macros: <https://windwalker.io/documentation/framework/frontend/blade-macros.md>
+- Windwalker JavaScript flow: <https://windwalker.io/documentation/framework/frontend/javascript.md>
+- Unicorn JavaScript flow: <https://windwalker.io/documentation/unicorn/javascript-frontend/unicorn-js.md>

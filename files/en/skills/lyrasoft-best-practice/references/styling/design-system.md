@@ -24,7 +24,13 @@ Adjust component styles to match the Figma Design System, and ensure the followi
 - Leave unmodified components exactly as they are; do not remove or move them.
 - Add project-specific components in a new section at the bottom.
 
-## Layout and components
+## Cautions
+
+### CSS/JS imports
+
+- If Design System components need new TypeScript scripts or global JavaScript code, do not add them to `main.ts`. Place them under `resources/assets/src/{front|admin}` and import them as needed.
+
+### Layout and components
 
 ```text
 Bad: Make the layout look nicer and remove unused components
@@ -53,3 +59,4 @@ Good: Inherit and modify additional styles (see the link above); create a separa
   - A color has too little contrast to meet WCAG 2.1 AA.
   - Changing a component through variables may break other components.
 - When finished, use E2E tests to check for broken components on the page.
+- Confirm that new component styles are complete so unstyled HTML does not show through.
