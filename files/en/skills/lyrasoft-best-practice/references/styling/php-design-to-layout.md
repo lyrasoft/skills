@@ -40,6 +40,39 @@ For Windwalker projects:
 - Implement the page from the design as a Blade template in the correct location, and write its styles in an SCSS file.
 - Extract images into suitable locations and give them descriptive names; do not use random codes.
 
+## Task variants
+
+### Headers and footers
+
+- Use `l-main-header` and `l-main-footer` as wrapper classes for headers and footers.
+- For hover dropdowns or mobile offcanvas menus, refer to the [Luna menu quick reference](https://lyrasoft.atlassian.net/wiki/spaces/Windwalker/pages/1632075786/Luna).
+
+### Banners and heroes
+
+- We usually use Swiper for banner carousels. Unless the user requests it, do not add Swiper; implement a static layout first.
+- Use `l-banner` or `l-hero` as the wrapper class, and add `l-banner--{name}` or `l-hero--{name}` as needed to distinguish styles or page-specific requirements.
+- Use BEM names such as `__title`, `__content`, and `__image` for inner elements to make them easier to maintain.
+
+### Landing pages and home pages
+
+- Marketing pages that showcase features usually contain multiple sections.
+- Prefer wrapping each section in a `<section>` and naming it `l-section l-section--{name}` for maintainability. If section styles differ between pages, customize the section naming.
+- Wrap section headings in a `<header>`.
+- Wrap section content in `<div class="l-section__content">` to make it easier to maintain.
+
+### Content list pages
+
+- Lists for articles, news, blogs, FAQs, products, and similar content usually contain multiple items.
+- Wrap each item in an `<article>` and use `<aside>` for metadata or related content to improve SEO and readability.
+- Wrap the entire list in a `<section>`.
+- Add microdata / schema.org markup where appropriate.
+
+### Content detail pages
+
+- Article, news, blog, FAQ, and about pages usually have a single main content section.
+- Prefer wrapping the content in an `<article>` and use `<aside>` for metadata or related content to improve SEO and readability.
+- Add microdata / schema.org markup where appropriate.
+
 ## Cautions
 
 ### CSS/JS

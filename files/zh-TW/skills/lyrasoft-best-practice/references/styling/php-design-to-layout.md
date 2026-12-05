@@ -40,6 +40,39 @@
 - 你需要依照設計稿，將頁面切成 Blade 模版檔案，放置在正確位置，並將樣式寫在 SCSS 檔案中。
 - 將圖片抽取出來放置到合適的位置，依照其功能正確命名，不要使用亂數編碼。
 
+## 任務變體
+
+### header / footer 等
+
+- Header / Footer 的 wrapper class 可以用 `l-main-header` / `l-main-footer`
+- 若有 hover dropdown 選單需求，或 Mobile offcanvas 選單需求，請直接看 [Luna 選單功能快速手冊](https://lyrasoft.atlassian.net/wiki/spaces/Windwalker/pages/1632075786/Luna)
+
+### Banner / Hero 等
+
+- 我們通常用 Swiper 處理 Banner 輪播，但使用者若沒下指令，請先不要加上 Swiper 功能，先切成靜態版面。
+- Banner / Hero 的 wrapper class 可以用 `l-banner` / `l-hero`，並依照設計稿需求加上 `l-banner--{name}` / `l-hero--{name}` 來區分不同風格或頁面需求。
+- 內部再用 `__title` / `__content` / `__image` 等 BEM 命名，方便後續維護。
+
+### Landing Page / Home Page
+
+- 任何屬於 features 展示類的形象頁面，通常會有多個區塊
+- 優先用 `<section>` 包覆每個區塊，並用 `l-section.l-section--{name}` 命名，方便後續維護，若不同頁面的 section 風格不同，可以自己更改 section 命名。
+- section 內的標題可以用 `<header>` 包住標題元素
+- section 內的內容可以用 `<div class="l-section__content">` 包住，方便後續維護
+
+### 內容列表頁
+
+- Article / News / Blog / FAQ / Product 等內容列表頁面，通常會有多個項目
+- 可用 `<article>` 包覆每個內容項目，並用 `<aside>` 標註資訊或周邊區塊，優化 SEO 與可讀性
+- 整個列表可以用 `<section>` 包覆
+- 可根據性質直接加入 microdata / schema.org 標註
+
+### 內容內頁
+
+- Article / News / Blog / FAQ / About 等內容頁面，通常會有單一區塊
+- 優先用 `<article>` 包覆內容，並用 `<aside>` 標註資訊或周邊區塊，優化 SEO 與可讀性
+- 可根據性質直接加入 microdata / schema.org 標註
+
 ## 注意事項
 
 ### CSS/JS
