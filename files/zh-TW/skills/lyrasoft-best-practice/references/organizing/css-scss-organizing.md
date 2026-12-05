@@ -1,11 +1,11 @@
 # CSS / SCSS Best Practice
 
-- 使用 Bootstrap 5 作為基底，並用 `sass` 改寫變數後重新編譯，不引入原始 CSS 再大量覆蓋。
+- 使用 Bootstrap 5 作為基底，並用 SCSS 改寫變數後重新編譯，不引入原始 CSS 再大量覆蓋。
 - 使用良好的 flex 結構編寫 HTML。
 
 ## 覆蓋 Bootstrap
 
-```sass
+```scss
 // Bad: 直接覆蓋元件樣式，且色碼寫死
 .btn-primary {
   background: #FF6666;
@@ -28,38 +28,38 @@ $btn-border-radius: 8px;
 }
 ```
 
-詳細說明：[修改 Bootstrap 變數、自定義顏色](https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/852345/Bootstrap)
+詳細說明: `../styling/bootstrap-scss.md`
 
 ## 主要入口
 
-所有頁面統一載入 `main.scss`，順序為 variables → bootstrap → base → components → layout → pages。
+所有頁面會統一載入 `main.scss`，順序為 variables → bootstrap → base → components → layout → pages。
 
-```sass
-// Bad: 沒有先載入變數，Bootstrap 無法套用自定義參數
-@import "bootstrap/scss/bootstrap";
-@import "variables";
+基礎結構如下
 
-// Bad: 直接引入編譯後的 Bootstrap CSS
-@import "bootstrap/dist/css/bootstrap.min.css";
-
+```scss
 // Good: 變數 → Bootstrap → 專案樣式
 @import "variables";
 @import "bootstrap/scss/bootstrap";
 
 @import "base/base";
+// more..
+
 @import "components/card";
+// more..
+
 @import "layout/header";
+// more..
+
 @import "pages/about";
+// more..
 ```
 
 編譯指令：
 
 ```
-sass scss/main.scss css/main.css --load-path=node_modules
-sass scss/main.scss css/main.css --load-path=node_modules --watch   # 監聽修改
+yarn build
+yarn dev # 監聽修改
 ```
-
-使用 vitepress 請見 [Github 專案初始化](https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/64192529/Github#%E4%BD%BF%E7%94%A8-Vitepress-%E9%80%B2%E8%A1%8C%E5%88%87%E7%89%88)。
 
 ## 目錄結構
 
@@ -68,31 +68,36 @@ sass scss/main.scss css/main.css --load-path=node_modules --watch   # 監聽修�
 - `layout/`：版面樣式
 - `pages/`：每個頁面的樣式
 
-參考範例：<https://github.com/lyrasoft/arendelle-static/tree/staging/.vaseman/resources/assets/scss>
-
 ## 頁面包覆
 
-每頁樣式用獨立的 wrapper 包覆，不要把 class 當成 BEM block 或直接套在整頁。
+由於 Windwalker View 會依照頁面產生 body class，可以依照該頁面的 body class 來包覆該頁的樣式，避免污染其他頁面。
 
-```sass
+這是一個前台頁面可能的 Body class 範例: `stage-front module-front-article view-article-list layout-article-list h-no-transition env-env`
+
+- View Body class 規則見: <https://windwalker.io/documentation/framework/core-concepts/views/views.md#body-classes>
+- Body class 不可當做 BEM block，否則將無法跨頁共用
+  - MVC View 通常用 `.view-*` class 包覆
+  - 靜態 page 通常用 `.view-page .layout-*` class 包覆
+
+```scss
 // Bad: 頁面 class 感染整頁，內部 BEM element 無法跨頁共用
-.page-about {
+.view-article {
   padding: 3rem;
   &__header {}
   &__title {}
 }
 
 // OK: 有包覆，但內部仍綁定頁面名稱，難以跨頁共用
-.page-about-wrapper {
-  .page-about {
+.view-article {
+  .article-page {
     padding: 3rem;
-    .page-about-title {}
+    .article-page-title {}
   }
 }
 
 // Good: 包覆 scope 獨立，內部區塊命名不綁頁面，可跨頁共用
-.page-about-wrapper {
-  .page-about {
+.view-article {
+  .article-page {
     padding: 3rem;
     background: white;
 
@@ -102,13 +107,3 @@ sass scss/main.scss css/main.css --load-path=node_modules --watch   # 監聽修�
   }
 }
 ```
-
-- VitePress：不要把樣式寫在元件內的 `style`，統一放到 `scss/pages/`。
-
-## 參考
-
-- 標準切版包：<https://github.com/lyrasoft/outsource-layout-template/tree/main/resources/assets/scss>
-- 真實範例：<https://github.com/lyrasoft/arendelle-static/tree/staging/.vaseman/resources/assets/scss>
-- Design System 切版標準：<https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/58982402/Design+System>
-- HTML / CSS 優良寫法與常見錯誤：<https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/950486/HTML+CSS>
-- Vue / Vitepress 常見錯誤：<https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/114360341/Vue+Vitepress>

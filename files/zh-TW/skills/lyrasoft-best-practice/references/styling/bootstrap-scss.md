@@ -2,8 +2,6 @@
 
 使用 Bootstrap 時，優先透過 SCSS 變數與 Sass 函式客製化，再重新編譯，而非覆蓋編譯後的 CSS。
 
-詳細說明：[修改 Bootstrap 變數、自定義顏色](https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/852345/Bootstrap)
-
 ## 修改變數
 
 變數需寫在 `@import "bootstrap/scss/..."` 之前；Bootstrap 的預設變數可在 `bootstrap/scss/_variables.scss` 搜尋。
@@ -136,6 +134,14 @@ a {
 擴充 spacers 或用 `$utilities` 新增 class 時，需合併既有值，不要覆寫。
 
 ```scss
+// 開頭要確保正確 imports
+// _variables.scss
+// ...
+@import "./node_modules/bootstrap/scss/functions";
+@import "./node_modules/bootstrap/scss/variables";
+@import "./node_modules/bootstrap/scss/mixins";
+@import "./node_modules/bootstrap/scss/maps";
+
 // Bad: 直接覆寫，會丟失 Bootstrap 預設的 utilities
 $utilities: (
   "ft": (property: font-size, class: ft, values: (58: 3.6rem, 64: 4rem))
@@ -151,6 +157,38 @@ $utilities: map-merge(
   )
 );
 ```
+
+### 自訂間距命名
+
+擴充間距時使用 `mt-[48px]` 格式，而非 `mt-48px`；map key 中的方括號需跳脫。
+
+```scss
+// 在 Bootstrap 5.3 載入 maps 和 utilities 前擴充 `$spacers`：
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+
+$spacers: map-merge(
+  $spacers, 
+  (
+    // 倍數 spacers
+    6: ($spacer * 6), 
+    7: ($spacer * 12),
+    
+    // 絕對間距 spacers
+    "\\[24px\\]": 24px,
+    "\\[48px\\]": 48px,
+    "\\[96px\\]": 96px,
+  )
+);
+
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+@import "bootstrap/scss/utilities/api";
+```
+
+HTML 可使用 `class="mt-[48px]"` 或 `class="mt-md-[48px]"`；編譯後的 CSS 選擇器為 `.mt-\[48px\]`。
 
 ## 善用 CSS 變數
 

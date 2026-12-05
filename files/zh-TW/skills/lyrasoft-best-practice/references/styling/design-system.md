@@ -1,14 +1,28 @@
 # Design System 切版標準規範
 
-所有專案編寫頁面之前，必須先完成 Design System 頁面（`/design-system`），並設為主選單第一項（無法放置時改放 Footer）。範例見公版：PHP（`entries/design-system.blade.php`）與 Vue（`resources/vue/DesignSystem.vue`）。
+Design System 頁面是切版前第一個必要步驟，用以正確規範後續切版時的樣式。
+
+## 步驟
+
+### 模版檔案準備
+
+- 切版檔案範例見公版：
+  - PHP <https://raw.githubusercontent.com/lyrasoft/outsource-layout-template/refs/heads/main/entries/design-system.blade.php>
+  - Vue 版本見 <https://raw.githubusercontent.com/lyrasoft/outsource-layout-template/refs/heads/main/resources/vue/DesignSystem.vue> 但我們目前不會優先使用 Vue 版本。
+- 放置位置為 `views/front/page/theme/design-system.blade.php`
+  - 因為 theme 會受到保護，網址要用 `/dev.php/page/theme/design-design` 打開。
+- 將該頁面設為主選單第一項（無法放置時改放 Footer）
+- Page 文件參考 Static Page: <https://windwalker.io/documentation/luna/content-management/page.md#static-page>
+
+### 樣式編寫步驟
 
 依 Figma Design System 調整元件樣式，並確認交件時符合以下項目：
 
-- 使用 Bootstrap 5 SCSS 變數調整（見 [修改 Bootstrap 變數、自定義顏色](https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/852345)）
+- 使用 Bootstrap 5 SCSS 變數調整: `./bootstrap-scss.md`
+  - 如果是深色模式版面，見: `./bootstrap-dark-mode.md`
 - 不變動 Design System 版面
-- 未修改的元件原封不動保留
-- 專屬特殊元件建立在最下方的新區塊
-- 保留 SCSS 檔案
+- 未修改的元件原封不動保留，不要移除或變動位置
+- 專案專屬特殊元件建立在最下方的新區塊
 
 ## 版面與元件
 
@@ -31,4 +45,11 @@ Bad: 直接覆蓋 Bootstrap 元件樣式，或刪除原有 BS 元件
 Good: 繼承並修改額外樣式（見上方連結），專屬元件另建新區塊
 ```
 
-製作時若發現設計稿缺漏（例如 pagination 未設計），請向設計端提出；若該元件本來就不處理，讓它保持原樣。
+## 驗證
+
+- 樣式缺漏或衝突，例如以下，請在工作完成時回報；若該元件本來就不處理，讓它保持原樣。
+  - pagination 未設計
+  - 某個元件忘了設計 hover / focus / active / disabled 等常見樣式
+  - 某個顏色對比過低，無法符合 WCAG 2.1 AA 標準
+  - 藉由變數修改某個元件後，可能造成其他元件壞掉
+- 結束後，請使用 e2e 測試檢查頁面是否有壞掉的元件。

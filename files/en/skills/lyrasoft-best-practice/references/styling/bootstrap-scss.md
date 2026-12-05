@@ -2,8 +2,6 @@
 
 When using Bootstrap, customize it through SCSS variables and Sass functions, then recompile, rather than overriding the compiled CSS.
 
-For details, see [Customize Bootstrap variables and colors](https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/852345/Bootstrap).
-
 ## Modify variables
 
 Variables must be declared before `@import "bootstrap/scss/..."`. Search `bootstrap/scss/_variables.scss` for Bootstrap's default variables.
@@ -136,6 +134,14 @@ Override built-in classes only for site-wide styles that cannot be adjusted with
 When extending spacers or adding classes with `$utilities`, merge with existing values instead of overwriting them.
 
 ```scss
+// Ensure the required imports are included at the beginning
+// _variables.scss
+// ...
+@import "./node_modules/bootstrap/scss/functions";
+@import "./node_modules/bootstrap/scss/variables";
+@import "./node_modules/bootstrap/scss/mixins";
+@import "./node_modules/bootstrap/scss/maps";
+
 // Bad: overwrite the map and lose Bootstrap's default utilities
 $utilities: (
   "ft": (property: font-size, class: ft, values: (58: 3.6rem, 64: 4rem))
@@ -151,6 +157,38 @@ $utilities: map-merge(
   )
 );
 ```
+
+### Custom spacing names
+
+Use the `mt-[48px]` format for custom spacing, not `mt-48px`; escape the brackets in the map key.
+
+```scss
+// In Bootstrap 5.3, extend `$spacers` before importing maps and utilities
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+
+$spacers: map-merge(
+  $spacers,
+  (
+    // Scale-based spacers
+    6: ($spacer * 6),
+    7: ($spacer * 12),
+
+    // Absolute spacers
+    "\\[24px\\]": 24px,
+    "\\[48px\\]": 48px,
+    "\\[96px\\]": 96px,
+  )
+);
+
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+@import "bootstrap/scss/utilities/api";
+```
+
+In HTML, use `class="mt-[48px]"` or `class="mt-md-[48px]"`; the compiled CSS selector is `.mt-\[48px\]`.
 
 ## Make use of CSS variables
 

@@ -1,14 +1,28 @@
 # Design System Implementation Standards
 
-Before creating project pages, complete the Design System page (`/design-system`) and make it the first item in the main menu (if that is not possible, put it in the Footer). See the standard template examples for PHP (`entries/design-system.blade.php`) and Vue (`resources/vue/DesignSystem.vue`).
+The Design System page is the first required step before implementing layouts; it establishes the styles to use in subsequent implementation.
+
+## Steps
+
+### Prepare the template file
+
+- Find the layout examples in the standard template:
+  - PHP: <https://raw.githubusercontent.com/lyrasoft/outsource-layout-template/refs/heads/main/entries/design-system.blade.php>
+  - Vue: <https://raw.githubusercontent.com/lyrasoft/outsource-layout-template/refs/heads/main/resources/vue/DesignSystem.vue> (the Vue version is not currently preferred)
+- Place the file at `views/front/page/theme/design-system.blade.php`.
+  - The `theme` directory is protected. Open it at `/dev.php/page/theme/design-design`.
+- Make this page the first item in the main menu; if that is not possible, put it in the Footer.
+- See the Static Page documentation: <https://windwalker.io/documentation/luna/content-management/page.md#static-page>
+
+### Write the styles
 
 Adjust component styles to match the Figma Design System, and ensure the following are true at handoff:
 
-- Use Bootstrap 5 SCSS variables for adjustments (see [Customize Bootstrap variables and colors](https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/852345)).
+- Use Bootstrap 5 SCSS variables: `./bootstrap-scss.md`.
+  - For dark-mode layouts, see `./bootstrap-dark-mode.md`.
 - Do not change the Design System layout.
-- Leave unmodified components exactly as they are.
-- Add any special, project-specific components in a new section at the bottom.
-- Preserve the SCSS files.
+- Leave unmodified components exactly as they are; do not remove or move them.
+- Add project-specific components in a new section at the bottom.
 
 ## Layout and components
 
@@ -31,4 +45,11 @@ Bad: Directly override Bootstrap component styles or delete existing BS componen
 Good: Inherit and modify additional styles (see the link above); create a separate section for project-specific components
 ```
 
-If the design is missing something during implementation (for example, pagination is not designed), ask the design team. If a component is not meant to be handled, leave it as is.
+## Validation
+
+- Report missing or conflicting styles at handoff, including:
+  - Pagination is not designed.
+  - Common states such as hover, focus, active, or disabled are missing for a component.
+  - A color has too little contrast to meet WCAG 2.1 AA.
+  - Changing a component through variables may break other components.
+- When finished, use E2E tests to check for broken components on the page.
