@@ -1,0 +1,33 @@
+# Design to Code 切版與套版公用指引
+
+## 工作類型
+
+### 一般版面調整與修正
+
+請優先觀看以下文件：
+
+- `../instructions/assets.instructions.md` Asset 與編譯指引
+- `../instructions/cs.instructions.md` 程式碼規範指引
+- `../instructions/windwalker.instructions.md` Windwalker 開發指引
+- `../skills/lyrasoft-best-practice/references/organizing/css-scss-organizing.md` CSS / SCSS 組織規範指引
+
+- 根據文件將檔案放在正確的位置，依照 header or 指定的選單註冊檔案結構加上選單連結。
+  - 頂部導航選單通常位在: `resources/menu/front/mainmenu.menu.php`
+  - 選單編寫文件請見: <https://windwalker.io/documentation/luna/systems/menu/static-menus.html#loading-from-files> 
+
+### Figma 切版相關
+
+如果專案內尚未安裝 figma-design-to-code skill，可以請使用者安裝，或是在使用者同意下自行安裝，指令如下：
+
+```
+npx skills@latest add figma/mcp-server-guide --skill figma-design-to-code
+```
+
+- 使用 Figma MCP 讀取設計稿，並依照設計稿建立 SCSS 變數與元件樣式。
+- 如果發現使用者指定的設計稿與現有的 Design System 不符或者看起來是錯誤頁面，請先回報給使用者，並等待使用者確認後再進行修改。
+
+## 驗證
+
+- 啟用 E2E 測試，確認版面正確符合 Figma 數據。
+- 確認符合 Design System 規範。
+- 再次比對 `../skills/lyrasoft-best-practice/references/styling/php-design-to-layout.md` 確認遵循規範。
