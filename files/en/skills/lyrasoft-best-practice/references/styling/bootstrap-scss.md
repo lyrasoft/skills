@@ -129,6 +129,38 @@ Override built-in classes only for site-wide styles that cannot be adjusted with
 }
 ```
 
+## Place files in the right locations
+
+Do not put all Bootstrap class overrides in a single `_extend.scss` file. Instead, put them in the appropriate SCSS files for each component, layout, or page.
+
+```scss
+@import "components/card";
+@import "components/buttons";
+@import "components/forms";
+```
+
+A component's SCSS file can contain both style overrides and custom classes.
+
+```scss
+// Bootstrap
+.btn {
+  transition: ...;
+}
+
+.btn-xl {
+  // ...
+}
+
+// Custom classes
+.btn--more {
+  // ...
+}
+
+.btn-wrapper {
+  // ...
+}
+```
+
 ## Custom utility classes
 
 When extending spacers or adding classes with `$utilities`, merge with existing values instead of overwriting them.

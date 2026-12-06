@@ -761,7 +761,7 @@ RWD 或是 row 換行時，如果忘了設定上下間距，就會擠在一起�
     
     // 不伸進迴圈，menu item 獨立 block
     .c-menu-item {}
-  } 
+  }
   
   .l-x-sidebar-notice {} // <-- 這個 notice 也是一個新的 block
 }
