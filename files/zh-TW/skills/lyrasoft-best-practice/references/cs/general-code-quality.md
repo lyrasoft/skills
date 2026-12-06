@@ -14,15 +14,23 @@
 - 詳細描述的註解用在複雜邏輯，要描述原因、目的、意圖。
 
 ```scss
-// Header
+// Features
 // ------------------------------
-.l-section--header {
+.l-section--features {
     // The bg pattern
     &::after {
         background: url('...') repeat; // <-- bg image 意圖不明顯，所以加一點註解
     }
   
     header .title {} // <-- 不需要每個地方都註解
+  
+    // Feature Sliders <-- 一個中小型區塊，可以允許純名詞註解標註整個區塊
+    .c-feature-sliders { 
+      &__title {}
+      &__previous {}
+      &__next {}
+      &__pagination {}
+    }
 }
 ```
 
