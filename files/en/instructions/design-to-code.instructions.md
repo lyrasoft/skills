@@ -11,9 +11,15 @@ Read these documents first:
 - `../instructions/windwalker.instructions.md` Windwalker development guide
 - `../skills/lyrasoft-best-practice/references/organizing/css-scss-organizing.md` CSS / SCSS organization guide
 
-- Put files in the correct locations according to the documentation, and add menu links using the header menu or the specified menu registration structure.
-  - The top navigation menu is usually at `resources/menu/front/mainmenu.menu.php`.
-  - See the menu documentation: <https://windwalker.io/documentation/luna/systems/menu/static-menus.html#loading-from-files>
+### Design System
+
+- `../skills/lyrasoft-best-practice/references/styling/design-system.md` Design System guide
+
+### Interactions, effects, animation, entrance effects, etc.
+
+- `../skills/lyrasoft-best-practice/references/styling/web-effect.md` Web effects guide
+
+## Cautions
 
 ### Icons and images
 

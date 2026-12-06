@@ -16,6 +16,9 @@ description: "Implement the page layout by turning the Figma design into a Blade
 - Clarify which page and scope the user wants implemented. If the instructions are unclear, ask the user rather than guessing.
 - Before starting, check whether the project has an existing Design System page under `/views/front/page`. If not, ask whether the user can provide one or whether implementation may proceed without it.
 - Use the Figma MCP to inspect the design and follow the Figma-reading workflow in the instructions.
+- If visual effects are requested, follow `../skills/lyrasoft-best-practice/references/styling/web-effect.md`.
+  - Unless the user specifies otherwise, implement a static layout first, then add effects and motion on top of the completed layout. Clearly tell the user about this sequence before starting.
+- Add menus or links as required by the page.
 - When finished, report the changed files to the user and include links.
 
 ## Validation

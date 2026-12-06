@@ -57,6 +57,12 @@
 - 優先用 `<article>` 包覆內容，並用 `<aside>` 標註資訊或周邊區塊，優化 SEO 與可讀性
 - 可根據性質直接加入 microdata / schema.org 標註
 
+### 任何頁面都適用
+
+- 根據文件將檔案放在正確的位置，依照 header or 指定的選單註冊檔案結構加上選單連結。
+  - 頂部導航選單通常位在: `resources/menu/front/mainmenu.menu.php`
+  - 選單編寫文件請見: <https://windwalker.io/documentation/luna/systems/menu/static-menus.html#loading-from-files> 
+
 ## 注意事項
 
 ### CSS/JS 位置與引入

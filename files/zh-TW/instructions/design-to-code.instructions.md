@@ -11,9 +11,15 @@
 - `../instructions/windwalker.instructions.md` Windwalker 開發指引
 - `../skills/lyrasoft-best-practice/references/organizing/css-scss-organizing.md` CSS / SCSS 組織規範指引
 
-- 根據文件將檔案放在正確的位置，依照 header or 指定的選單註冊檔案結構加上選單連結。
-  - 頂部導航選單通常位在: `resources/menu/front/mainmenu.menu.php`
-  - 選單編寫文件請見: <https://windwalker.io/documentation/luna/systems/menu/static-menus.html#loading-from-files> 
+### Design System
+
+- `../skills/lyrasoft-best-practice/references/styling/design-system.md` Design System 指引
+
+### 互動/特效/動態/進場效果等
+
+- `../skills/lyrasoft-best-practice/references/styling/web-effect.md` Web 特效指引
+
+## 注意是項
 
 ### Icons 與圖片
 

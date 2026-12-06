@@ -57,6 +57,12 @@
 - Prefer wrapping the content in an `<article>` and use `<aside>` for metadata or related content to improve SEO and readability.
 - Add microdata / schema.org markup where appropriate.
 
+### Applicable to any page
+
+- Put files in the correct locations according to the documentation, and add menu links using the header menu or the specified menu registration structure.
+  - The top navigation menu is usually at `resources/menu/front/mainmenu.menu.php`.
+  - See the menu documentation: <https://windwalker.io/documentation/luna/systems/menu/static-menus.html#loading-from-files>
+
 ## Cautions
 
 ### CSS/JS locations and imports
