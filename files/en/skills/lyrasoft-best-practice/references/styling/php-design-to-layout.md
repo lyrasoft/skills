@@ -27,7 +27,8 @@
 ### Headers and footers
 
 - Use `l-main-header` and `l-main-footer` as wrapper classes for headers and footers.
-- For hover dropdowns or mobile offcanvas menus, refer to the [Luna menu quick reference](https://lyrasoft.atlassian.net/wiki/spaces/Windwalker/pages/1632075786/Luna).
+- For header menus, prioritize `<x-menu-root :menu="$menu" class="navbar-nav" dropdown tag="ul"></x-menu-root>` to display hover dropdown menus.
+  - For detailed menu documentation or mobile offcanvas menu requirements, refer to the [Luna menu quick reference](https://lyrasoft.atlassian.net/wiki/spaces/Windwalker/pages/1632075786/Luna).
 
 ### Banners and heroes
 

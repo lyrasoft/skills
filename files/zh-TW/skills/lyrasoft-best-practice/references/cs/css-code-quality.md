@@ -1,5 +1,33 @@
 # CSS / SCSS / BEM 品質 Best Practice
 
+<!-- TOC -->
+* [CSS / SCSS / BEM 品質 Best Practice](#css--scss--bem-品質-best-practice)
+    * [HTML 結構常見錯誤](#html-結構常見錯誤)
+        * [頁面包覆用 class 本身不要有樣式](#頁面包覆用-class-本身不要有樣式)
+        * [不要把 div, span 或 icon 當成按鈕](#不要把-div-span-或-icon-當成按鈕)
+        * [`label` 要可以點擊觸發 `input`](#label-要可以點擊觸發-input)
+        * [文章內文盡量不要用 class 下樣式](#文章內文盡量不要用-class-下樣式)
+    * [CSS 樣式常見錯誤](#css-樣式常見錯誤)
+        * [不要對基本元素直接下樣式](#不要對基本元素直接下樣式)
+        * [不要把 Bootstrap 已有的樣式全部手寫到 CSS 內覆蓋](#不要把-bootstrap-已有的樣式全部手寫到-css-內覆蓋)
+        * [不要重複貼上可共用的樣式](#不要重複貼上可共用的樣式)
+    * [Bootstrap 常見錯誤](#bootstrap-常見錯誤)
+        * [不要塞大量的變數到 theme-colors 中](#不要塞大量的變數到-theme-colors-中)
+        * [非共用樣式不要直接修改 BS 內建的class](#非共用樣式不要直接修改-bs-內建的class)
+        * [不要把 `col` 下在元件本體上](#不要把-col-下在元件本體上)
+        * [全版 div 不需要 col-12](#全版-div-不需要-col-12)
+        * [新按鈕類型，不要全部自己重寫](#新按鈕類型不要全部自己重寫)
+        * [表單 input (或任何元件)不要大幅修改 HTML 結構](#表單-input-或任何元件不要大幅修改-html-結構)
+        * [用太多 me-\* 設定間距](#用太多-me--設定間距)
+        * [區塊上下間距常常忘了設定](#區塊上下間距常常忘了設定)
+    * [BEM 命名風格常見錯誤](#bem-命名風格常見錯誤)
+        * [不要整頁或整個大區塊都是同一個 block](#不要整頁或整個大區塊都是同一個-block)
+        * [Block 不要向下伸進迴圈](#block-不要向下伸進迴圈)
+        * [不要跨 block 使用 element](#不要跨-block-使用-element)
+        * [element 上層一定要有 block](#element-上層一定要有-block)
+        * [不要多重層次](#不要多重層次)
+<!-- TOC -->
+
 ## HTML 結構常見錯誤
 
 ### 頁面包覆用 class 本身不要有樣式
@@ -86,19 +114,15 @@ label 應該要有 `for` 並對應一個 input `id`，這樣 label 點擊時，�
 
 ### 文章內文盡量不要用 class 下樣式
 
-部落格文章、新聞文章等，或靜態頁面如關於我們、隱私條款，如果是純文章形式，則盡量不要對內文下 class，盡量純粹用 css 去控制 `p, ul, ol, img` 等樣式。這樣之後才能正常更換內文。
+部落格文章、新聞文章等，或靜態頁面如關於我們、隱私條款，如果是純文章形式，用 css 去控制 `p, ul, ol, img` 等樣式，不使用任何 class。這樣之後才能正常更換內文。
 
 錯誤：對段落文章內文下了一堆 class
 
 ```html
 <div class="article-content">
     <p class="article-paragraph">...</p>
-    <p class="article-paragraph">...</p>
     <h2 class="mb-4">Title</h2>
-    <p class="article-paragraph">...</p>
     <ol class="detail-list">
-      <li class="detail-list__item pl-2">...</li>
-      <li class="detail-list__item pl-2">...</li>
       <li class="detail-list__item pl-2">...</li>
     </ol>
 </div>
@@ -110,12 +134,8 @@ label 應該要有 `for` 並對應一個 input `id`，這樣 label 點擊時，�
 ```html
 <div class="article-content">
     <p>...</p>
-    <p>...</p>
     <h2>Title</h2>
-    <p>...</p>
     <ol>
-      <li>...</li>
-      <li>...</li>
       <li>...</li>
     </ol>
 </div>
@@ -185,13 +205,11 @@ a {
 }
 ```
 
-
-
 ### 不要把 Bootstrap 已有的樣式全部手寫到 CSS 內覆蓋
 
 錯誤: 不要大量覆蓋 BS 原有的樣式
 
-```html
+```scss
 .btn {
   border-radius: 12px;
 }
@@ -421,8 +439,6 @@ $colors: map-merge($colors, (
 } 
 ```
 
-
-
 ### 不要把 `col` 下在元件本體上
 
 `row` or `col-*` 會附加額外的 Padding，會破壞你原本的樣式。元件或卡片本身請獨立編寫，不要跟 col 混在一起。用來當做 col 的 div 請獨立做好自己排版的職責就可
@@ -509,7 +525,6 @@ $colors: map-merge($colors, (
 }
 ```
 
-
 正確
 
 如果要增加一個大型或小型按鈕，請繼承原本的 btn 然後用對應的 padding 控制長寬即可
@@ -527,7 +542,7 @@ $colors: map-merge($colors, (
 
 如果要增加一個不同顏色的按鈕，或者形狀特殊的按鈕，請善用 BS 內建 mixin
 
-```
+```scss
 .btn-special {
   @include button-variant(#581493);
 }
@@ -537,13 +552,12 @@ $colors: map-merge($colors, (
 
 特殊用途、只有用到 1-2 次的特殊造型按鈕、或頁面內的獨立樣式，那麼就可以直接寫死樣式
 
-```
+```scss
 .btn-contact-cta {
   --bs-btn-bg: white;
   --bs-btn-color: var(--bs-primary);
 }
 ```
-
 
 ### 表單 input (或任何元件)不要大幅修改 HTML 結構
 
@@ -617,7 +631,6 @@ $colors: map-merge($colors, (
 
 這樣就可以維持基礎表單樣式與特殊表單樣式
 
-
 ### 用太多 me-\* 設定間距
 
 不良
@@ -646,7 +659,6 @@ $colors: map-merge($colors, (
 </div>
 ```
 
-
 ### 區塊上下間距常常忘了設定
 
 RWD 或是 row 換行時，如果忘了設定上下間距，就會擠在一起。同樣請善用 gap 屬性
@@ -656,7 +668,6 @@ RWD 或是 row 換行時，如果忘了設定上下間距，就會擠在一起�
 ```
 <div class="row gy-4">
 ```
-
 
 若是一般 flex，同樣也可以用 `gap-*` 設定上下間距
 
@@ -721,6 +732,39 @@ RWD 或是 row 換行時，如果忘了設定上下間距，就會擠在一起�
         </div>
     </div>
 </div>
+```
+
+錯誤：同樣的，區塊也不要全部都是一個 block。例如 `l-x-sidebar`，也不要下面都是 elements。這樣每個 element 也無法自己向下延伸，也無法與他人共用。
+
+```scss
+.l-x-sidebar {
+  &__title {}
+  
+  &__menu {}
+  
+  &__notice {}
+}
+```
+
+正確：只有依附在 block 的項目才作為 element。
+
+```scss
+.l-x-sidebar {
+  // 這些是不可拔除的元素
+  &__title {}
+  &__icon {}
+  &__overlay {}
+
+  // 這個 menu 是一個新的 block，有他自己的 elements
+  .l-x-sidebar-menu {
+    &__header {}
+    
+    // 不伸進迴圈，menu item 獨立 block
+    .c-menu-item {}
+  } 
+  
+  .l-x-sidebar-notice {} // <-- 這個 notice 也是一個新的 block
+}
 ```
 
 ### Block 不要向下伸進迴圈
