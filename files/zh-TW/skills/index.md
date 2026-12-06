@@ -13,10 +13,10 @@
 
 這個資料夾中的內容應依類型使用不同檔名：
 
-- [總覽說明](../../../README.md)
+- README.md: 總覽說明
 - `SKILL.md`: 單一技能的正式定義
 - `*.prompt.md`: 可重用 prompt 模板
-- [repo-level 指引](../../../AGENTS.md) / `.agents/main.instructions.md`
+- `.agents/main.instructions.md`
 
 也就是說，若某份內容是技能本身，請命名為 `SKILL.md`，不要用 `README.md` 替代；`README.md` 只保留給總覽與索引。
 
