@@ -2,6 +2,10 @@
 
 Design System 頁面是切版前第一個必要步驟，用以正確規範後續切版時的樣式。
 
+## 基本檔案結構
+
+@../assets/assets-files-structures.md
+
 ## 步驟
 
 ### 模版檔案準備
@@ -28,10 +32,11 @@ Design System 頁面是切版前第一個必要步驟，用以正確規範後續
 
 ### CSS/JS
 
-- 如果有需要替 Design System 元件新增 ts scripts ，或者元件有需要全域 js 代碼，請不要寫在 `main.ts` 內
-  - 較短的話，請使用 Blade macro 內嵌
-  - 較長的應該要放置到 `resources/assets/src/{front|admin}` 內，並依照需求 import
-- CSS Class 樣式命名與組織，見 [CSS / SCSS Best Practices：Class 命名與組織](../organizing/css-scss-organizing.md#class-命名與組織)
+@../assets/css-js-imports.md
+
+### 圖片處理
+
+@../assets/image-handling.md
 
 ### 版面與元件
 
@@ -53,6 +58,10 @@ Good: 未修改的 BS 元件原封不動留在原處；若壞掉，表示 SCSS �
 Bad: 直接覆蓋 Bootstrap 元件樣式，或刪除原有 BS 元件
 Good: 繼承並修改額外樣式（見上方連結），專屬元件另建新區塊
 ```
+
+### 圖片處理
+
+@../assets/image-handling.md
 
 ## 驗證
 

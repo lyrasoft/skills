@@ -2,6 +2,10 @@
 
 The Design System page is the first required step before implementing layouts; it establishes the styles to use in subsequent implementation.
 
+## Basic file structure
+
+@../assets/assets-files-structures.md
+
 ## Steps
 
 ### Prepare the template file
@@ -28,10 +32,11 @@ Adjust component styles to match the Figma Design System, and ensure the followi
 
 ### CSS/JS
 
-- If Design System components need new TypeScript scripts or global JavaScript code, do not add them to `main.ts`.
-  - For short scripts, embed them in a Blade macro.
-  - Place longer scripts under `resources/assets/src/{front|admin}` and import them as needed.
-- For CSS class naming and organization, see [CSS / SCSS Best Practices: Class Naming and Organization](../organizing/css-scss-organizing.md#class-naming-and-organization).
+@../assets/css-js-imports.md
+
+### Image handling
+
+@../assets/image-handling.md
 
 ### Layout and components
 
@@ -53,6 +58,10 @@ Good: Keep unmodified BS components exactly where they are; if they break, the S
 Bad: Directly override Bootstrap component styles or delete existing BS components
 Good: Inherit and modify additional styles (see the link above); create a separate section for project-specific components
 ```
+
+### Image handling
+
+@../assets/image-handling.md
 
 ## Validation
 

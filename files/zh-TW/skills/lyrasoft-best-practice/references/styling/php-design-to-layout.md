@@ -11,29 +11,9 @@
 - 正確使用 Bootstrap SCSS & Utilities Classes: `./bootstrap-scss.md`
 - CSS / SCSS 組織規範指引: `./../organizing/css-scss-organizing.md`
 
-## 基本結構
+## 基本檔案結構
 
-如果專案是 Windwalker 專案
-
-- Blade 模版檔案
-  - 主要共享模版檔案放置在 `/views` 目錄下，包含頁面框架、元件等。
-    - 前台版面放在 `/views/global` 下面，包含 body / header / footer / layout 等。
-  - 各 MVC 頁面檔案放在 `/src/Module/{Stage}/{Subject}/views` 目錄下，但初期切版 MVC 未建立時不放這裡。
-  - 靜態頁面放在 `/views/front/page/{aaa/bbb}` 下，對應網址會是 `page/{aaa/bbb}` 。
-    - `/views/front/page/theme/` 是受到保護的目錄，要啟用 `dev.php/` 才看的到，通常用於 MVC 尚未建立時的初期切版檔案放置。
-  - Home 本身一開始就有 Home MVC，所以初次切版就直接放 MVC 內即可。
-  - 若使用者指示初期切版，但偵測到有對應 MVC 已存在，請詢問使用者放置位置。
-- CSS / SCSS 檔案
-  - 主要共享 CSS / SCSS 檔案放置在 `/resources/assets/scss` 目錄下，包含元件樣式、版面樣式等。
-  - 各 MVC 頁面 CSS / SCSS 檔案放在 `/src/Module/{Stage}/{Subject}/assets/` 目錄下。
-  - 靜態頁面沒有自己的 assets 目錄，可以考慮先用 Blade macro 或放在 `/assets/scss/front/page/` 下。
-- Images 檔案
-  - Images 檔案放置在 `/resources/assets/images` 目錄下，包含元件圖片、版面圖片等。
-  - 依照頁面或 MVC 結構切分子目錄
-    - 前台頁面 `/resources/assets/images/front/{aaa/bbb}/` 下。
-    - 後台頁面 `/resources/assets/images/admin/{aaa/bbb}/` 下。
-    - 共用圖片如 icons / logos: `/resources/assets/images/global/` 下。
-  - 引入 Images 時請使用 `$asset->path('~/images/...')` 取得正確路徑，見 `../../../windwalker/references/knowledge/frontend-and-assets.md`
+@../assets/assets-files-structures.md
 
 ## 工作流程
 
@@ -47,7 +27,8 @@
 ### header / footer 等
 
 - Header / Footer 的 wrapper class 可以用 `l-main-header` / `l-main-footer`
-- 若有 hover dropdown 選單需求，或 Mobile offcanvas 選單需求，請直接看 [Luna 選單功能快速手冊](https://lyrasoft.atlassian.net/wiki/spaces/Windwalker/pages/1632075786/Luna)
+- Header 選單優先使用 `<x-menu-root :menu="$menu" class="navbar-nav" dropdown tag="ul"></x-menu-root>` 以顯示 hover 下拉選單 
+  - 詳細選單文件，或者若有 Mobile offcanvas 選單需求，請直接看 [Luna 選單功能快速手冊](https://lyrasoft.atlassian.net/wiki/spaces/Windwalker/pages/1632075786/Luna)
 
 ### Banner / Hero 等
 
@@ -79,11 +60,11 @@
 
 ### CSS/JS
 
-- 如果有需要全域 js 代碼，請不要寫在 `main.ts` 內，應該要放置到 `resources/assets/src/{front|admin}` 內，並依照需求 import
-- MVC page 本身的 ts 代碼可以放在該 page 的 assets 目錄下。
-- Static page 的 ts 代碼，較短可以考慮放在 Blade macro 內，較長或有重用需求，可以放在 `resources/assets/src/{front|admin}`。
-- 需引入第三方套件的話，可以在該頁面直接用正常 ES import，Vite 會處理編譯問題。並可根據需要補上 `resources/assets/src/types`。 `
-- CSS Class 樣式命名與組織，見 [CSS / SCSS Best Practices：Class 命名與組織](../organizing/css-scss-organizing.md#class-命名與組織)
+@../assets/css-js-imports.md
+
+### 圖片處理
+
+@../assets/image-handling.md
 
 ### Design System 合規
 
@@ -91,6 +72,25 @@
 - 非必要不要把 Design System 元件改掉，或全域覆蓋，有疑問時可以詢問使用者。
 - 如果發現明顯是 Design System 的錯誤，請回報給使用者，並等待使用者確認後再進行修改或發送新 Issue。
 - Design System 未覆蓋的樣式或元件，先獨立包在頁面 scope 內編寫，但可詢問使用者是否要加入到 Design System 內建立專屬元件。
+
+### 假資料
+
+- 預期某些版面應該是動態資料時，可先用變數裝載假資料，並註解 `// Todo:` 提醒取代
+
+```blade
+<?php
+// Todo: 這裡應該要從資料庫 xxx 抓取產品資料
+$products = [
+    // ...
+];
+?>
+@foreach ($products as $product)
+    <div class="c-product">
+        <h3 class="c-product__title">{{ $product['title'] }}</h3>
+        <p class="c-product__description">{{ $product['description'] }}</p>
+    </div>
+@endforeach
+```
 
 ## 驗證
 

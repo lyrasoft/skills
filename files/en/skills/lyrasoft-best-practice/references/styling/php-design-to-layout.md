@@ -11,29 +11,9 @@
 - Using Bootstrap SCSS and utility classes correctly: `./bootstrap-scss.md`
 - CSS / SCSS organization guidelines: `./../organizing/css-scss-organizing.md`
 
-## Basic structure
+## Basic file structure
 
-For Windwalker projects:
-
-- Blade templates
-  - Shared templates, including page frames and components, are under `/views`.
-    - Frontend layouts, including body, header, footer, and layout, are under `/views/global`.
-  - MVC page templates are under `/src/Module/{Stage}/{Subject}/views`; do not place initial layout files here when the MVC has not yet been created.
-  - Static pages are under `/views/front/page/{aaa/bbb}` and map to the URL `page/{aaa/bbb}`.
-    - `/views/front/page/theme/` is protected and only accessible with `dev.php/` enabled; use it for initial layout files when the MVC has not yet been created.
-  - Home has its own MVC from the start, so put its initial layout implementation directly in the MVC.
-  - If the user requests an initial layout but the corresponding MVC already exists, ask where to place the files.
-- CSS / SCSS files
-  - Shared CSS / SCSS files, including component and layout styles, are under `/resources/assets/scss`.
-  - MVC page CSS / SCSS files are under `/src/Module/{Stage}/{Subject}/assets/`.
-  - Static pages do not have their own assets directory. Consider using a Blade macro or placing styles under `/assets/scss/front/page/`.
-- Images
-  - Store image files, including component and layout images, under `/resources/assets/images`.
-  - Organize them into subdirectories by page or MVC structure:
-    - Frontend pages: `/resources/assets/images/front/{aaa/bbb}/`
-    - Backend pages: `/resources/assets/images/admin/{aaa/bbb}/`
-    - Shared images such as icons and logos: `/resources/assets/images/global/`
-  - Use `$asset->path('~/images/...')` to get the correct image path. See `../../../windwalker/references/knowledge/frontend-and-assets.md`.
+@../assets/assets-files-structures.md
 
 ## Workflow
 
@@ -79,11 +59,11 @@ For Windwalker projects:
 
 ### CSS/JS
 
-- Do not put global JavaScript code in `main.ts`; place it under `resources/assets/src/{front|admin}` and import it as needed.
-- TypeScript for an MVC page can go in that page's `assets` directory.
-- For a static page, short TypeScript snippets can go in a Blade macro; longer code or code that needs reuse can go under `resources/assets/src/{front|admin}`.
-- Import third-party packages normally in the page; Vite will handle compilation. Add types under `resources/assets/src/types` as needed.
-- For CSS class naming and organization, see [CSS / SCSS Best Practices: Class Naming and Organization](../organizing/css-scss-organizing.md#class-naming-and-organization).
+@../assets/css-js-imports.md
+
+### Image handling
+
+@../assets/image-handling.md
 
 ### Design System compliance
 
@@ -91,6 +71,25 @@ For Windwalker projects:
 - Avoid changing Design System components or overriding them globally unless necessary. Ask the user if unsure.
 - If you find an obvious Design System issue, report it to the user and wait for confirmation before making changes or filing an issue.
 - For styles or components not covered by the Design System, first implement them within the page scope. Ask the user whether they should be added to the Design System as dedicated components.
+
+### Mock data
+
+- When a layout is expected to use dynamic data, use a variable for mock data and add a `// Todo:` comment reminding developers to replace it.
+
+```blade
+<?php
+// Todo: Fetch product data from the xxx database here.
+$products = [
+    // ...
+];
+?>
+@foreach ($products as $product)
+    <div class="c-product">
+        <h3 class="c-product__title">{{ $product['title'] }}</h3>
+        <p class="c-product__description">{{ $product['description'] }}</p>
+    </div>
+@endforeach
+```
 
 ## Validation
 

@@ -1,0 +1,21 @@
+# Blade / CSS / JS / Images 檔案結構
+
+- Blade 模版檔案
+  - 主要共享模版檔案放置在 `/views` 目錄下，包含頁面框架、元件等。
+    - 前台版面放在 `/views/global` 下面，包含 body / header / footer / layout 等。
+  - 各 MVC 頁面檔案放在 `/src/Module/{Stage}/{Subject}/views` 目錄下，但初期切版 MVC 未建立時不放這裡。
+  - 靜態頁面放在 `/views/front/page/{aaa/bbb}` 下，對應網址會是 `page/{aaa/bbb}` 。
+    - `/views/front/page/theme/` 是受到保護的目錄，要啟用 `dev.php/` 才看的到，通常用於 MVC 尚未建立時的初期切版檔案放置。
+  - Home 本身一開始就有 Home MVC，所以初次切版就直接放 MVC 內即可。
+  - 若使用者指示初期切版，但偵測到有對應 MVC 已存在，請詢問使用者放置位置。
+- CSS / SCSS 檔案
+  - 主要共享 CSS / SCSS 檔案放置在 `/resources/assets/scss` 目錄下，包含元件樣式、版面樣式等。
+  - 各 MVC 頁面 CSS / SCSS 檔案放在 `/src/Module/{Stage}/{Subject}/assets/` 目錄下。
+  - 靜態頁面沒有自己的 assets 目錄，可以考慮先用 Blade macro 或放在 `/assets/scss/front/page/` 下。
+- Images 檔案
+  - Images 檔案放置在 `/resources/assets/images` 目錄下，包含元件圖片、版面圖片等。
+  - 依照頁面或 MVC 結構切分子目錄
+    - 前台頁面 `/resources/assets/images/front/{aaa/bbb}/` 下。
+    - 後台頁面 `/resources/assets/images/admin/{aaa/bbb}/` 下。
+    - 共用圖片如 icons / logos: `/resources/assets/images/global/` 下。
+  - 引入 Images 時請使用 `$asset->path('~/images/...')` 取得正確路徑，見 `../../../windwalker/references/knowledge/frontend-and-assets.md`
