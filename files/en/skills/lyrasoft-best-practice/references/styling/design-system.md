@@ -14,7 +14,7 @@ The Design System page is the first required step before implementing layouts; i
   - PHP: <https://raw.githubusercontent.com/lyrasoft/outsource-layout-template/refs/heads/main/entries/design-system.blade.php>
   - Vue: <https://raw.githubusercontent.com/lyrasoft/outsource-layout-template/refs/heads/main/resources/vue/DesignSystem.vue> (the Vue version is not currently preferred)
 - Place the file at `views/front/page/theme/design-system.blade.php`.
-  - The `theme` directory is protected. Open it at `/dev.php/page/theme/design-design`.
+  - The `theme` directory is protected. Open it at `/dev.php/page/theme/design-system`.
 - Make this page the first item in the main menu; if that is not possible, put it in the Footer.
 - See the Static Page documentation: <https://windwalker.io/documentation/luna/content-management/page.md#static-page>
 

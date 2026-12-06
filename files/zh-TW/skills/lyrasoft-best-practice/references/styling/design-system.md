@@ -14,7 +14,7 @@ Design System 頁面是切版前第一個必要步驟，用以正確規範後續
   - PHP <https://raw.githubusercontent.com/lyrasoft/outsource-layout-template/refs/heads/main/entries/design-system.blade.php>
   - Vue 版本見 <https://raw.githubusercontent.com/lyrasoft/outsource-layout-template/refs/heads/main/resources/vue/DesignSystem.vue> 但我們目前不會優先使用 Vue 版本。
 - 放置位置為 `views/front/page/theme/design-system.blade.php`
-  - 因為 theme 會受到保護，網址要用 `/dev.php/page/theme/design-design` 打開。
+  - 因為 theme 會受到保護，網址要用 `/dev.php/page/theme/design-system` 打開。
 - 將該頁面設為主選單第一項（無法放置時改放 Footer）
 - Page 文件參考 Static Page: <https://windwalker.io/documentation/luna/content-management/page.md#static-page>
 

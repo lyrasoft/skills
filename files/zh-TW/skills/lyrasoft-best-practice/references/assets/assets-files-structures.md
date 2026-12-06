@@ -11,7 +11,7 @@
 - CSS / SCSS 檔案
   - 主要共享 CSS / SCSS 檔案放置在 `/resources/assets/scss` 目錄下，包含元件樣式、版面樣式等。
   - 各 MVC 頁面 CSS / SCSS 檔案放在 `/src/Module/{Stage}/{Subject}/assets/` 目錄下。
-  - 靜態頁面沒有自己的 assets 目錄，可以考慮先用 Blade macro 或放在 `/assets/scss/front/page/` 下。
+  - 靜態頁面沒有自己的 assets 目錄，可以考慮先用 Blade macro 或放在 `/assets/scss/front/pages/` 下。
 - Images 檔案
   - Images 檔案放置在 `/resources/assets/images` 目錄下，包含元件圖片、版面圖片等。
   - 依照頁面或 MVC 結構切分子目錄

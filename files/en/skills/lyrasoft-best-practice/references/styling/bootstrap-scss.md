@@ -169,10 +169,13 @@ When extending spacers or adding classes with `$utilities`, merge with existing 
 // Ensure the required imports are included at the beginning
 // _variables.scss
 // ...
-@import "./node_modules/bootstrap/scss/functions";
-@import "./node_modules/bootstrap/scss/variables";
-@import "./node_modules/bootstrap/scss/mixins";
-@import "./node_modules/bootstrap/scss/maps";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/utilities";
+@import "bootstrap/scss/utilities/api";
 
 // Bad: overwrite the map and lose Bootstrap's default utilities
 $utilities: (

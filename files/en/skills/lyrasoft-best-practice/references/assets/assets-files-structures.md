@@ -11,7 +11,7 @@
 - CSS / SCSS files
   - Shared CSS / SCSS files, including component and layout styles, are under `/resources/assets/scss`.
   - MVC page CSS / SCSS files are under `/src/Module/{Stage}/{Subject}/assets/`.
-  - Static pages do not have their own assets directory. Consider using a Blade macro or placing styles under `/assets/scss/front/page/`.
+  - Static pages do not have their own assets directory. Consider using a Blade macro or placing styles under `/assets/scss/front/pages/`.
 - Images
   - Store image files, including component and layout images, under `/resources/assets/images`.
   - Organize them into subdirectories by page or MVC structure:
