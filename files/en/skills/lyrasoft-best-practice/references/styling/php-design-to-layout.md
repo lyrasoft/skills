@@ -29,6 +29,7 @@
 - Use `l-main-header` and `l-main-footer` as wrapper classes for headers and footers.
 - For header menus, prioritize `<x-menu-root :menu="$menu" class="navbar-nav" dropdown tag="ul"></x-menu-root>` to display hover dropdown menus.
   - For detailed menu documentation or mobile offcanvas menu requirements, refer to the [Luna menu quick reference](https://lyrasoft.atlassian.net/wiki/spaces/Windwalker/pages/1632075786/Luna).
+- If the header is designed to be sticky, also add `scroll-padding-top` to the `html` element so page scrolling has a consistent offset and does not obscure the target.
 
 ### Banners and heroes
 
@@ -58,7 +59,7 @@
 
 ## Cautions
 
-### CSS/JS
+### CSS/JS locations and imports
 
 @../assets/css-js-imports.md
 
@@ -72,6 +73,11 @@
 - Avoid changing Design System components or overriding them globally unless necessary. Ask the user if unsure.
 - If you find an obvious Design System issue, report it to the user and wait for confirmation before making changes or filing an issue.
 - For styles or components not covered by the Design System, first implement them within the page scope. Ask the user whether they should be added to the Design System as dedicated components.
+
+### Layout and components
+
+- For styles that clearly indicate links, such as News or Articles lists, add an `<a href="#">` in advance; do not use only a `<div>` or `<li>`, so the styles remain correct when a real link is added.
+  - If you are concerned about a Code Review flag, add a comment noting that a real link will be added later.
 
 ### Mock data
 

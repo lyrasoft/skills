@@ -30,7 +30,7 @@ Design System 頁面是切版前第一個必要步驟，用以正確規範後續
 
 ## 注意事項
 
-### CSS/JS
+### CSS/JS 位置與引入
 
 @../assets/css-js-imports.md
 

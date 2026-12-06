@@ -30,7 +30,7 @@ Adjust component styles to match the Figma Design System, and ensure the followi
 
 ## Cautions
 
-### CSS/JS
+### CSS/JS locations and imports
 
 @../assets/css-js-imports.md
 
@@ -55,9 +55,12 @@ Good: Keep unmodified BS components exactly where they are; if they break, the S
 **Why?** A website may have a second or third phase of changes; removing components causes rework.
 
 ```text
-Bad: Directly override Bootstrap component styles or delete existing BS components
-Good: Inherit and modify additional styles (see the link above); create a separate section for project-specific components
+Bad: Directly modify the HTML of a Bootstrap component
+Good: Apply styles to the existing HTML structure; add project-specific components in a separate section
 ```
+
+- For styles that clearly indicate links, such as News or Articles lists, add an `<a href="#">` in advance instead of using only a `<div>` or `<li>`, so the styles remain correct when a real link is added.
+  - If you are concerned about a Code Review flag, add a comment noting that a real link will be added later.
 
 ### Image handling
 

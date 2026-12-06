@@ -29,6 +29,7 @@
 - Header / Footer 的 wrapper class 可以用 `l-main-header` / `l-main-footer`
 - Header 選單優先使用 `<x-menu-root :menu="$menu" class="navbar-nav" dropdown tag="ul"></x-menu-root>` 以顯示 hover 下拉選單 
   - 詳細選單文件，或者若有 Mobile offcanvas 選單需求，請直接看 [Luna 選單功能快速手冊](https://lyrasoft.atlassian.net/wiki/spaces/Windwalker/pages/1632075786/Luna)
+- 如果 Header 設計為 sticky，請額外在 `html` 加上 `scroll-padding-top` 讓頁面滾動統一位移避免蓋住目標。
 
 ### Banner / Hero 等
 
@@ -58,7 +59,7 @@
 
 ## 注意事項
 
-### CSS/JS
+### CSS/JS 位置與引入
 
 @../assets/css-js-imports.md
 

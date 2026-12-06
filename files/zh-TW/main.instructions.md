@@ -23,7 +23,8 @@
 ## 指引文件目錄說明
 
 - `README.md`：專案總覽與共用標準
-- `AGENTS.md`：協作者與 AI agent 的基本指引
+  - 原則上只更新 `## 規格文件` 部分，詳細專案功能說明放置到 `./docs/` 內
+- `AGENTS.md`：協作者與 AI agent 的基本指引，通常指向本檔案，不需更新。
 - `instructions`：repository-level 規則與內容分流說明
   - 盡可能簡短，條列式，指向任務內容到合適的文件
   - 可能根據不同任務與適用的檔案路徑切割，並用 `applyTo:` front-matter 指定適用範圍

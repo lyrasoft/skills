@@ -11,6 +11,7 @@
 - `instructions`：repository-level 規則與內容分流說明
 - `skills`：共用技能與模板
 - `docs`：長篇文件與範本
+  - 專案根目錄 `README.md` 不需編寫功能文件，可放置到 `./docs/` 內
 
 詳細介紹可參考 `../main.instructions.md#指引文件目錄說明`
 
