@@ -84,6 +84,7 @@ const url = route('user_delete', { id: 5 }); // /admin/user/delete?id=5
 - [Script 載入](https://windwalker.io/documentation/unicorn/services/script-loading.md)
 - [Unicorn JS](https://windwalker.io/documentation/unicorn/javascript-frontend/unicorn-js.md)
 - [資料傳遞](https://windwalker.io/documentation/unicorn/javascript-frontend/basics/data-transfer.md)
+- [Macro](https://windwalker.io/documentation/unicorn/javascript-frontend/basics/macros.md)
 - [翻譯](https://windwalker.io/documentation/unicorn/javascript-frontend/utilities/translation.md)
 - [主題設定](https://windwalker.io/documentation/unicorn/introduction/theming.md)
 - [編輯器](https://windwalker.io/documentation/unicorn/javascript-frontend/ui/editors.md)
