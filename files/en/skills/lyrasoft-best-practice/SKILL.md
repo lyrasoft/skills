@@ -16,7 +16,9 @@ Provide shared development best practices for LYRASOFT projects so developers ca
 
 ## Scope and guidance
 
-- Windwalker ORM best practices (query grouping, typed entities, N+1 queries, duplicate-data protection): `references/windwalker/orm-best-practices.md`
+- Windwalker best practices:
+  - ORM (query grouping, typed entities, N+1 queries, duplicate-data protection): `references/windwalker/orm-best-practices.md`
+  - TypeScript in MVC: `references/windwalker/mvc-ts-best-practices.md`
 - Coding standards (`references/cs/`):
   - BEM naming concepts and conventions: `references/cs/bem.md`
   - CSS / SCSS coding style: `references/cs/css-cs.md`

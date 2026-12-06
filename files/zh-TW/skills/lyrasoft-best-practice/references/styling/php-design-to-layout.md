@@ -79,6 +79,10 @@
 - 明顯為連結用的樣式，如 News、Articles 列表，預先將 `<a href="#">` 做上去，不要只有 `<div>` or `<li>` 以免真的套用連結時樣式跑掉。
   - 若擔心遭到 Code Review 回報，加上註解表示未來將加入正式連結
 
+### JS/TS 編寫
+
+- TypeScript in MVC Best Practice: `../windwalker/mvc-ts-best-practices.md`
+
 ### 假資料
 
 - 預期某些版面應該是動態資料時，可先用變數裝載假資料，並註解 `// Todo:` 提醒取代

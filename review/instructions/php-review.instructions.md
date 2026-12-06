@@ -6,6 +6,10 @@ applyTo: "**"
 
 審查 PHP 程式碼變更、PR 或 diff 時，請遵守以下規則。
 
+## 程式碼品質標準
+
+@files/zh-TW/skills/lyrasoft-best-practice/references/cs/php-code-quality.md
+
 ## Migrations 變更
 
 一但偵測到 `resources/migrations/**` 下的現有檔案修改（非新建檔案），請發出提醒，確認網站 Schema 是否已 freeze，是否需要建立新 migration。

@@ -24,6 +24,7 @@
   - [SQL 審查指引](instructions/sql-review.instructions.md) 
   - [Windwalker 4 開發指引](/files/zh-TW/instructions/windwalker.instructions.md) 
 - 前端
+  - [TypeScript 審查指引](instructions/ts-review.instructions.md)
   - [Vue 審查指引](instructions/vue-review.instructions.md)
 
 ## 參考文件

@@ -51,8 +51,10 @@ Windwalker 內進行前端 js 開發或者 HTML / Blade / CSS / SCSS / Vue 套�
 - `./cs.instructions.md` 程式碼規範指引。
 - `../skills/lyrasoft-best-practice/references/cs/css-cs.md` CSS / SCSS 規範指引。
 - `../skills/lyrasoft-best-practice/references/styling/design-system.md` Design System 切版標準規範。
+- `../skills/lyrasoft-best-practice/references/styling/php-design-to-layout.md` 一般切版標準規範。
 - `../skills/lyrasoft-best-practice/references/organizing/css-scss-organizing.md` CSS / SCSS 組織規範指引。
 - `../skills/lyrasoft-best-practice/references/styling/bootstrap-scss.md` Bootstrap / SCSS 規範指引。
+- `../skills/lyrasoft-best-practice/references/windwalker/mvc-ts-best-practices.md` TypeScript in MVC 規範指引。
 - `../skills/windwalker/references/development-app/vue-development.md` Vue 開發指引。
 
 ### Windwalker / Unicorn / Luna 內部套件開發

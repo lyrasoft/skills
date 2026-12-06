@@ -51,8 +51,10 @@ For frontend JS development or HTML / Blade / CSS / SCSS / Vue theming in Windwa
 - `./cs.instructions.md` Code style guidance.
 - `../skills/lyrasoft-best-practice/references/cs/css-cs.md` CSS / SCSS standards.
 - `../skills/lyrasoft-best-practice/references/styling/design-system.md` Design System theming standards.
+- `../skills/lyrasoft-best-practice/references/styling/php-design-to-layout.md` General layout implementation standards.
 - `../skills/lyrasoft-best-practice/references/organizing/css-scss-organizing.md` CSS / SCSS organization standards.
 - `../skills/lyrasoft-best-practice/references/styling/bootstrap-scss.md` Bootstrap / SCSS standards.
+- `../skills/lyrasoft-best-practice/references/windwalker/mvc-ts-best-practices.md` TypeScript in MVC best practices.
 - `../skills/windwalker/references/development-app/vue-development.md` Vue development guidance.
 
 ### Windwalker / Unicorn / Luna internal package development

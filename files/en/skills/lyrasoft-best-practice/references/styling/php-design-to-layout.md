@@ -79,6 +79,10 @@
 - For styles that clearly indicate links, such as News or Articles lists, add an `<a href="#">` in advance; do not use only a `<div>` or `<li>`, so the styles remain correct when a real link is added.
   - If you are concerned about a Code Review flag, add a comment noting that a real link will be added later.
 
+### Writing JS/TS
+
+- TypeScript in MVC best practices: `../windwalker/mvc-ts-best-practices.md`
+
 ### Mock data
 
 - When a layout is expected to use dynamic data, use a variable for mock data and add a `// Todo:` comment reminding developers to replace it.
