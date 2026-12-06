@@ -13,16 +13,18 @@
 
 ## 規範文件
 
+- [總指引（審查範圍包含各類程式語言時）](../files/zh-TW/skills/lyrasoft-best-practice/references/cs/code-quality-index.md)
 - HTML / CSS / SCSS 切版相關規範
   - [Assets 檔案管理審查指引](instructions/assets-review.instructions.md)
-  - [CSS / SCSS 標準規範](/files/zh-TW/skills/lyrasoft-best-practice/references/cs/css-cs.md)
-  - [修改 Bootstrap 變數、自定義顏色](/files/zh-TW/skills/lyrasoft-best-practice/references/styling/bootstrap-scss.md)
-  - [BEM 命名規範](/files/zh-TW/skills/lyrasoft-best-practice/references/cs/bem.md)
-  - [前端樣式相關 Best Practice](/files/zh-TW/skills/lyrasoft-best-practice/references/styling/)
+  - [CSS / SCSS Code Style](../files/zh-TW/skills/lyrasoft-best-practice/references/cs/css-cs.md)
+  - [CSS / SCSS 品質規範](../files/zh-TW/skills/lyrasoft-best-practice/references/cs/css-code-quality.md)
+  - [修改 Bootstrap 變數、自定義顏色](../files/zh-TW/skills/lyrasoft-best-practice/references/styling/bootstrap-scss.md)
+  - [BEM 命名規範](../files/zh-TW/skills/lyrasoft-best-practice/references/cs/bem.md)
+  - [切版相關 Best Practice](../files/zh-TW/skills/lyrasoft-best-practice/references/styling/)
 - PHP 與後端
   - [PHP 審查指引](instructions/php-review.instructions.md) 
   - [SQL 審查指引](instructions/sql-review.instructions.md) 
-  - [Windwalker 4 開發指引](/files/zh-TW/instructions/windwalker.instructions.md) 
+  - [Windwalker 4 開發指引](../files/zh-TW/instructions/windwalker.instructions.md)
 - 前端
   - [TypeScript 審查指引](instructions/ts-review.instructions.md)
   - [Vue 審查指引](instructions/vue-review.instructions.md)
@@ -30,5 +32,5 @@
 ## 參考文件
 
 - [Windwalker 4 官方文件 llms.txt](https://windwalker.io/llms.txt) - Windwalker 4 專案的官方文件索引，提供各種開發相關的文件連結。
-  - [官方文件 REST API](https://docs.windwalker.io/search) - Windwalker 4 專案的官方文件搜尋工具，提供快速搜尋專案相關文件的功能。
+  - [官方文件搜尋 API](https://docs-search.windwalker.io/search) - 使用 POST JSON 搜尋 Windwalker 4 官方文件。
   - [官方文件 MCP](https://docs-search.windwalker.io/mcp) - Windwalker 4 專案的官方文件 MCP (type=http) 伺服器，提供文件搜尋與查詢功能。

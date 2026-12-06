@@ -52,13 +52,13 @@ Windwalker uses the JSON API format: <https://windwalker.io/documentation/framew
 
 The response format is:
 
-```
+```ts
 {
-    "status": number,
-    "message": string,
-    "data": any,
-    "success": boolean,
-    "code": string
+  "status": number,
+  "message": string,
+  "data": any,
+  "success": boolean,
+  "code": string
 }
 ```
 
@@ -73,7 +73,7 @@ const { post } = useHttpClient();
 const res = await post<ApiReturn<FooItem>>('@some_ajax/foo', { id: 123 });
 
 if (res.success) {
-    const item = res.data.data;
+  const item = res.data.data;
 }
 
 res.data.success;
@@ -121,19 +121,28 @@ TOOLKIT_TYPE_GEN_DEST=app/src/types
 
 - If an external package includes native TypeScript declarations, import them directly.
 - If it does not include native TypeScript declarations, first try installing `@types/{package}`.
-- If `@types/{package}` is unavailable, or the package must be loaded with `<script>` or `$asset->js()`, add type declarations for the features you use to `resources/assets/src/types/index.ts`.
-  - Example: <https://lyrasoft.atlassian.net/wiki/spaces/MEG/pages/2271346690/MF-011>
+- If `@types/{package}` is unavailable, or the package must be loaded with `<script>` or `$asset->js()`, add type declarations for the features you use under `resources/assets/src/types/`.
 
 ```ts
+// In global.d.ts
 import someGlobal from 'some-package';
 
 declare global {
-  var some = someGlobal;
-  var SomeUmdPackage = {
+  // Declare an existing module loaded via UMD
+  const some: typeof someGlobal;
+
+  // Manually declare a global object
+  const SomeUmdPackage: {
     hello: (name: string) => void;
     // ...
   }
 
   // more...
+}
+
+// For an existing JS module without @types, put the declaration in a separate {module}.d.ts file.
+declare module 'module-name' {
+    export interface SomeModule {
+    }
 }
 ```

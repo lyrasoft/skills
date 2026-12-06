@@ -54,11 +54,11 @@ Windwalker 具有 JSON API 格式 <https://windwalker.io/documentation/framework
 
 ```ts
 {
-    "status": number,
-    "message": string,
-    "data": any,
-    "success": boolean,
-    "code": string
+  "status": number,
+  "message": string,
+  "data": any,
+  "success": boolean,
+  "code": string
 }
 ```
 
@@ -73,7 +73,7 @@ const { post } = useHttpClient();
 const res = await post<ApiReturn<FooItem>>('@some_ajax/foo', { id: 123 });
 
 if (res.success) {
-    const item = res.data.data;
+  const item = res.data.data;
 }
 
 res.data.success;
@@ -121,19 +121,28 @@ TOOLKIT_TYPE_GEN_DEST=app/src/types
 
 - 如果外部套件有原生 TS 宣告，可直接 import
 - 如果沒有原生 TS 宣告，先嘗試安裝 `@types/{package}`
-- 如果沒有 `@types/{package}`，或者該套件必須用 `<script>` or `$asset->js()` 載入，依照使用到的功能自己在 `resources/assets/src/types/index.ts` 裡面補上型別宣告
-  - 實際案例 <https://lyrasoft.atlassian.net/wiki/spaces/MEG/pages/2271346690/MF-011>
+- 如果沒有 `@types/{package}`，或者該套件必須用 `<script>` or `$asset->js()` 載入，依照使用到的功能自己在 `resources/assets/src/types/` 裡面補上型別宣告 
 
 ```ts
+// In global.d.ts
 import someGlobal from 'some-package';
 
 declare global {
-  var some = someGlobal;
-  var SomeUmdPackage = {
+  // 既有的 Module 採用 UMD 載入時的宣告方式
+  const some: typeof someGlobal;
+
+  // 手動宣告全域物件
+  const SomeUmdPackage: {
     hello: (name: string) => void;
     // ...
   }
   
   // more...
+}
+
+// 既有 JS Module 但沒有 @types 時，宣告要放在獨立的 {module}.d.ts
+declare module 'module-name' {
+    export interface SomeModule {
+    }
 }
 ```
