@@ -176,7 +176,6 @@ a {
 @import "bootstrap/scss/mixins";
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/utilities";
-@import "bootstrap/scss/utilities/api";
 
 // Bad: 直接覆寫，會丟失 Bootstrap 預設的 utilities
 $utilities: (

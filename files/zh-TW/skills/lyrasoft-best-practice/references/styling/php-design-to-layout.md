@@ -83,6 +83,10 @@
 
 - TypeScript in MVC Best Practice: `../windwalker/mvc-ts-best-practices.md`
 
+### 視覺特效與動態功能
+
+@web-effect.md
+
 ### 假資料
 
 - 預期某些版面應該是動態資料時，可先用變數裝載假資料，並註解 `// Todo:` 提醒取代

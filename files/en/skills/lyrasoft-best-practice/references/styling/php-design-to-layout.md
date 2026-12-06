@@ -83,6 +83,10 @@
 
 - TypeScript in MVC best practices: `../windwalker/mvc-ts-best-practices.md`
 
+### Visual Effects and Dynamic Features
+
+@web-effect.md
+
 ### Mock data
 
 - When a layout is expected to use dynamic data, use a variable for mock data and add a `// Todo:` comment reminding developers to replace it.

@@ -175,7 +175,6 @@ When extending spacers or adding classes with `$utilities`, merge with existing 
 @import "bootstrap/scss/mixins";
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/utilities";
-@import "bootstrap/scss/utilities/api";
 
 // Bad: overwrite the map and lose Bootstrap's default utilities
 $utilities: (

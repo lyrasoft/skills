@@ -5,30 +5,23 @@
 ## 整體流程
 
 - PHP 端的 Script 物件（例如 `UnicornScript`、`BootstrapScript`、`FormScript`、`EditorScript`）負責宣告要載入的前端入口。
-- `init()` 會註冊 `@vite` 入口。依模式不同：
-  - next 模式：輸出 import map，以 ES module 載入。
-  - classic 模式：使用 SystemJS 載入。
-- `main()` 會把 URI 資料、翻譯與 CSRF token 等資料寫入頁面，供前端讀取。
-- 前端入口（`@main`）透過 `importMainThen()`、`importThen()`、`importScript()`、`addInitialise()` 等 helper 載入模組並執行初始化。
-- Helper 在每個 script 物件中只會執行一次，並在同一個請求內共用。
+- FrontMiddleware|AdminMiddleware 會呼叫 `init()` 與 `main()`，把 Unicorn 初始化同時註冊 `@vite/` & `~/` 路徑。
+- 官方文件
+  - Windwalker Coee JS Development:  <https://windwalker.io/documentation/framework/frontend/javascript.md>
+  - Unicorn JS: <https://windwalker.io/documentation/unicorn/javascript-frontend/unicorn-js.md>
 
 ## 前端 App 與 Adapter
 
-- `useUnicorn()` 回傳單例（singleton）應用程式，提供：
-  - 事件：`on`、`once`、`off`、`trigger`
-  - 依賴注入：`provide`、`inject`、`use`
-  - 資料：`data()`、`useMacro`
-- `loaded` 事件在 DOMContentLoaded 後只觸發一次。
-- 入口檔中呼叫 `useUnicornPhpAdapter()`，即可建立與 PHP 端的連接。
+- Windwalker Core 本身的 App 會將所有 views 的路徑在 main.ts 展開，若要 debug 可追蹤 chunks。
+- `useUnicorn()` 取得 `u` 物件，提供 event bus, macro, data, route, trans 等方法。
+- 入口檔中呼叫 `useUnicornPhpAdapter()`，即可建立與 PHP 端的連接，這是透過 macro 做到的。（Unicorn macro 與 Blade macro 不同，不要混淆）
 - `pushUnicornToGlobal()` 會把 `u` 暴露給 inline script 使用。
-- 透過 `useImport()` 載入套件時，需要 import map 支援。
-- 同一個套件不要同時使用 `import` 與 `useImport()`，否則會重複載入。
+- 同一個套件不要同時使用 `import` 與 `useImport()`，否則會重複載入，新專案一律優先用 ES import。
 
 ## 資料傳遞
 
-- PHP 端只會把資料寫入一次，寫入 `document.__unicorn`，且在頁面腳本執行前完成。
-- 在渲染頁面的類別中注入 `UnicornScript`，同一請求共用同一個實例。
-- PHP 端的寫入方法：
+- `UnicornScript->data()` 可把資料傳給前端，JS 端用 `data()` 讀取。
+- PHP 端的資料傳遞方法有：
   - `data(name, value)`：儲存任意值。同名時預設合併；第三個參數傳 `false` 會取代。
   - `translate('key')` 或 `translate('prefix.*')`：複製翻譯字串到 `unicorn.languages`，只複製頁面需要的 key。
   - `addRoute(name, path)`：註冊具名網址。
@@ -69,8 +62,6 @@ const url = route('user_delete', { id: 5 }); // /admin/user/delete?id=5
 
 - `useTinymce(selector)` 與 `useNuxtEditor(selector)` 會回傳控制器，提供 `getValue`、`setValue`、`insert`、`setEditable`。
 - 同一個 selector 重複呼叫會得到同一個控制器。
-- TinyMCE 的選項會合併到 `tinymce.init()`。
-- 上傳事件為 `upload-start`、`upload-success`、`upload-error`、`upload-complete`。
 - `TinymceEditorField` 繼承 `TextareaField`：
   - 工具列預設有 `full` 與 `simple` 兩種。
   - 可透過 `editorOptions()`、`uploadProfile()`、`imageUploadUrl()`、`stackName()`（預設 `uploading`）調整。
@@ -78,6 +69,7 @@ const url = route('user_delete', { id: 5 }); // /admin/user/delete?id=5
 - `NuxtEditorField` 基於 TipTap / Nuxt UI `UEditor`：
   - 格式可為 `html`、`markdown`、`json`。
   - 透過 `NuxtFieldOptions` 與 `configureOptions()` 設定，建立時會觸發 `nuxt-editor:create`。
+- 編輯器與許多元件都共用 `uploading` stack 來控制上傳過程的按鈕鎖定。
 
 ## 參考連結
 
