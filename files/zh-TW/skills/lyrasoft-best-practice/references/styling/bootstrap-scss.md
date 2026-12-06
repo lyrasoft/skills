@@ -129,6 +129,39 @@ a {
 }
 ```
 
+## 檔案放置正確位置
+
+不要把所有覆蓋 BS 的 classes 放到單一 `_extend.scss`，而是依照元件、版面、頁面放到對應的 SCSS 檔案中。
+
+```scss
+@import "components/card";
+@import "components/buttons";
+@import "components/forms";
+```
+
+元件檔案內，可以包含覆蓋的樣式與自訂 class。
+
+```scss
+// BS
+.btn {
+  transition: ...;
+}
+
+.btn-xl {
+  // ...
+}
+
+// 自訂 class
+.btn--more {
+  // ...
+}
+
+.btn-wrapper {
+  // ...
+}
+```
+
+
 ## 自訂實用 class
 
 擴充 spacers 或用 `$utilities` 新增 class 時，需合併既有值，不要覆寫。
