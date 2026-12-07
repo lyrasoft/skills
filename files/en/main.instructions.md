@@ -23,7 +23,7 @@ See `instructions/architecture.instructions.md`
 ## Guidance document directory
 
 - `README.md`: Project overview and shared standards
-  - In general, update only the `## Specifications` section; put detailed project feature documentation in `./docs/`.
+  - In general, use the `## Specifications` section only for external links; put all other detailed project features and specifications in `./docs/`.
 - `AGENTS.md`: Basic guidance for contributors and AI agents
   - It usually points to this file and does not need to be updated.
 - `instructions`: Repository-level rules and content-routing guidance

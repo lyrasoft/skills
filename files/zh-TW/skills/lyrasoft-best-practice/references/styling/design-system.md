@@ -44,6 +44,11 @@ Design System 頁面是切版前第一個必要步驟，用以正確規範後續
 - 不要直接將 Bootstrap 元件HTML改掉。在原有 HTML 結構下套用樣式，專案專屬元件另建新區塊。
 - 明顯為連結用的樣式，如 News、Articles 列表，預先將 `<a href="#">` 做上去，不要只有 `<div>` or `<li>` 以免真的套用連結時樣式跑掉。
   - 若擔心遭到 Code Review 回報，加上註解表示未來將加入正式連結
+- 注意元件 global 覆蓋時，不要影響到其他元件。如果設計上兩者是分開的，就應該隔離他們的覆蓋樣式。
+  - 例如 btn radius 可能影響到 input radius，可以單純只改 btn radius，或是 input radius 獨立設定。依照「預設值影響範圍多大」去決定。
+- 可根據設計稿決定是否把某些特殊元件變體額外命名。例如：
+  - 超過原本 lg size 的按鈕，可以給予一個 `btn-hero` or `btn-xl` 的 class，並在 Design System 建立新的元件變體
+  - 組合多個特數樣式的元件變體，例如 `btn btn-lg rounded-pill border-top-1 shadow` 可以直接給予一個 `btn-main` or `btn-xxx` 的專屬名稱
 
 ### 圖片處理
 

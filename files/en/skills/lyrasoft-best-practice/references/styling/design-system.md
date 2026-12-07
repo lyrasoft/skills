@@ -61,6 +61,11 @@ Good: Apply styles to the existing HTML structure; add project-specific componen
 
 - For styles that clearly indicate links, such as News or Articles lists, add an `<a href="#">` in advance instead of using only a `<div>` or `<li>`, so the styles remain correct when a real link is added.
   - If you are concerned about a Code Review flag, add a comment noting that a real link will be added later.
+- When applying global overrides to components, ensure they do not affect other components. If the design treats components separately, isolate their override styles.
+  - For example, changing the button radius may also affect the input radius. You can change only the button radius or configure the input radius separately. Decide based on the scope of the default value's effects.
+- Depending on the design, give special component variants their own names. For example:
+  - A button larger than the existing `lg` size could use a `btn-hero` or `btn-xl` class, with the new component variant added to the Design System.
+  - A component variant combining multiple special styles, such as `btn btn-lg rounded-pill border-top-1 shadow`, could be given a dedicated name such as `btn-main` or `btn-xxx`.
 
 ### Image handling
 
