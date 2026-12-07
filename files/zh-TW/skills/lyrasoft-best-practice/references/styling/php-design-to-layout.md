@@ -65,9 +65,10 @@
 
 ## 注意事項
 
-### CSS/JS 位置與引入
+### CSS/JS
 
-@../assets/css-js-imports.md
+- 位置與引入方式見 `../assets/css-js-imports.md`
+- 所有動態都不需要考量 `prefers-reduced-motion` 設定，除非使用者明確說要處理
 
 ### 圖片處理
 

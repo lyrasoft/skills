@@ -65,9 +65,10 @@
 
 ## Cautions
 
-### CSS/JS locations and imports
+### CSS/JS
 
-@../assets/css-js-imports.md
+- See `../assets/css-js-imports.md` for locations and import methods.
+- Effects do not need to account for the `prefers-reduced-motion` setting unless the user explicitly requests it.
 
 ### Image handling
 
