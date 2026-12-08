@@ -7,6 +7,7 @@ Applies when a project uses PHP / the Windwalker framework. Load `../skills/wind
   - Search API <https://docs-search.windwalker.io/search> - POST JSON: `{"messages": [{"role": "user","content": "Search text..."}]}`
   - MCP tool `windwalker-docs-search`
   - Chat API <POST https://docs-search.windwalker.io/chat/completions> - OpenAI Chat Completions API
+  - Confluence Atlassian MCP
   - More remote documentation search channels `./skills-lookup.instructions.md`
 - First read `../skills/windwalker/SKILL.md` to understand the list of Windwalker development skills, then develop according to its categories and guidance.
 - When work is related to the Windwalker framework and no suitable guidance can be found in the instructions or skills, search the official documentation and MCP tools first. If they still do not provide an answer, use the Chat API to ask questions about the official documentation.
