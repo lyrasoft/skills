@@ -24,8 +24,6 @@ See `instructions/architecture.instructions.md`
 
 - `README.md`: Project overview and shared standards
   - In general, use the `## Specifications` section only for external links; put all other detailed project features and specifications in `./docs/`.
-- `AGENTS.md`: Basic guidance for contributors and AI agents
-  - It usually points to this file and does not need to be updated.
 - `instructions`: Repository-level rules and content-routing guidance
   - Keep these as concise bullet points that direct tasks to the appropriate documents.
   - They may be split by task type and file applicability, using `applyTo:` front matter to specify where they apply.

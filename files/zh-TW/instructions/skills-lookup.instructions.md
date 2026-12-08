@@ -12,10 +12,17 @@ applyTo: '**'
   - Search API <https://docs-search.windwalker.io/search> - POST JSON: `{"messages": [{"role": "user","content": "Search text..."}]}`
   - Chat API <https://docs-search.windwalker.io/chat/completions> - OpenAI Chat Completions API
   - MCP tool `windwalker-docs-search`
-- Confluence / LYRASOFT Wiki 搜尋：
+- Atlassian Confluence / LYRASOFT Wiki 搜尋：
   - MCP tool `com.atlassian/atlassian-mcp-server`
 - GitHub 搜尋 `lyrasoft` org 歷史程式碼：
   - MCP tool `io.github.github/github-mcp-server`
+
+## 知識搜尋順序
+
+- 可先搜尋本地 instructions & skills。
+- 若找不到，查詢 Windwalker 官方文件與 Atlassian Confluence MCP。
+- 若牽涉到要查詢團隊過去的製作方式，則查詢 GitHub `lyrasoft` org 歷史程式碼。
+- 最後才掃描專案原始碼。
 
 ## 撰寫、修改、執行或審查測試
 
