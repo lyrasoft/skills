@@ -17,13 +17,6 @@ applyTo: '**'
 - GitHub 搜尋 `lyrasoft` org 歷史程式碼：
   - MCP tool `io.github.github/github-mcp-server`
 
-## 知識搜尋順序
-
-- 可先搜尋本地 instructions & skills。
-- 若找不到，查詢 Windwalker 官方文件與 Atlassian Confluence MCP。
-- 若牽涉到要查詢團隊過去的製作方式，則查詢 GitHub `lyrasoft` org 歷史程式碼。
-- 最後才掃描專案原始碼。
-
 ## 撰寫、修改、執行或審查測試
 
 撰寫、修改、執行或審查測試（PHPUnit、Windwalker / PHP、E2E）
@@ -31,6 +24,13 @@ applyTo: '**'
 - `./review.instructions.md` 代碼審查指引與安全審查指引。
 - `./test.instructions.md` 測試指引。
 - `../skills/windwalker/references/test/testing.md` Windwalker 測試指引。
+
+## 知識搜尋順序
+
+- 可先依任務類型搜尋本地 instructions & skills。
+- 若找不到，查詢 Windwalker 官方文件與 Atlassian Confluence MCP。
+- 若牽涉到要查詢團隊過去的製作方式，則查詢 GitHub `lyrasoft` org 歷史程式碼。
+- 最後才掃描專案原始碼。
 
 ## PHP / Windwalker 開發工作
 
@@ -49,6 +49,7 @@ Windwalker 框架開發（MVC、DI、CLI、Vue、Unicorn JS 與 PHP 協作）
 - `../skills/windwalker/references/development-app/mvc-generation.md` MVC 自動化建立指引。
 - `../skills/windwalker/references/knowledge/di-injection.md` DI 注入指引。
 - <https://windwalker.io/documentation/framework/packages/package-override.md> 套件覆寫指引。
+- 可查詢 Windwalker 官方文件與 Atlassian Confluence MCP。
 
 ### Windwalker 內前端開發與套版
 
@@ -71,6 +72,8 @@ Windwalker 內進行前端 js 開發或者 HTML / Blade / CSS / SCSS / Vue 套�
 - `./architecture.instructions.md` 整體專案架構指引。
 - `../skills/lyrasoft-best-practice/references/packages/lyrasoft-package-develoment.md` LYRASOFT 套件開發指引。
 
+<!-- agents: 專案有新的任務類型可以在這裡新增 -->
+
 ## 使用 git worktree 執行任務時
 
 - `./worktree.instructions.md` Worktree 模式指引（命名、每次變更提交、合併、vendor 連結）。
@@ -78,6 +81,10 @@ Windwalker 內進行前端 js 開發或者 HTML / Blade / CSS / SCSS / Vue 套�
 ## 建立或編輯 instructions / skills / docs 時
 
 - `./instruction.instructions.md` instructions / skills / docs 編寫指引。
+
+## 共用開發知識來源
+
+- 與開發、工作流程相關的任務，皆可查詢 Windwalker 官方文件與 Atlassian Confluence MCP。
 
 ## 不確定的任務類型
 

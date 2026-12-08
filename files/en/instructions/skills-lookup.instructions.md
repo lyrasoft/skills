@@ -19,9 +19,9 @@ Before starting a task, determine which skills are relevant to its type, then re
 
 ## Knowledge search order
 
-- First search local instructions and skills relevant to the task type.
-- If no relevant information is found, search Windwalker official documentation, and Atlassian Confluence MCP.
-- If the task involves learning how the team has handled something in the past, search historical code in the `lyrasoft` GitHub organization.
+- You can first search local instructions and skills based on the task type.
+- If no relevant information is found, consult Windwalker official documentation and Atlassian Confluence MCP.
+- If the task involves looking up how the team has handled something in the past, search historical code in the `lyrasoft` GitHub organization.
 - Scan the project source code only as a last resort.
 
 ## Writing, modifying, running, or reviewing tests
@@ -49,6 +49,7 @@ For Windwalker framework development (MVC, DI, CLI, Vue, and Unicorn JS / PHP co
 - `../skills/windwalker/references/development-app/mvc-generation.md` MVC scaffolding guidance.
 - `../skills/windwalker/references/knowledge/di-injection.md` DI injection guidance.
 - <https://windwalker.io/documentation/framework/packages/package-override.md> Package Override guidance.
+- You can also consult Windwalker official documentation and Atlassian Confluence MCP.
 
 ### Frontend development and theming in Windwalker
 
@@ -71,6 +72,8 @@ For modifying Windwalker Components / Core / Unicorn / Luna packages, or develop
 - `./architecture.instructions.md` Overall project architecture guidance.
 - `../skills/lyrasoft-best-practice/references/packages/lyrasoft-package-develoment.md` LYRASOFT package development guidance.
 
+<!-- agents: Add new task types here as the project grows. -->
+
 ## Working in a git worktree
 
 - `./worktree.instructions.md` Worktree mode guidance (naming, committing every change, merge, vendor link).
@@ -78,6 +81,10 @@ For modifying Windwalker Components / Core / Unicorn / Luna packages, or develop
 ## Creating or editing instructions / skills / docs
 
 - `./instruction.instructions.md` Guidance for writing instructions / skills / docs.
+
+## Shared development knowledge sources
+
+- For tasks related to development or workflows, you can consult Windwalker official documentation and Atlassian Confluence MCP.
 
 ## Unclear task types
 
