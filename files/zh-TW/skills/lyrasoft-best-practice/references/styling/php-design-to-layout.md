@@ -59,6 +59,7 @@
 
 ### 任何頁面都適用
 
+- 如果目標是靜態 page 頁面應該要有位置與名稱等資訊，例如 `article/article-list` ，若名稱不清楚或無法從設計稿做判斷，請使用者提供。
 - 根據文件將檔案放在正確的位置，依照 header or 指定的選單註冊檔案結構加上選單連結。
   - 頂部導航選單通常位在: `resources/menu/front/mainmenu.menu.php`
   - 選單編寫文件請見: <https://windwalker.io/documentation/luna/systems/menu/static-menus.html#loading-from-files> 

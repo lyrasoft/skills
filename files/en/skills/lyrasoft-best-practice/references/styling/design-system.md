@@ -73,11 +73,13 @@ Good: Apply styles to the existing HTML structure; add project-specific componen
 
 ## Validation
 
+- Use the standard Design System Blade layout and a static page; do not use MVC or a custom layout.
 - Report missing or conflicting styles at handoff, including:
   - Pagination is not designed.
   - Common states such as hover, focus, active, or disabled are missing for a component.
   - A color has too little contrast to meet WCAG 2.1 AA.
   - Changing a component through variables may break other components.
+  - If a component is not in scope, leave it unchanged.
 - When finished, use E2E tests to check for broken components on the page.
 - Confirm that new component styles are complete so unstyled HTML does not show through.
 

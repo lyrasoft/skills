@@ -59,6 +59,7 @@
 
 ### Applicable to any page
 
+- For a static page, specify its location and name, for example `article/article-list`. If the name is unclear or cannot be determined from the design, ask the user to provide it.
 - Put files in the correct locations according to the documentation, and add menu links using the header menu or the specified menu registration structure.
   - The top navigation menu is usually at `resources/menu/front/mainmenu.menu.php`.
   - See the menu documentation: <https://windwalker.io/documentation/luna/systems/menu/static-menus.html#loading-from-files>

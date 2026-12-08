@@ -29,13 +29,13 @@ Read these documents first:
 
 ### Figma layout implementation
 
-If the `figma-design-to-code` skill is not installed in the project, ask the user to install it or, with the user's consent, install it with:
-
-```
-npx skills@latest add figma/mcp-server-guide --skill figma-design-to-code
-```
-
+- If the `figma-design-to-code` skill is not installed in the environment, ask the user to install it in their global skills with:
+  ```
+  npx skills@latest add figma/mcp-server-guide --skill figma-design-to-code
+  ```
+  If you cannot install it yourself, provide the command for the user to run.
 - Use the Figma MCP to inspect the design and create SCSS variables and component styles accordingly.
+- If the target scope is an entire page and the specified page or canvas is large, inspect the design in sections. Ask the user if the scope appears unusual.
 - If the specified design does not match the existing Design System or appears to be the wrong page, report this to the user and wait for confirmation before making changes.
 
 ## Validation

@@ -11,7 +11,7 @@ When a user asks to "add rules to instructions / skills / docs", use these crite
 - `instructions`: Repository-level rules and content-routing guidance
 - `skills`: Shared skills and templates
 - `docs`: Long-form documentation and templates
-  - The project root `README.md` does not need to contain feature documentation; put it under `./docs/`.
+  - The project root `README.md` does not need to contain feature documentation; put it under `../docs/`.
 
 For details, see `../main.instructions.md#guidance-document-directory`
 
