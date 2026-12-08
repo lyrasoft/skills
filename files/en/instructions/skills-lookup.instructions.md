@@ -12,16 +12,17 @@ Before starting a task, determine which skills are relevant to its type, then re
   - Search API <https://docs-search.windwalker.io/search> - POST JSON: `{"messages": [{"role": "user","content": "Search text..."}]}`
   - Chat API <https://docs-search.windwalker.io/chat/completions> - OpenAI Chat Completions API
   - MCP tool `windwalker-docs-search`
-- Atlassian Confluence / LYRASOFT Wiki search:
-  - MCP tool `com.atlassian/atlassian-mcp-server`
+- LYRASOFT Wiki search / Atlassian Confluence MCP:
+  - MCP tool `com.atlassian/atlassian-mcp-server@searchConfluence`
 - Search historical code in the `lyrasoft` GitHub organization:
   - MCP tool `io.github.github/github-mcp-server`
 
 ### Knowledge search order
 
 - You can first search local instructions and skills based on the task type.
-- If no relevant information is found, consult Windwalker official documentation and Atlassian Confluence MCP.
-- If the task involves looking up how the team has handled something in the past, search historical code in the `lyrasoft` GitHub organization.
+- If no relevant information is found, search Windwalker official documentation and use Atlassian Confluence search MCP to search its documentation.
+- If nothing is found, search historical code in the `lyrasoft` GitHub organization.
+  - If the user specifically asks to search historical code, GitHub can be prioritized.
 - Scan the project source code only as a last resort.
 
 ## Writing, modifying, running, or reviewing tests

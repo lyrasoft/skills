@@ -51,6 +51,6 @@
 
 這些段落需保持簡短、可擴充，方便未來新增新的 docs 分類而不必重寫整份指引。
 
-## Skills 搜索
+## Skills 任務知識入口
 
 @instructions/skills-lookup.instructions.md
