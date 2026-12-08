@@ -17,6 +17,14 @@ applyTo: '**'
 - GitHub 搜尋 `lyrasoft` org 歷史程式碼：
   - MCP tool `io.github.github/github-mcp-server`
 
+### 知識搜尋順序
+
+- 可先依任務類型搜尋本地 instructions & skills。
+- 查詢 Windwalker 官方文件
+- 查詢 Atlassian Confluence MCP。
+- 若牽涉到要查詢團隊過去的製作方式，則查詢 GitHub `lyrasoft` org 歷史程式碼。
+- 最後才掃描專案原始碼。
+
 ## 撰寫、修改、執行或審查測試
 
 撰寫、修改、執行或審查測試（PHPUnit、Windwalker / PHP、E2E）
@@ -24,13 +32,6 @@ applyTo: '**'
 - `./review.instructions.md` 代碼審查指引與安全審查指引。
 - `./test.instructions.md` 測試指引。
 - `../skills/windwalker/references/test/testing.md` Windwalker 測試指引。
-
-## 知識搜尋順序
-
-- 可先依任務類型搜尋本地 instructions & skills。
-- 若找不到，查詢 Windwalker 官方文件與 Atlassian Confluence MCP。
-- 若牽涉到要查詢團隊過去的製作方式，則查詢 GitHub `lyrasoft` org 歷史程式碼。
-- 最後才掃描專案原始碼。
 
 ## PHP / Windwalker 開發工作
 

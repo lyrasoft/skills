@@ -17,7 +17,7 @@ Before starting a task, determine which skills are relevant to its type, then re
 - Search historical code in the `lyrasoft` GitHub organization:
   - MCP tool `io.github.github/github-mcp-server`
 
-## Knowledge search order
+### Knowledge search order
 
 - You can first search local instructions and skills based on the task type.
 - If no relevant information is found, consult Windwalker official documentation and Atlassian Confluence MCP.
