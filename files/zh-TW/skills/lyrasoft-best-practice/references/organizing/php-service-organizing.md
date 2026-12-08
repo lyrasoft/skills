@@ -86,3 +86,9 @@ src/
 因涉及自動產生程式碼，維持原位：
 
 - Component、Cache、Middleware、Entity、Repository、Field、Data、Job
+
+## 原始文件
+
+(請使用 Atlassian MCP)
+
+- <https://lyrasoft.atlassian.net/wiki/x/PADWi>

@@ -8,7 +8,6 @@
 SELECT id, title, alias FROM articles WHERE id = 1;
 ```
 
-
 # Query Builder
 
 使用 Windwalker 時，盡量採用 query builder 編寫語法：
@@ -104,3 +103,9 @@ $query->whereRaw('foo = %q', 'foo');
 // Bad
 $query->whereRaw('foo = "foo"'); // <-- 在 PostgreSQL or MSSQL 內會壞掉
 ```
+
+## 原始文件
+
+(請使用 Atlassian MCP)
+
+- <https://lyrasoft.atlassian.net/wiki/x/ToBTbg>

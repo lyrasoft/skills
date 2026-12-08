@@ -156,3 +156,9 @@ For example, `.btn.btn-article-cta` inherits the existing `.btn` styles, rather 
 ### Prefer extending Bootstrap utilities for global styles
 
 For example, use `.rounded-1|2|3|4|5` and `.shadow-lg|xl|xxl` instead of defining `.h-shadow-xxl` yourself, to avoid duplicate maintenance.
+
+## Original sources
+
+(Use Atlassian MCP)
+
+- <https://simular-outsourcing.atlassian.net/wiki/x/YQEN>

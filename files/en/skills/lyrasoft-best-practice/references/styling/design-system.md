@@ -90,3 +90,9 @@ Good: Apply styles to the existing HTML structure; add project-specific componen
 - Unicorn JavaScript flow: <https://windwalker.io/documentation/unicorn/javascript-frontend/unicorn-js.md>
 - Bootstrap 5 documentation (Markdown): <https://github.com/twbs/bootstrap/tree/v5.3.9/site/src/content/docs>
 - Full internal documentation index: <https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/>
+
+## Original sources
+
+(Use Atlassian MCP)
+
+- <https://simular-outsourcing.atlassian.net/wiki/x/AgCEAw>

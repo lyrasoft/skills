@@ -221,3 +221,9 @@ const el = u.selectOne<HTMLInputElement>('.foo');
 /** @type {HTMLInputElement} */
 const el = document.querySelector('.foo');
 ```
+
+## 原始文件
+
+(請使用 Atlassian MCP)
+
+- <https://lyrasoft.atlassian.net/wiki/x/K4BTbg>

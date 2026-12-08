@@ -72,3 +72,9 @@ Bootstrap 5.3.0 之後提供深色模式。請善用深色模式，不要手動�
 ```
 
 參考：[Colored links](https://getbootstrap.com/docs/5.3/helpers/colored-links/)
+
+## 原始文件
+
+(請使用 Atlassian MCP)
+
+- <https://lyrasoft.atlassian.net/wiki/x/MgDSZw>

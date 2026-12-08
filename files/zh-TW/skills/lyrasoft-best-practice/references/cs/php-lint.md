@@ -33,3 +33,55 @@ composer cs-fix
 php ./vendor/bin/php-cs-fixer fix
 ```
 
+指定特定檔案:
+
+```bash
+composer cs-check -- --path-mode=intersection packages/cache/src/CachePool.php
+composer cs-fix -- --path-mode=intersection packages/cache/src/CachePool.php
+```
+
+`--path-mode=intersection` 會保留 Finder 的排除設定。修正後請再執行一次檢查並檢視 diff。直接執行 `composer cs-check` / `composer cs-fix` 會掃描整個設定範圍，僅在確定需要時使用。
+
+## 設定檔
+
+我們的 PHP-CS-Fixer 設定檔可能會長這樣，這補充了一些 PER 不足的部分:
+
+```php
+return [
+    '@PER-CS' => true,
+
+    // Project conventions on top of PER Coding Style
+    'declare_strict_types' => true,
+    'new_expression_parentheses' => true,
+    'new_with_parentheses' => [
+        'anonymous_class' => true,
+        'named_class' => true,
+    ],
+    'nullable_type_declaration_for_default_null_value' => true,
+    'no_unused_imports' => true,
+    'single_quote' => true,
+    'trailing_comma_in_multiline' => false,
+    'method_argument_space' => [
+        'on_multiline' => 'ensure_fully_multiline',
+    ],
+    'concat_space' => [
+        'spacing' => 'one',
+    ],
+    'array_syntax' => [
+        'syntax' => 'short',
+    ],
+    'phpdoc_align' => [
+        'align' => 'vertical',
+        'spacing' => 2,
+    ],
+    'phpdoc_summary' => false,
+    'phpdoc_to_comment' => false,
+    'yoda_style' => false,
+    'increment_style' => false,
+    'global_namespace_import' => [
+        'import_classes' => null,
+        'import_constants' => null,
+        'import_functions' => null,
+    ],
+];
+```

@@ -72,3 +72,9 @@ Design System 頁面是切版前第一個必要步驟，用以正確規範後續
 - Unicorn JS Flow: <https://windwalker.io/documentation/unicorn/javascript-frontend/unicorn-js.md>
 - Bootstrap 5 Docs (Markdown): <https://github.com/twbs/bootstrap/tree/v5.3.9/site/src/content/docs>
 - 完整內部文件入口: <https://simular-outsourcing.atlassian.net/wiki/spaces/layout/pages/>
+
+## 原始文件
+
+(請使用 Atlassian MCP)
+
+- <https://simular-outsourcing.atlassian.net/wiki/x/AgCEAw>

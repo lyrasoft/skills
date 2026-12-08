@@ -235,3 +235,9 @@ app:
 - `ui.nav.*`：側邊導覽標籤：`my_keywords`、`my_projects`、`billing`、`guide`、`create_project`
 - `ui.table.*`：表格控制項：`per_page`
 - `ui.settings.*`：語言設定面板：`language_title`、`language_label`
+
+## 原始文件
+
+(請使用 Atlassian MCP)
+
+- <https://lyrasoft.atlassian.net/wiki/x/AYAHow>

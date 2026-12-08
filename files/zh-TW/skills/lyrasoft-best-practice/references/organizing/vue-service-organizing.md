@@ -77,3 +77,9 @@ features/flower/
   ],
 }
 ```
+
+## 原始文件
+
+(請使用 Atlassian MCP)
+
+- <https://lyrasoft.atlassian.net/wiki/x/FADci>

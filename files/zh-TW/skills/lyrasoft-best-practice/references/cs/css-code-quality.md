@@ -904,3 +904,10 @@ RWD 或是 row 換行時，如果忘了設定上下間距，就會擠在一起�
     </header>
 </div>
 ```
+
+## 原始文件
+
+(請使用 Atlassian MCP)
+
+- <https://lyrasoft.atlassian.net/wiki/x/EIAiZ>
+- <https://simular-outsourcing.atlassian.net/wiki/x/1oAO>

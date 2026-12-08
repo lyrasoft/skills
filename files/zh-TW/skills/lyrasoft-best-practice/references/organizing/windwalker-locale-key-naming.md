@@ -132,3 +132,9 @@ geo.field.aer.sov.full="AI Engine Response Share of Voice"
 - **標題**：所呈現頁面、區段或 API 文件的單數／複數形式與情境。
 
 不要因為英文文字相同就重用鍵；只有在**語意與情境**相符時才重用。有周邊註解或說明文字時，請依其指示。真正的複數形式請使用 `choice()`（參見 Windwalker Language 文件的 [複數規則](https://windwalker.io/documentation/components/language/plurals.md)）。
+
+## 原始文件
+
+(請使用 Atlassian MCP)
+
+- <https://lyrasoft.atlassian.net/wiki/x/AQAEow>

@@ -264,3 +264,10 @@ $special-color: #D18B3B;
 ```scss
 $min-contrast-ratio: 2.8;
 ```
+
+## 原始文件
+
+(請使用 Atlassian MCP)
+
+- <https://lyrasoft.atlassian.net/wiki/x/BQRIYg>
+- <https://simular-outsourcing.atlassian.net/wiki/x/eQEN>

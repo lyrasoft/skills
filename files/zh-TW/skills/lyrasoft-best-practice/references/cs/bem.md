@@ -290,3 +290,9 @@ block 區塊內的內容元素都可以用 element 來區隔其目的
 </div>
 ```
 
+## 原始文件
+
+(請使用 Atlassian MCP)
+
+- <https://lyrasoft.atlassian.net/wiki/x/OQB6C>
+- <https://simular-outsourcing.atlassian.net/wiki/x/AgCEAw>

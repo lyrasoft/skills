@@ -160,3 +160,9 @@ Bad/Good 範例
 ### 全域使用的 utilities 可以考慮繼承 BS 而不用自己來
 
 例如 `.rounded-1|2|3|4|5` `.shadow-lg|xl|xxl` 而不用自己寫 `.h-shadow-xxl`，避免重複維護。
+
+## 原始文件
+
+(請使用 Atlassian MCP)
+
+- <https://simular-outsourcing.atlassian.net/wiki/x/YQEN>
