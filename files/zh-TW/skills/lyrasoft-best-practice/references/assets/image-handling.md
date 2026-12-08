@@ -6,6 +6,7 @@
   - 抽象圖、幾何色塊: PNG or SVG
   - 大橫幅、照片、擬真插畫等: JPG or WebP
   - 如果系統環境允許，則優先使用 WebP，可搜尋有沒有合適轉檔工具
+  - 下載的圖片請依照用途採用 `[a-z0-9-]` 命名，不要使用原始 id 或編號命名。
 - 如果使用者沒有 webp 轉檔環境，可以建議使用者先安裝
   - Mac `brew install webp`
   - Windows <https://developers.google.com/speed/webp/docs/precompiled?hl=zh-tw>

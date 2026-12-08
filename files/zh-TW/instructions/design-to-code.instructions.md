@@ -29,13 +29,13 @@
 
 ### Figma 切版相關
 
-如果專案內尚未安裝 figma-design-to-code skill，可以請使用者安裝，或是在使用者同意下自行安裝，指令如下：
-
-```
-npx skills@latest add figma/mcp-server-guide --skill figma-design-to-code
-```
-
+- 如果環境中尚未安裝 figma-design-to-code skill，可以請使用者安裝至 global skills，指令如下：
+  ```
+  npx skills@latest add figma/mcp-server-guide --skill figma-design-to-code
+  ```
+  如果你自己無法安裝，列出指令請使用者執行
 - 使用 Figma MCP 讀取設計稿，並依照設計稿建立 SCSS 變數與元件樣式。
+- 有時候，目標範圍可能是整個頁面。如果使用者指定的頁面或畫布較大，請分段讀取設計稿。如果出現異常範圍，可以詢問使用者。
 - 如果發現使用者指定的設計稿與現有的 Design System 不符或者看起來是錯誤頁面，請先回報給使用者，並等待使用者確認後再進行修改。
 
 ## 驗證

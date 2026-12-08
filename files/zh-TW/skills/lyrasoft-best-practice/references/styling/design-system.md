@@ -56,6 +56,7 @@ Design System 頁面是切版前第一個必要步驟，用以正確規範後續
 
 ## 驗證
 
+- 正確使用標準 Design System blade 版面與靜態 page，不要用 MVC 或是自己編寫的版面。
 - 樣式缺漏或衝突，例如以下，請在工作完成時回報；若該元件本來就不處理，讓它保持原樣。
   - pagination 未設計
   - 某個元件忘了設計 hover / focus / active / disabled 等常見樣式

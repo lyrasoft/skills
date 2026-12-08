@@ -8,6 +8,7 @@
     - `/views/front/page/theme/` 是受到保護的目錄，要啟用 `dev.php/` 才看的到，通常用於 MVC 尚未建立時的初期切版檔案放置。
   - Home 本身一開始就有 Home MVC，所以初次切版就直接放 MVC 內即可。
   - 若使用者指示初期切版，但偵測到有對應 MVC 已存在，請詢問使用者放置位置。
+  - 切版過程，如果需要分割 widget 做 include，請放在 `/views/widget/` 目錄下。如果變動參數多，考慮使用 Edge Component (搜尋文件)。
 - CSS / SCSS 檔案
   - 主要共享 CSS / SCSS 檔案放置在 `/resources/assets/scss` 目錄下，包含元件樣式、版面樣式等。
   - 各 MVC 頁面 CSS / SCSS 檔案放在 `/src/Module/{Stage}/{Subject}/assets/` 目錄下。
