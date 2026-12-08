@@ -17,14 +17,6 @@ Before starting a task, determine which skills are relevant to its type, then re
 - Search historical code in the `lyrasoft` GitHub organization:
   - MCP tool `io.github.github/github-mcp-server`
 
-### Knowledge search order
-
-- You can first search local instructions and skills based on the task type.
-- If no relevant information is found, search Windwalker official documentation and use Atlassian Confluence search MCP to search its documentation.
-- If nothing is found, search historical code in the `lyrasoft` GitHub organization.
-  - If the user specifically asks to search historical code, GitHub can be prioritized.
-- Scan the project source code only as a last resort.
-
 ## Writing, modifying, running, or reviewing tests
 
 For writing, modifying, running, or reviewing tests (PHPUnit, Windwalker / PHP, E2E):

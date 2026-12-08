@@ -17,14 +17,6 @@ applyTo: '**'
 - GitHub 搜尋 `lyrasoft` org 歷史程式碼：
   - MCP tool `io.github.github/github-mcp-server`
 
-### 知識搜尋順序
-
-- 可先依任務類型搜尋本地 instructions & skills。
-- 若找不到，查詢 Windwalker 官方文件與 Atlassian Confluence search MCP 文件搜尋。
-- 都找不到則查詢 GitHub `lyrasoft` org 歷史程式碼 
-  - 若使用者指定查詢歷史程式碼，則 github 可優先。
-- 最後才掃描專案原始碼。
-
 ## 撰寫、修改、執行或審查測試
 
 撰寫、修改、執行或審查測試（PHPUnit、Windwalker / PHP、E2E）
