@@ -9,7 +9,7 @@ When a user asks to add rules to `instructions`, `skills`, or `docs`, that does 
 When a user asks to "add rules to instructions / skills / docs", use these criteria:
 
 - `instructions`: Repository-level rules and content-routing guidance
-- `skills`: Shared skills and templates
+- `skills`: Shared skills and templates; do not modify them unless the user explicitly asks.
 - `docs`: Long-form documentation and templates
   - The project root `README.md` does not need to contain feature documentation; put it under `../docs/`.
 
@@ -36,6 +36,6 @@ See the public guidelines:
 ## Validation
 
 - The content remains Markdown-only.
-- The guidance remains general and reusable.
-- The saved content remains aligned with the shared company knowledge base.
-- The project does not gradually become a private database for a single product or project.
+- Keep guidance concise, organized as bullet points, and extensible; avoid lengthy explanations.
+- Put detailed project features and specifications in `./docs/`.
+- Skills are installed externally. Do not modify them unless the user asks you to update them or write shared skills.
