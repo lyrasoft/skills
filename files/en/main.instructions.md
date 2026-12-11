@@ -29,7 +29,7 @@ See `instructions/architecture.instructions.md`
   - They may be split by task type and file applicability, using `applyTo:` front matter to specify where they apply.
   - They may point to remote documents or MCP tools; search for and read task-relevant material before starting whenever possible.
   - `./instructions/README.md`: Instructions overview and entry point
-- `skills`: Shared skills and templates
+- `skills`: Shared skills and templates, usually loaded from remote sources. Do not modify them unless the user explicitly asks.
   - Composable skills that include multi-step workflows, examples, and resources
   - Can be installed or copied from remote sources as needed to enable a capability
   - May include different skills for different task types
@@ -50,6 +50,10 @@ See `instructions/architecture.instructions.md`
 - If unsure which document to read, start with `docs/index.md`, then locate only the relevant long-form document for the topic.
 
 Keep these sections concise and extensible so new documentation categories can be added without rewriting the whole file.
+
+## Review entry point
+
+See `instructions/review.instructions.md` for the review entry point.
 
 ## Skills lookup
 
