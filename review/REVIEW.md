@@ -11,23 +11,28 @@
 - 保持程式碼簡潔易讀，遵循專案的程式碼風格指南
 - 說明 review 建議時，不要太繞口，用簡潔白話講解
 
+## 審查指引
+
+- [Assets 檔案管理審查指引](instructions/assets-review.instructions.md)
+- [PHP 審查指引](instructions/php-review.instructions.md) 
+- [SQL 審查指引](instructions/sql-review.instructions.md)
+- [TypeScript 審查指引](instructions/ts-review.instructions.md)
+- [Vue 審查指引](instructions/vue-review.instructions.md)
+
 ## 規範文件
 
 - [總指引（審查範圍包含各類程式語言時）](../files/zh-TW/skills/lyrasoft-best-practice/references/cs/code-quality-index.md)
 - HTML / CSS / SCSS 切版相關規範
-  - [Assets 檔案管理審查指引](instructions/assets-review.instructions.md)
   - [CSS / SCSS Code Style](../files/zh-TW/skills/lyrasoft-best-practice/references/cs/css-cs.md)
   - [CSS / SCSS 品質規範](../files/zh-TW/skills/lyrasoft-best-practice/references/cs/css-code-quality.md)
   - [修改 Bootstrap 變數、自定義顏色](../files/zh-TW/skills/lyrasoft-best-practice/references/styling/bootstrap-scss.md)
   - [BEM 命名規範](../files/zh-TW/skills/lyrasoft-best-practice/references/cs/bem.md)
   - [切版相關 Best Practice](../files/zh-TW/skills/lyrasoft-best-practice/references/styling/)
 - PHP 與後端
-  - [PHP 審查指引](instructions/php-review.instructions.md) 
-  - [SQL 審查指引](instructions/sql-review.instructions.md) 
+  - [PHP 品質規範](../files/zh-TW/skills/lyrasoft-best-practice/references/cs/php-code-quality.md)
   - [Windwalker 4 開發指引](../files/zh-TW/instructions/windwalker.instructions.md)
 - 前端
-  - [TypeScript 審查指引](instructions/ts-review.instructions.md)
-  - [Vue 審查指引](instructions/vue-review.instructions.md)
+  - [TypeScript 品質規範](../files/zh-TW/skills/lyrasoft-best-practice/references/cs/ts-code-quality.md)
 
 ## 最佳實踐
 
