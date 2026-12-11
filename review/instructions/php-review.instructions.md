@@ -10,6 +10,10 @@ applyTo: "**"
 
 @files/zh-TW/skills/lyrasoft-best-practice/references/cs/php-code-quality.md
 
+## 各類最佳實踐
+
+- ORM & DB 操作最佳實踐: `../../files/zh-TW/skills/lyrasoft-best-practice/references/windwalker/orm-best-practices.md`
+
 ## Migrations 變更
 
 一但偵測到 `resources/migrations/**` 下的現有檔案修改（非新建檔案），請發出提醒，確認網站 Schema 是否已 freeze，是否需要建立新 migration。

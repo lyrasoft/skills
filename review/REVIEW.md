@@ -29,6 +29,11 @@
   - [TypeScript 審查指引](instructions/ts-review.instructions.md)
   - [Vue 審查指引](instructions/vue-review.instructions.md)
 
+## 最佳實踐
+
+- [ORM & DB 操作最佳實踐](../files/zh-TW/skills/lyrasoft-best-practice/references/windwalker/orm-best-practices.md)
+- [TypeScript in MVC](../files/zh-TW/skills/lyrasoft-best-practice/references/windwalker/mvc-ts-best-practices.md)
+
 ## 參考文件
 
 - [Windwalker 4 官方文件 llms.txt](https://windwalker.io/llms.txt) - Windwalker 4 專案的官方文件索引，提供各種開發相關的文件連結。

@@ -2,6 +2,29 @@
 
 ## 查詢結果群組與型別化
 
+### 整筆儲存與更新時避免塞純陣列
+
+若要整筆更新或建立時，請使用 Entity 物件：
+
+```php
+// Bad
+$orm->createOne([
+    'title' => 'Foo',
+    'description' => 'Bar',
+    'state' => 1,
+]);
+
+// Good
+$item = new Foo();
+$item->title = 'Foo';
+$item->description = 'Bar';
+$item->state = 1;
+
+$orm->createOne($item);
+```
+
+但 `updateBatch()` `updateBulk()` 這類部分更新用的函式，仍然可以使用陣列。 
+
 ### 盡量使用自動群組
 
 盡量使用 ORM 的 `groupByJoins()` 將所有 joins 欄位群組成子物件

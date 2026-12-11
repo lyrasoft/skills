@@ -9,3 +9,7 @@ applyTo: "**"
 ## 程式碼品質標準
 
 @files/zh-TW/skills/lyrasoft-best-practice/references/cs/ts-code-quality.md
+
+## 最佳實踐
+
+@files/zh-TW/skills/lyrasoft-best-practice/references/windwalker/mvc-ts-best-practices.md
