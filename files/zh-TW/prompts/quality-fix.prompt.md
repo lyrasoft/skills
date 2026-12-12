@@ -15,5 +15,10 @@ agent: ''
 - 整份程式碼逐個區塊審查，遵循使用者指定的審查規則
   - 如果沒有指定審查規則，預設使用 `../skills/lyrasoft-best-practice/references/cs/php-code-quality.md`
   - 良好的區段分隔，不要擠塞程式碼，造成閱讀困難。
-  - 根據有用到的功能、函式、語法，搜尋 Windwalker 文件是否有更好、更標準或更安全的寫法。一般來說，框架的函式會比手寫代碼來得更安全、穩定與高效。 的指引。
+  - 根據有用到的功能、函式、語法，搜尋 Windwalker 文件是否有更好、更標準或更安全的寫法。一般來說，框架的函式會比手寫代碼來得更安全、穩定與高效。包括但不限於 http、orm、filesystem、log、event、collection、utilities、taskRunner 等功能。
 - 依照 `../main.instructions.md` 內提及的環境語言版本，檢查程式碼是否有使用到不支援的語法或函式。
+- 依照 `../instructions/review.instructions.md` 內提及的規範進行程式碼修改，這不是 review 所以直接修改程式即可，除非會造成行為不一致才詢問使用者。
+
+## 檢核
+
+- 除了漏洞與錯誤修復外，不可造成原有行為被改變，若專案有測試環境，需確保測試通過。

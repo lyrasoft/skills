@@ -12,7 +12,13 @@ Maintain a highly consistent code style so that different people or agents do no
 
 - Read `../instructions/windwalker.instructions.md` and `../skills/lyrasoft-best-practice/SKILL.md` beforehand to understand the code-quality standards and review approach.
 - For large numbers of files, launch multiple sub-agents to review them concurrently; the main agent is responsible for checking the quality and results of their work.
-- Review the complete code block by block, following `../skills/lyrasoft-best-practice/references/cs/php-code-quality.md`.
+- Review the complete code block by block, following the user's specified review rules.
+  - If no review rules are specified, use `../skills/lyrasoft-best-practice/references/cs/php-code-quality.md` by default.
   - Use clear section boundaries; do not compress code and make it difficult to read.
-  - Search the Windwalker documentation for better, more standard, or safer implementations based on the features, functions, and syntax used. In general, framework functions are safer, more stable, and more efficient than handwritten code.
+  - Search the Windwalker documentation for better, more standard, or safer implementations based on the features, functions, and syntax used. In general, framework functions are safer, more stable, and more efficient than handwritten code. This includes, but is not limited to, HTTP, ORM, filesystem, log, event, collection, utilities, taskRunner, and similar features.
 - Check whether the code uses unsupported syntax or functions according to the language versions specified in `../main.instructions.md`.
+- Modify the code according to the rules in `../instructions/review.instructions.md`. This is not a review, so apply the fixes directly unless they would cause inconsistent behavior, in which case ask the user.
+
+## Verification
+
+- Apart from vulnerability and error fixes, do not change existing behavior. If the project has a test environment, ensure that the tests pass.
