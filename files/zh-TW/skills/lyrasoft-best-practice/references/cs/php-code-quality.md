@@ -63,3 +63,25 @@ curl_setopt($ch, CURLOPT_URL, $url);
 $http = new \Windwalker\Http\HttpClient();
 $res = $http->get($url);
 ```
+
+## 設定參數優先採用物件風格
+
+如果某個功能或套件的 options 同時提供陣列與物件兩種方式，請優先採用物件風格:
+
+```php
+// Bad
+new HttpClient([
+    'headers' => [
+        'Accept' => 'application/json',
+    ],
+]);
+
+// Good
+new HttpClient(
+    new HttpClientOptions(
+        headers: [
+            'Accept' => 'application/json',
+        ],
+    )
+);
+```
