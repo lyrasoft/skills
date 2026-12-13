@@ -49,11 +49,9 @@
             description: "排序"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -66,7 +64,6 @@
             description: "語言"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"

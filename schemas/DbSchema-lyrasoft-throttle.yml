@@ -34,13 +34,10 @@
             description: "鍵名"
         "payload":
             type: "json"
-            nullable: true
         "expired_at":
             type: "datetime"
-            nullable: true
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"

@@ -27,13 +27,11 @@
             type: "varchar"
         "images":
             type: "json"
-            nullable: true
         "url":
             type: "varchar"
             description: "URL"
         "meta":
             type: "json"
-            nullable: true
             description: "Metadata"
         "state":
             type: "bool"
@@ -43,11 +41,9 @@
             description: "排序"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -57,7 +53,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"

@@ -35,17 +35,14 @@
             description: "備註"
         "date":
             type: "datetime"
-            nullable: true
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "created_by":
             type: "int"
             description: "建立者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"

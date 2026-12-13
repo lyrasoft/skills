@@ -12,7 +12,6 @@
             type: "int"
         "content":
             type: "json"
-            nullable: true
             description: "內容"
         "state":
             type: "varchar"
@@ -31,11 +30,9 @@
             type: "varchar"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -45,7 +42,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -70,7 +66,6 @@
             description: "介紹"
         "content":
             type: "json"
-            nullable: true
             description: "內容"
         "image":
             type: "varchar"
@@ -85,17 +80,13 @@
             type: "bool"
         "publish_up":
             type: "datetime"
-            nullable: true
         "publish_down":
             type: "datetime"
-            nullable: true
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -108,7 +99,6 @@
             description: "語言"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"

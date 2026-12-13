@@ -49,10 +49,8 @@
             type: "text"
         "body":
             type: "json"
-            nullable: true
         "time":
             type: "datetime"
-            nullable: true
             description: "時間"
     keys:
         primary: "id"

@@ -20,13 +20,10 @@
             default: "0.00000000"
         "ex_dividend_date":
             type: "datetime"
-            nullable: true
         "record_date":
             type: "datetime"
-            nullable: true
         "payment_date":
             type: "datetime"
-            nullable: true
         "state":
             type: "bool"
             description: "狀態"
@@ -38,11 +35,9 @@
             description: "語言"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -52,7 +47,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -88,14 +82,12 @@
             description: "第四季個體財報檔案"
         "monthly_report":
             type: "json"
-            nullable: true
             description: "每月營收報告"
         "annual_report":
             type: "varchar"
             description: "年報檔案"
         "earnings_call_files":
             type: "json"
-            nullable: true
             description: "法人說明會檔案"
         "state":
             type: "tinyint"
@@ -108,11 +100,9 @@
             description: "排序"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -122,7 +112,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -142,17 +131,14 @@
             description: "標題"
         "agm_date":
             type: "datetime"
-            nullable: true
         "agm_location":
             type: "varchar"
         "agm_video":
             type: "varchar"
         "top_shareholders":
             type: "json"
-            nullable: true
         "primary_shareholders":
             type: "json"
-            nullable: true
         "primary_shareholder_doc":
             type: "varchar"
         "show_primary":
@@ -177,11 +163,9 @@
             description: "語言"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -191,7 +175,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"

@@ -52,11 +52,9 @@
             description: "排序"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -66,7 +64,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -104,17 +101,13 @@
             description: "排序"
         "publish_up":
             type: "datetime"
-            nullable: true
         "publish_down":
             type: "datetime"
-            nullable: true
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -124,7 +117,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -182,18 +174,15 @@
             type: "varchar"
         "details":
             type: "json"
-            nullable: true
             description: "細節"
         "enabled":
             type: "bool"
             description: "啟用"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
     keys:
         primary: "id"
@@ -219,7 +208,6 @@
             type: "bool"
         "used_at":
             type: "datetime"
-            nullable: true
     keys:
         primary: "id"
         index:
@@ -262,11 +250,9 @@
             description: "狀態"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -276,7 +262,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -302,10 +287,8 @@
             description: "使用者"
         "used_at":
             type: "datetime"
-            nullable: true
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -337,10 +320,8 @@
             default: "0.0000"
         "publish_up":
             type: "datetime"
-            nullable: true
         "publish_down":
             type: "datetime"
-            nullable: true
         "description":
             type: "longtext"
             description: "介紹"
@@ -379,28 +360,20 @@
             description: "DiscountCombine: open,stop,includes,excludes"
         "combine_targets":
             type: "json"
-            nullable: true
         "users":
             type: "json"
-            nullable: true
         "categories":
             type: "json"
-            nullable: true
         "products":
             type: "json"
-            nullable: true
         "tags":
             type: "json"
-            nullable: true
         "payments":
             type: "json"
-            nullable: true
         "shippings":
             type: "json"
-            nullable: true
         "apply_products":
             type: "json"
-            nullable: true
         "min_product_quantity":
             type: "int"
             nullable: true
@@ -422,11 +395,9 @@
             description: "DiscountApplyTo: order,products,matched"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -436,7 +407,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -502,11 +472,9 @@
             description: "狀態"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -516,7 +484,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -559,17 +526,14 @@
             description: "排序"
         "meta":
             type: "json"
-            nullable: true
             description: "Metadata"
         "search_index":
             type: "longtext"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -582,7 +546,6 @@
             description: "語言"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -614,7 +577,6 @@
             type: "longtext"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "created_by":
             type: "int"
@@ -657,7 +619,6 @@
             description: "圖片"
         "product_data":
             type: "json"
-            nullable: true
         "quantity":
             type: "int"
         "price_unit":
@@ -671,13 +632,10 @@
             default: "0.0000"
         "price_set":
             type: "json"
-            nullable: true
         "options":
             type: "json"
-            nullable: true
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -764,7 +722,6 @@
             type: "bool"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -799,7 +756,6 @@
             type: "varchar"
         "invoice_data":
             type: "json"
-            nullable: true
         "state_id":
             type: "int"
         "state_text":
@@ -810,13 +766,10 @@
             type: "varchar"
         "payment_data":
             type: "json"
-            nullable: true
         "payment_args":
             type: "json"
-            nullable: true
         "payment_info":
             type: "json"
-            nullable: true
         "shipping_id":
             type: "varchar"
         "shipping_no":
@@ -825,49 +778,36 @@
             type: "varchar"
         "shipping_data":
             type: "json"
-            nullable: true
         "shipping_args":
             type: "json"
-            nullable: true
         "shipping_info":
             type: "json"
-            nullable: true
         "shipping_history":
             type: "json"
-            nullable: true
         "note":
             type: "longtext"
             description: "備註"
         "paid_at":
             type: "datetime"
-            nullable: true
         "shipped_at":
             type: "datetime"
-            nullable: true
         "returned_at":
             type: "datetime"
-            nullable: true
         "done_at":
             type: "datetime"
-            nullable: true
         "cancelled_at":
             type: "datetime"
-            nullable: true
         "rollback_at":
             type: "datetime"
-            nullable: true
         "expiry_on":
             type: "datetime"
-            nullable: true
         "search_index":
             type: "longtext"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -877,7 +817,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -932,11 +871,9 @@
             description: "排序"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -946,7 +883,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -1012,14 +948,11 @@
             description: "狀態"
         "options":
             type: "json"
-            nullable: true
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -1029,7 +962,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -1064,14 +996,11 @@
             description: "狀態"
         "options":
             type: "json"
-            nullable: true
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -1081,7 +1010,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -1114,11 +1042,9 @@
             description: "狀態"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -1128,7 +1054,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -1174,7 +1099,6 @@
             default: "0.0000"
         "dimension":
             type: "json"
-            nullable: true
         "stock_buyable":
             type: "bool"
         "out_of_stock_text":
@@ -1183,20 +1107,16 @@
             type: "varchar"
         "images":
             type: "json"
-            nullable: true
         "options":
             type: "json"
-            nullable: true
         "state":
             type: "bool"
             description: "狀態"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -1206,7 +1126,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -1247,7 +1166,6 @@
             description: "介紹"
         "meta":
             type: "json"
-            nullable: true
             description: "Metadata"
         "can_attach":
             type: "bool"
@@ -1266,20 +1184,15 @@
             type: "longtext"
         "shippings":
             type: "json"
-            nullable: true
         "publish_up":
             type: "datetime"
-            nullable: true
         "publish_down":
             type: "datetime"
-            nullable: true
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -1291,7 +1204,6 @@
             type: "int"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -1326,7 +1238,6 @@
             type: "varchar"
         "time":
             type: "datetime"
-            nullable: true
             description: "時間"
         "note":
             type: "text"
@@ -1376,16 +1287,12 @@
             description: "圖片"
         "payments":
             type: "json"
-            nullable: true
         "allow_tags":
             type: "json"
-            nullable: true
         "unallow_tags":
             type: "json"
-            nullable: true
         "pricing":
             type: "json"
-            nullable: true
         "state":
             type: "bool"
             description: "狀態"
@@ -1394,11 +1301,9 @@
             description: "排序"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -1408,7 +1313,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"

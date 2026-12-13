@@ -31,18 +31,15 @@
             description: "內容"
         "details":
             type: "json"
-            nullable: true
             description: "細節"
         "state":
             type: "char"
             description: "狀態"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "assignee_id":
             type: "int"
@@ -55,7 +52,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"

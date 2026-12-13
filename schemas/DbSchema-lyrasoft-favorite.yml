@@ -18,7 +18,6 @@
             description: "目標 ID"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
     keys:
         primary: "id"

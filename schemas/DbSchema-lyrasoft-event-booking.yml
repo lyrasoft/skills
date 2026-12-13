@@ -51,26 +51,21 @@
             description: "地址"
         "details":
             type: "json"
-            nullable: true
             description: "細節"
         "snapshots":
             type: "json"
-            nullable: true
         "state":
             type: "varchar"
             description: "狀態"
         "checked_in_at":
             type: "datetime"
-            nullable: true
         "alternate":
             type: "bool"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -80,7 +75,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -131,13 +125,11 @@
             type: "varchar"
         "invoice_data":
             type: "json"
-            nullable: true
         "total":
             type: "decimal(10,2)"
             default: "0.00"
         "totals":
             type: "json"
-            nullable: true
         "name":
             type: "varchar"
             description: "名稱"
@@ -157,11 +149,9 @@
             description: "地址"
         "details":
             type: "json"
-            nullable: true
             description: "細節"
         "histories":
             type: "json"
-            nullable: true
         "state":
             type: "varchar"
             description: "狀態"
@@ -173,29 +163,21 @@
             type: "varchar"
         "payment_data":
             type: "json"
-            nullable: true
         "payment_params":
             type: "json"
-            nullable: true
         "expired_at":
             type: "datetime"
-            nullable: true
         "paid_at":
             type: "datetime"
-            nullable: true
         "done_at":
             type: "datetime"
-            nullable: true
         "snapshots":
             type: "json"
-            nullable: true
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -205,7 +187,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -240,11 +221,9 @@
             description: "狀態"
         "start_date":
             type: "datetime"
-            nullable: true
             description: "開始時間"
         "end_date":
             type: "datetime"
-            nullable: true
             description: "結束時間"
         "require_validate":
             type: "bool"
@@ -256,11 +235,9 @@
             type: "int"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -270,7 +247,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -299,7 +275,6 @@
             type: "varchar"
         "images":
             type: "json"
-            nullable: true
         "description":
             type: "longtext"
             description: "介紹"
@@ -324,22 +299,17 @@
             description: "排序"
         "publish_up":
             type: "datetime"
-            nullable: true
         "start_date":
             type: "datetime"
-            nullable: true
             description: "開始時間"
         "end_date":
             type: "datetime"
-            nullable: true
             description: "結束時間"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -349,7 +319,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -382,7 +351,6 @@
             type: "varchar"
         "images":
             type: "json"
-            nullable: true
         "intro":
             type: "longtext"
             description: "簡介"
@@ -394,22 +362,17 @@
             description: "狀態"
         "publish_up":
             type: "datetime"
-            nullable: true
         "start_date":
             type: "datetime"
-            nullable: true
             description: "開始時間"
         "end_date":
             type: "datetime"
-            nullable: true
             description: "結束時間"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -419,7 +382,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
@@ -456,7 +418,6 @@
             description: "介紹"
         "links":
             type: "json"
-            nullable: true
         "note":
             type: "longtext"
             description: "備註"
@@ -465,11 +426,9 @@
             description: "狀態"
         "created":
             type: "datetime"
-            nullable: true
             description: "建立時間"
         "modified":
             type: "datetime"
-            nullable: true
             description: "修改時間"
         "created_by":
             type: "int"
@@ -479,7 +438,6 @@
             description: "修改者"
         "params":
             type: "json"
-            nullable: true
             description: "其他參數"
     keys:
         primary: "id"
