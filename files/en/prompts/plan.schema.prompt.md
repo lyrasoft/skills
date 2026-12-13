@@ -11,11 +11,11 @@ The generated schema is normally a YAML file, which can later be used with the `
 ## Steps
 
 - A sub-agent may execute the task, with the main agent responsible for reviewing the quality and results.
-- Follow all steps in this document: <https://lyrasoft.atlassian.net/wiki/x/OAAWZg>
+- Follow all steps in this document: <https://lyrasoft.atlassian.net/wiki/x/AQCNow>
 - Additional references:
-  - Table design principles and the `mig:from` command skill: <https://lyrasoft.atlassian.net/wiki/x/AQCNow>
+  - MySQL index guide: <https://lyrasoft.atlassian.net/wiki/x/XgCNow>
 - When finished, store the YAML file in `.agents/plans/db/`.
 
 # Verification
 
-- Perform the review according to this document: <https://lyrasoft.atlassian.net/wiki/x/OAAWZg>
+- Perform the review according to this document: <https://lyrasoft.atlassian.net/wiki/x/AQCNow>
