@@ -9,13 +9,11 @@
             serial: true
             description: "ID"
         "key":
-            type: "binary"
-            length: "32"
+            type: "binary(32)"
             default: "0x"
             description: "鍵名"
         "token":
-            type: "varchar"
-            length: "44"
+            type: "varchar(44)"
         "expiration":
             type: "int"
     keys:
@@ -32,7 +30,7 @@
             serial: true
             description: "ID"
         "key":
-            type: "varchar"
+            type: "varchar(255)"
             description: "鍵名"
         "payload":
             type: "json"

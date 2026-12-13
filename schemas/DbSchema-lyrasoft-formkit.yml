@@ -15,21 +15,20 @@
             nullable: true
             description: "內容"
         "state":
-            type: "varchar"
+            type: "varchar(255)"
             description: "狀態"
         "from":
-            type: "varchar"
-            length: "512"
+            type: "varchar(512)"
         "ip":
-            type: "varchar"
+            type: "varchar(255)"
         "ua":
-            type: "varchar"
+            type: "varchar(255)"
         "browser":
-            type: "varchar"
+            type: "varchar(255)"
         "os":
-            type: "varchar"
+            type: "varchar(255)"
         "device":
-            type: "varchar"
+            type: "varchar(255)"
         "created":
             type: "datetime"
             nullable: true
@@ -61,10 +60,10 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "alias":
-            type: "varchar"
+            type: "varchar(255)"
             description: "網址用別名"
         "description":
             type: "longtext"
@@ -74,10 +73,10 @@
             nullable: true
             description: "內容"
         "image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "圖片"
         "extends":
-            type: "varchar"
+            type: "varchar(255)"
             description: "繼承自"
         "state":
             type: "bool"
@@ -105,8 +104,7 @@
             type: "int"
             description: "修改者"
         "language":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "語言"
         "params":
             type: "json"

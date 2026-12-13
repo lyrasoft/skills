@@ -18,21 +18,21 @@
             type: "int"
             description: "使用者"
         "type":
-            type: "varchar"
+            type: "varchar(255)"
             description: "類型"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "content":
             type: "longtext"
             description: "內容"
         "avatar":
-            type: "varchar"
+            type: "varchar(255)"
             description: "頭像"
         "nickname":
-            type: "varchar"
+            type: "varchar(255)"
         "email":
-            type: "varchar"
+            type: "varchar(255)"
             description: "Email"
         "reply":
             type: "longtext"
@@ -44,8 +44,7 @@
         "last_reply_id":
             type: "int"
         "rating":
-            type: "decimal"
-            length: "10,2"
+            type: "decimal(10,2)"
             default: "0.00"
         "state":
             type: "bool"
@@ -97,11 +96,10 @@
             type: "int"
             description: "使用者"
         "type":
-            type: "varchar"
+            type: "varchar(255)"
             description: "類型"
         "rank":
-            type: "decimal"
-            length: "10,2"
+            type: "decimal(10,2)"
             default: "0.00"
         "ordering":
             type: "int"

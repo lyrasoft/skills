@@ -35,10 +35,10 @@
             type: "int"
             description: "分類 ID"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "alias":
-            type: "varchar"
+            type: "varchar(255)"
             description: "網址用別名"
         "teacher_id":
             type: "int"
@@ -49,7 +49,7 @@
             type: "longtext"
             description: "可以學習到什麼"
         "image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "圖片"
         "state":
             type: "tinyint"
@@ -67,24 +67,20 @@
         "has_certificate":
             type: "bool"
         "price":
-            type: "decimal"
-            length: "10,2"
+            type: "decimal(10,2)"
             default: "0.00"
         "special_price":
-            type: "decimal"
-            length: "10,2"
+            type: "decimal(10,2)"
             default: "0.00"
         "is_special":
             type: "bool"
         "is_free":
             type: "bool"
         "pass_average_score":
-            type: "float"
-            length: "10,2"
+            type: "float(10,2)"
             default: "0.00"
         "pass_min_score":
-            type: "float"
-            length: "10,2"
+            type: "float(10,2)"
             default: "0.00"
         "ordering":
             type: "int"
@@ -122,11 +118,10 @@
         "order_id":
             type: "int"
         "type":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "類型"
         "state":
-            type: "varchar"
+            type: "varchar(255)"
             nullable: true
             description: "狀態"
         "notify":
@@ -156,18 +151,16 @@
         "lesson_id":
             type: "int"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "圖片"
         "price":
-            type: "decimal"
-            length: "20,4"
+            type: "decimal(20,4)"
             default: "0.0000"
         "total":
-            type: "decimal"
-            length: "20,4"
+            type: "decimal(20,4)"
             default: "0.0000"
         "price_set":
             type: "json"
@@ -199,19 +192,18 @@
         "discount_id":
             type: "int"
         "discount_type":
-            type: "varchar"
+            type: "varchar(255)"
         "type":
-            type: "varchar"
+            type: "varchar(255)"
             description: "類型"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "code":
-            type: "varchar"
+            type: "varchar(255)"
             description: "代碼"
         "value":
-            type: "decimal"
-            length: "20,4"
+            type: "decimal(20,4)"
             default: "0.0000"
         "ordering":
             type: "int"
@@ -238,27 +230,25 @@
             type: "int"
             description: "使用者"
         "no":
-            type: "varchar"
+            type: "varchar(255)"
         "total":
-            type: "decimal"
-            length: "20,4"
+            type: "decimal(20,4)"
             default: "0.0000"
         "invoice_no":
-            type: "varchar"
+            type: "varchar(255)"
         "invoice_type":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "InvoiceType: idv,company"
         "invoice_data":
             type: "json"
             nullable: true
         "state":
-            type: "varchar"
+            type: "varchar(255)"
             description: "狀態"
         "payment":
-            type: "varchar"
+            type: "varchar(255)"
         "payment_no":
-            type: "varchar"
+            type: "varchar(255)"
         "payment_data":
             type: "json"
             nullable: true
@@ -316,10 +306,10 @@
         "segment_id":
             type: "int"
         "type":
-            type: "varchar"
+            type: "varchar(255)"
             description: "類型"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "content":
             type: "longtext"
@@ -327,11 +317,10 @@
         "answer":
             type: "longtext"
         "image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "圖片"
         "score":
-            type: "decimal"
-            length: "10,2"
+            type: "decimal(10,2)"
             default: "0.00"
         "state":
             type: "tinyint"
@@ -375,25 +364,25 @@
             type: "int"
             description: "上層 ID"
         "type":
-            type: "varchar"
+            type: "varchar(255)"
             description: "類型"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "cover":
-            type: "varchar"
+            type: "varchar(255)"
         "content":
             type: "longtext"
             description: "內容"
         "src":
-            type: "varchar"
+            type: "varchar(255)"
             description: "來源位置"
         "filename":
-            type: "varchar"
+            type: "varchar(255)"
         "ext":
-            type: "varchar"
+            type: "varchar(255)"
         "caption_src":
-            type: "varchar"
+            type: "varchar(255)"
         "duration":
             type: "int"
             description: "unit is second"
@@ -447,10 +436,9 @@
         "question_id":
             type: "int"
         "question_type":
-            type: "varchar"
+            type: "varchar(255)"
         "score":
-            type: "decimal"
-            length: "10,2"
+            type: "decimal(10,2)"
             default: "0.00"
         "value":
             type: "json"
@@ -481,8 +469,7 @@
         "lesson_id":
             type: "int"
         "status":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "狀態代碼"
         "created":
             type: "datetime"
@@ -508,20 +495,18 @@
         "segment_id":
             type: "int"
         "segment_type":
-            type: "varchar"
+            type: "varchar(255)"
         "status":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "狀態代碼"
         "description":
             type: "longtext"
             description: "介紹"
         "score":
-            type: "decimal"
-            length: "10,2"
+            type: "decimal(10,2)"
             default: "0.00"
         "assignment":
-            type: "varchar"
+            type: "varchar(255)"
         "assignment_upload_time":
             type: "datetime"
             nullable: true

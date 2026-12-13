@@ -32,17 +32,16 @@
             type: "int"
             description: "頁面 ID"
         "type":
-            type: "char"
-            length: "15"
+            type: "char(15)"
             description: "類型"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "alias":
-            type: "varchar"
+            type: "varchar(255)"
             description: "網址用別名"
         "image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "圖片"
         "introtext":
             type: "longtext"
@@ -75,8 +74,7 @@
             type: "int"
             description: "修改者"
         "language":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "語言"
         "params":
             type: "json"
@@ -95,18 +93,16 @@
     description: "語言或其他關連"
     columns:
         "type":
-            type: "char"
-            length: "50"
+            type: "char(50)"
             description: "類型"
         "target_id":
             type: "int"
             description: "目標 ID"
         "key":
-            type: "varchar"
+            type: "varchar(255)"
             description: "鍵名"
         "hash":
-            type: "char"
-            length: "32"
+            type: "char(32)"
             description: "雜湊值"
         "params":
             type: "json"
@@ -139,21 +135,19 @@
             type: "int"
             description: "層級"
         "path":
-            type: "varchar"
-            length: "1024"
+            type: "varchar(1024)"
             description: "路徑"
         "type":
-            type: "varchar"
-            length: "50"
+            type: "varchar(50)"
             description: "類型"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "alias":
-            type: "varchar"
+            type: "varchar(255)"
             description: "網址用別名"
         "image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "圖片"
         "description":
             type: "longtext"
@@ -176,8 +170,7 @@
             type: "int"
             description: "修改者"
         "language":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "語言"
         "params":
             type: "json"
@@ -198,12 +191,10 @@
     description: "設定檔"
     columns:
         "type":
-            type: "char"
-            length: "50"
+            type: "char(50)"
             description: "類型"
         "subtype":
-            type: "char"
-            length: "50"
+            type: "char(50)"
             description: "子類型"
         "content":
             type: "json"
@@ -230,32 +221,29 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "alias":
-            type: "varchar"
+            type: "varchar(255)"
             description: "網址用別名"
         "title_native":
-            type: "varchar"
+            type: "varchar(255)"
             description: "本地標題"
         "code":
-            type: "varchar"
-            length: "50"
+            type: "varchar(50)"
             description: "代碼"
         "image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "圖片"
         "description":
-            type: "varchar"
-            length: "1024"
+            type: "varchar(1024)"
             description: "介紹"
         "meta":
             type: "json"
             nullable: true
             description: "Metadata"
         "sitename":
-            type: "varchar"
-            length: "1024"
+            type: "varchar(1024)"
             description: "網站名稱"
         "state":
             type: "bool"
@@ -291,35 +279,32 @@
             type: "int"
             description: "層級"
         "path":
-            type: "varchar"
-            length: "1024"
+            type: "varchar(1024)"
             description: "路徑"
         "type":
-            type: "varchar"
-            length: "50"
+            type: "varchar(50)"
             description: "類型"
         "view":
-            type: "varchar"
+            type: "varchar(255)"
             description: "視圖"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "alias":
-            type: "varchar"
+            type: "varchar(255)"
             description: "網址用別名"
         "url":
-            type: "varchar"
+            type: "varchar(255)"
             description: "URL"
         "target":
-            type: "char"
-            length: "10"
+            type: "char(10)"
             description: "目標"
         "variables":
             type: "json"
             nullable: true
             description: "變數"
         "image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "圖片"
         "state":
             type: "bool"
@@ -342,8 +327,7 @@
             type: "int"
             description: "修改者"
         "language":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "語言"
         "params":
             type: "json"
@@ -368,17 +352,16 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "type":
-            type: "char"
-            length: "6"
+            type: "char(6)"
             description: "類型"
         "description":
             type: "text"
             description: "介紹"
         "image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "圖片"
         "content":
             type: "json"
@@ -416,16 +399,16 @@
             type: "int"
             description: "分類 ID"
         "extends":
-            type: "varchar"
+            type: "varchar(255)"
             description: "繼承自"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "alias":
-            type: "varchar"
+            type: "varchar(255)"
             description: "網址用別名"
         "image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "圖片"
         "content":
             type: "json"
@@ -459,8 +442,7 @@
             type: "int"
             description: "修改者"
         "language":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "語言"
         "params":
             type: "json"
@@ -481,20 +463,18 @@
             serial: true
             description: "ID"
         "selector":
-            type: "binary"
-            length: "16"
+            type: "binary(16)"
             default: "0x"
         "validator":
-            type: "binary"
-            length: "32"
+            type: "binary(32)"
             default: "0x"
         "user_id":
             type: "int"
             description: "使用者"
         "sess_id":
-            type: "varchar"
+            type: "varchar(255)"
         "stage":
-            type: "varchar"
+            type: "varchar(255)"
         "created":
             type: "datetime"
             nullable: true
@@ -522,22 +502,22 @@
     description: "權限規則"
     columns:
         "role_id":
-            type: "varchar"
+            type: "varchar(255)"
             description: "身分"
         "name":
-            type: "varchar"
+            type: "varchar(255)"
             description: "名稱"
         "type":
-            type: "varchar"
+            type: "varchar(255)"
             description: "類型"
         "action":
-            type: "varchar"
+            type: "varchar(255)"
             description: "行為"
         "target_id":
-            type: "varchar"
+            type: "varchar(255)"
             description: "目標 ID"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "allow":
             type: "bool"
@@ -556,8 +536,7 @@
     description: "使用者會話"
     columns:
         "id":
-            type: "varchar"
-            length: "192"
+            type: "varchar(192)"
             description: "ID"
         "data":
             type: "text"
@@ -566,12 +545,11 @@
             type: "int"
             description: "使用者"
         "remember":
-            type: "binary"
-            length: "16"
+            type: "binary(16)"
             nullable: true
             description: "記住"
         "stage":
-            type: "varchar"
+            type: "varchar(255)"
         "time":
             type: "int"
             description: "時間"
@@ -587,7 +565,7 @@
     description: "標籤對照"
     columns:
         "type":
-            type: "varchar"
+            type: "varchar(255)"
             description: "類型"
         "target_id":
             type: "int"
@@ -610,10 +588,10 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "alias":
-            type: "varchar"
+            type: "varchar(255)"
             description: "網址用別名"
         "state":
             type: "bool"
@@ -633,8 +611,7 @@
             type: "int"
             description: "修改者"
         "language":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "語言"
         "params":
             type: "json"
@@ -654,7 +631,7 @@
             type: "int"
             description: "使用者"
         "role_id":
-            type: "varchar"
+            type: "varchar(255)"
             description: "身分"
     keys:
         primary: ["user_id", "role_id"]
@@ -682,7 +659,7 @@
             type: "int"
             description: "層級"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "description":
             type: "longtext"
@@ -721,11 +698,10 @@
             type: "int"
             description: "使用者"
         "identifier":
-            type: "varchar"
+            type: "varchar(255)"
             description: "識別 ID"
         "provider":
-            type: "char"
-            length: "20"
+            type: "char(20)"
             description: "提供者"
         "params":
             type: "json"
@@ -744,20 +720,19 @@
             serial: true
             description: "ID"
         "username":
-            type: "varchar"
+            type: "varchar(255)"
             description: "帳號"
         "email":
-            type: "varchar"
+            type: "varchar(255)"
             description: "Email"
         "name":
-            type: "varchar"
+            type: "varchar(255)"
             description: "名稱"
         "avatar":
-            type: "varchar"
+            type: "varchar(255)"
             description: "頭像"
         "password":
-            type: "varchar"
-            length: "1024"
+            type: "varchar(1024)"
             description: "密碼"
         "enabled":
             type: "bool"
@@ -766,13 +741,13 @@
             type: "bool"
             description: "已認證"
         "activation":
-            type: "varchar"
+            type: "varchar(255)"
             description: "認證碼"
         "receive_mail":
             type: "bool"
             description: "可收到系統信件"
         "reset_token":
-            type: "varchar"
+            type: "varchar(255)"
             description: "重設令牌"
         "last_reset":
             type: "datetime"
@@ -808,16 +783,16 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "type":
-            type: "varchar"
+            type: "varchar(255)"
             description: "類型"
         "position":
-            type: "varchar"
+            type: "varchar(255)"
             description: "位置"
         "note":
-            type: "varchar"
+            type: "varchar(255)"
             description: "備註"
         "content":
             type: "longtext"
@@ -843,8 +818,7 @@
             type: "int"
             description: "修改者"
         "language":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "語言"
         "params":
             type: "json"

@@ -12,13 +12,13 @@
             type: "int"
             description: "分類 ID"
         "name":
-            type: "varchar"
+            type: "varchar(255)"
             description: "名稱"
         "alias":
-            type: "varchar"
+            type: "varchar(255)"
             description: "網址用別名"
         "image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "圖片"
         "intro":
             type: "longtext"
@@ -27,13 +27,13 @@
             type: "longtext"
             description: "介紹"
         "job_title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "職稱"
         "email":
-            type: "varchar"
+            type: "varchar(255)"
             description: "Email"
         "phone":
-            type: "varchar"
+            type: "varchar(255)"
             description: "電話"
         "state":
             type: "bool"

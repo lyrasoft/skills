@@ -8,28 +8,26 @@
             serial: true
             description: "ID"
         "target_id":
-            type: "varchar"
+            type: "varchar(255)"
             description: "目標 ID"
         "order_id":
-            type: "varchar"
+            type: "varchar(255)"
             description: "Order ID"
         "agent_id":
-            type: "varchar"
+            type: "varchar(255)"
             description: "Agent ID"
         "type":
-            type: "varchar"
+            type: "varchar(255)"
             description: "類型"
         "action":
-            type: "varchar"
+            type: "varchar(255)"
             description: "行為"
         "value":
-            type: "decimal"
-            length: "20,4"
+            type: "decimal(20,4)"
             default: "0.0000"
             description: "Point"
         "remain":
-            type: "decimal"
-            length: "20,4"
+            type: "decimal(20,4)"
             default: "0.0000"
             description: "Remain"
         "note":

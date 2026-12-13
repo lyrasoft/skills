@@ -8,16 +8,13 @@
             serial: true
             description: "ID"
         "type":
-            type: "char"
-            length: "20"
+            type: "char(20)"
             description: "類型"
         "user_id":
-            type: "varchar"
-            length: "120"
+            type: "varchar(120)"
             description: "使用者"
         "target_id":
-            type: "varchar"
-            length: "120"
+            type: "varchar(120)"
             description: "目標 ID"
         "created":
             type: "datetime"

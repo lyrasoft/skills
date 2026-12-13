@@ -12,33 +12,31 @@
             type: "int"
             description: "分類 ID"
         "type":
-            type: "varchar"
-            length: "50"
+            type: "varchar(50)"
             description: "類型"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "subtitle":
-            type: "varchar"
+            type: "varchar(255)"
             description: "副標題"
         "image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "圖片"
         "mobile_image":
-            type: "varchar"
+            type: "varchar(255)"
             description: "手機版圖片"
         "video_type":
-            type: "char"
-            length: "5"
+            type: "char(5)"
             description: "影片類型"
         "video":
-            type: "varchar"
+            type: "varchar(255)"
             description: "影片"
         "mobile_video":
-            type: "varchar"
+            type: "varchar(255)"
             description: "手機版影片"
         "link":
-            type: "varchar"
+            type: "varchar(255)"
             description: "連結"
         "description":
             type: "longtext"
@@ -64,8 +62,7 @@
             type: "int"
             description: "修改者"
         "language":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "語言"
         "params":
             type: "json"

@@ -10,15 +10,13 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "stock_dividend":
-            type: "decimal"
-            length: "20,8"
+            type: "decimal(20,8)"
             default: "0.00000000"
         "cash_dividend":
-            type: "decimal"
-            length: "20,8"
+            type: "decimal(20,8)"
             default: "0.00000000"
         "ex_dividend_date":
             type: "datetime"
@@ -36,8 +34,7 @@
             type: "int"
             description: "排序"
         "language":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "語言"
         "created":
             type: "datetime"
@@ -69,32 +66,32 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "alias":
-            type: "varchar"
+            type: "varchar(255)"
             description: "網址用別名"
         "q1_consolidated":
-            type: "varchar"
+            type: "varchar(255)"
             description: "第一季合併財報檔案"
         "q2_consolidated":
-            type: "varchar"
+            type: "varchar(255)"
             description: "第二季合併財報檔案"
         "q3_consolidated":
-            type: "varchar"
+            type: "varchar(255)"
             description: "第三季合併財報檔案"
         "q4_consolidated":
-            type: "varchar"
+            type: "varchar(255)"
             description: "第四季合併財報檔案"
         "q4_individual":
-            type: "varchar"
+            type: "varchar(255)"
             description: "第四季個體財報檔案"
         "monthly_report":
             type: "json"
             nullable: true
             description: "每月營收報告"
         "annual_report":
-            type: "varchar"
+            type: "varchar(255)"
             description: "年報檔案"
         "earnings_call_files":
             type: "json"
@@ -104,8 +101,7 @@
             type: "tinyint"
             description: "狀態"
         "language":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "語言"
         "ordering":
             type: "int"
@@ -142,15 +138,15 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar"
+            type: "varchar(255)"
             description: "標題"
         "agm_date":
             type: "datetime"
             nullable: true
         "agm_location":
-            type: "varchar"
+            type: "varchar(255)"
         "agm_video":
-            type: "varchar"
+            type: "varchar(255)"
         "top_shareholders":
             type: "json"
             nullable: true
@@ -158,17 +154,17 @@
             type: "json"
             nullable: true
         "primary_shareholder_doc":
-            type: "varchar"
+            type: "varchar(255)"
         "show_primary":
             type: "bool"
         "notice_file":
-            type: "varchar"
+            type: "varchar(255)"
             description: "開會通知"
         "agenda_file":
-            type: "varchar"
+            type: "varchar(255)"
             description: "議事手冊"
         "minutes_file":
-            type: "varchar"
+            type: "varchar(255)"
             description: "議事錄"
         "state":
             type: "bool"
@@ -177,8 +173,7 @@
             type: "int"
             description: "排序"
         "language":
-            type: "char"
-            length: "7"
+            type: "char(7)"
             description: "語言"
         "created":
             type: "datetime"
