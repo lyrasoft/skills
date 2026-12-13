@@ -64,6 +64,24 @@ $http = new \Windwalker\Http\HttpClient();
 $res = $http->get($url);
 ```
 
+### Reduce deeply nested function calls
+
+Make good use of Windwalker Collection, StringObject, piping, chaining, and similar tools. If the environment is PHP 8.5 or 8.6 or newer, pipe + PFA may also be used.
+
+```php
+// Bad
+$activeNames = array_map(
+    fn ($item) => $item->getName(),
+    array_filter($items, fn ($item) => $item->isActive())
+);
+
+// Good
+$activeNames = collect($items)
+    ->filter(fn ($item) => $item->isActive())
+    ->map(fn ($item) => $item->getName())
+    ->dump();
+```
+
 ## Prefer object style for configuration parameters
 
 If a feature or package supports both array and object forms for options, prefer the object style:

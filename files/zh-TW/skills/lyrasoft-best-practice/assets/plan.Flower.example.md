@@ -16,33 +16,20 @@
 
 ## 資料表（`flowers`）
 
-| 欄位 | 型別 | PK  | Null | 預設 | 特殊型別  | 說明 |
-| ---- | ---- |---| ---- | ---- |---| ---- |
-| id | int AI | Y  | N | |   | PK |
-| type   | varchar(255)       |    | N  | | enum:FlowerType  |    |
-| prefix   | varchar(255)       |    | N  | |   |    |
-| title | varchar(255) |   | N | '' |   | 名稱 |
-| state | bool |   | N | 1 | enum:BasicState  | 發佈狀態 |
-| details | json |   | N | 1 | FlowerDetails  | 細節 |
-| ordering | int |   | N | 0 |   | 排序 |
-| created | datetime |   | Y | |   | 建立時間 |
-| created_by | int |   | N | 0 |   | 建立者 |
-| modified | datetime |   | Y | |   | 修改時間 |
-| modified_by | int |   | N | 0 |   | 修改者 |
+<!-- agent: yaml 格式直接參考 <https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.yml> 印過來 -->
+<!-- agent: 如果 Entity & Migrations 尚未存在，可以在這裡建立欄位規劃。若已經存在，可轉印過來 -->
 
-### Indexes
+```yaml
+# Entity: Flower
+flower:
+    # ...
 
-<!-- agent: 盡量條列且結構化格式，讓 User 可以修改 -->
+# agents: 依任務需求規劃關聯表，一樣要有 Entity 不能是純文字資料表名稱
 
-- Indexes
-  - created
-  - type,prefix
-- Unique Keys
-  - type,prefix
-
-### 關聯表
-
-<!-- agent: 依任務需求規劃關聯表，一樣要有 Entity 不能是純文字資料表名稱 -->
+# Entity: FlowerLocation
+flower_locations:
+    # ...
+```
 
 ## Form Fields
 

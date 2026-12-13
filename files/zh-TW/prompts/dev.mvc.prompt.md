@@ -10,6 +10,11 @@ description: "計畫 MVC 與建立工作"
 - `../instructions/windwalker.instructions.md` Windwalker 開發指引
 - `../skills/lyrasoft-best-practice/references/flow/mvc-planning.md` MVC 計畫流程
 
+## 工作流程
+
+- 若使用者提出初始需求，請先建立計畫，放置在 `.agents/plans/` 目錄下，檔名為 `plan.xxxxxx.md`，並回覆使用者計畫已建立。
+- 若使用者以調整完成計畫，或者要求執行計畫中某些步驟，則依照計畫執行，並遵循 MVC generations 文件指引。
+
 ## 注意事項
 
 - 除非使用者有下指令，不然一開始不要建立翻譯檔案，依照專案 app locale 設定的語系直接編寫 UI 文字。

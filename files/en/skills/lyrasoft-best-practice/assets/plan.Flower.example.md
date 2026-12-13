@@ -16,33 +16,20 @@
 
 ## Table (`flowers`)
 
-| Column | Type | PK  | Null | Default | Special Type  | Description |
-| ---- | ---- |---| ---- | ---- |---| ---- |
-| id | int AI | Y  | N | |   | PK |
-| type   | varchar(255)       |    | N  | | enum:FlowerType  |    |
-| prefix   | varchar(255)       |    | N  | |   |    |
-| title | varchar(255) |   | N | '' |   | Name |
-| state | bool |   | N | 1 | enum:BasicState  | Publish state |
-| details | json |   | N | 1 | FlowerDetails  | Details |
-| ordering | int |   | N | 0 |   | Ordering |
-| created | datetime |   | Y | |   | Created time |
-| created_by | int |   | N | 0 |   | Creator |
-| modified | datetime |   | Y | |   | Modified time |
-| modified_by | int |   | N | 0 |   | Modifier |
+<!-- agent: For YAML format, copy directly from <https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.yml> -->
+<!-- agent: If the Entity and migrations do not exist yet, plan the fields here. If they already exist, copy their definitions here -->
 
-### Indexes
+```yaml
+# Entity: Flower
+flower:
+    # ...
 
-<!-- agent: Use lists and a structured format as much as possible so the user can edit -->
+# agents: Plan related tables according to the task requirements; each must still have an Entity, not just a plain-text table name
 
-- Indexes
-  - created
-  - type,prefix
-- Unique Keys
-  - type,prefix
-
-### Related Tables
-
-<!-- agent: Plan related tables according to the task requirements; each must still have an Entity, not just a plain-text table name -->
+# Entity: FlowerLocation
+flower_locations:
+    # ...
+```
 
 ## Form Fields
 

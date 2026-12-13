@@ -64,6 +64,24 @@ $http = new \Windwalker\Http\HttpClient();
 $res = $http->get($url);
 ```
 
+### 減少深度巢狀函式呼叫
+
+善用 Windwalker Collection / StringObject / piping / chaining 等工具，若環境在 8.5 or 8.6 以上，也可用 pipe + PFA。
+
+```php
+// Bad
+$activeNames = array_map(
+    fn ($item) => $item->getName(),
+    array_filter($items, fn ($item) => $item->isActive())
+);
+
+// Good
+$activeNames = collect($items)
+    ->filter(fn ($item) => $item->isActive())
+    ->map(fn ($item) => $item->getName())
+    ->dump();
+```
+
 ## 設定參數優先採用物件風格
 
 如果某個功能或套件的 options 同時提供陣列與物件兩種方式，請優先採用物件風格:

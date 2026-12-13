@@ -18,3 +18,18 @@
 // Query: WHERE org_id = ? AND user_id = ? ORDER BY created DESC
 // Suggest: addIndex(['org_id', 'user_id', 'created'])
 ```
+
+## Schema 規劃與系統需求
+
+此項僅在執行 Schema 規劃工作、Review 工作或 MVC 規劃時執行。
+
+- Enum
+  - 不使用 MySQL 的 ENUM 型別，優先用 `varchar`，並在程式中定義 enum。
+  - 確認 enum cases 符合系統需求
+- Nullable
+  - 對於 datetime, json 等會自動 nullable 的欄位，如果系統要求必填，可考慮改為 not null。
+  - 注意 nullable 對 unique key 的影響，依實際需求提供建議。
+- Index
+  - 確認索引欄位的資料型別與長度，避免使用過長的 `varchar` 或 `text`。
+  - 確認索引欄位的選擇性（selectivity），避免在低選擇性的欄位上建立索引。
+
