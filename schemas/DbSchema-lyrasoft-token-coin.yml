@@ -8,19 +8,19 @@
             serial: true
             description: "ID"
         "target_id":
-            type: "varchar(255)"
+            type: "varchar"
             description: "目標 ID"
         "order_id":
-            type: "varchar(255)"
+            type: "varchar"
             description: "Order ID"
         "agent_id":
-            type: "varchar(255)"
+            type: "varchar"
             description: "Agent ID"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "action":
-            type: "varchar(255)"
+            type: "varchar"
             description: "行為"
         "value":
             type: "decimal(20,4)"

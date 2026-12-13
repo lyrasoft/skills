@@ -94,7 +94,7 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "state":
             type: "bool"
@@ -143,43 +143,43 @@
         "location_id":
             type: "int"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "firstname":
-            type: "varchar(255)"
+            type: "varchar"
         "lastname":
-            type: "varchar(255)"
+            type: "varchar"
         "name":
-            type: "varchar(255)"
+            type: "varchar"
             description: "名稱"
         "email":
-            type: "varchar(255)"
+            type: "varchar"
             description: "Email"
         "phone":
-            type: "varchar(255)"
+            type: "varchar"
             description: "電話"
         "mobile":
-            type: "varchar(255)"
+            type: "varchar"
             description: "手機"
         "company":
-            type: "varchar(255)"
+            type: "varchar"
         "country":
-            type: "varchar(255)"
+            type: "varchar"
         "state":
-            type: "varchar(255)"
+            type: "varchar"
             description: "狀態"
         "city":
-            type: "varchar(255)"
+            type: "varchar"
         "postcode":
-            type: "varchar(255)"
+            type: "varchar"
         "address1":
-            type: "varchar(255)"
+            type: "varchar"
         "address2":
-            type: "varchar(255)"
+            type: "varchar"
         "vat":
-            type: "varchar(255)"
+            type: "varchar"
         "formatted":
-            type: "varchar(255)"
+            type: "varchar"
         "details":
             type: "json"
             nullable: true
@@ -213,7 +213,7 @@
             type: "int"
             description: "使用者"
         "code":
-            type: "varchar(255)"
+            type: "varchar"
             description: "代碼"
         "used":
             type: "bool"
@@ -234,7 +234,7 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "code":
             type: "char(10)"
@@ -242,16 +242,16 @@
         "code_num":
             type: "int"
         "sign":
-            type: "varchar(255)"
+            type: "varchar"
         "sign_position":
             type: "char(5)"
             description: "SignPosition: start,end"
         "decimal_place":
             type: "tinyint"
         "decimal_point":
-            type: "varchar(255)"
+            type: "varchar"
         "num_separator":
-            type: "varchar(255)"
+            type: "varchar"
         "exchange_rate":
             type: "decimal(20,4)"
             default: "0.0000"
@@ -295,7 +295,7 @@
         "order_id":
             type: "int"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "user_id":
             type: "int"
@@ -324,13 +324,13 @@
         "product_id":
             type: "int"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "subtype":
-            type: "varchar(255)"
+            type: "varchar"
             description: "子類型"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "price":
             type: "decimal(20,4)"
@@ -345,7 +345,7 @@
             type: "longtext"
             description: "介紹"
         "code":
-            type: "varchar(255)"
+            type: "varchar"
             description: "代碼"
         "notice":
             type: "longtext"
@@ -462,7 +462,7 @@
             type: "int"
             description: "上層 ID"
         "type":
-            type: "char(255)"
+            type: "char"
             description: "類型"
         "lft":
             type: "int"
@@ -474,14 +474,14 @@
             type: "int"
             description: "層級"
         "region":
-            type: "varchar(255)"
+            type: "varchar"
         "subregion":
-            type: "varchar(255)"
+            type: "varchar"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "native":
-            type: "varchar(255)"
+            type: "varchar"
         "code":
             type: "char(32)"
             description: "代碼"
@@ -496,7 +496,7 @@
         "can_ship":
             type: "bool"
         "call_prefix":
-            type: "varchar(255)"
+            type: "varchar"
         "state":
             type: "bool"
             description: "狀態"
@@ -537,13 +537,13 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "introtext":
             type: "longtext"
@@ -600,14 +600,14 @@
         "order_id":
             type: "int"
         "type":
-            type: "char(255)"
+            type: "char"
             description: "類型"
         "state_id":
             type: "int"
         "state_text":
-            type: "varchar(255)"
+            type: "varchar"
         "state_color":
-            type: "varchar(255)"
+            type: "varchar"
         "notify":
             type: "bool"
         "message":
@@ -643,17 +643,17 @@
         "attachment_id":
             type: "int"
         "variant_hash":
-            type: "varchar(255)"
+            type: "varchar"
         "key":
-            type: "varchar(255)"
+            type: "varchar"
             description: "鍵名"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "variant_title":
-            type: "varchar(255)"
+            type: "varchar"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "product_data":
             type: "json"
@@ -696,17 +696,17 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "default":
             type: "bool"
         "color":
-            type: "varchar(255)"
+            type: "varchar"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "notice":
             type: "bool"
@@ -749,10 +749,10 @@
             type: "varchar(10)"
             description: "類型"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "code":
-            type: "varchar(255)"
+            type: "varchar"
             description: "代碼"
         "value":
             type: "decimal(20,4)"
@@ -785,7 +785,7 @@
             type: "int"
             description: "使用者"
         "no":
-            type: "varchar(255)"
+            type: "varchar"
         "total":
             type: "decimal(20,4)"
             default: "0.0000"
@@ -796,18 +796,18 @@
             type: "char(7)"
             description: "InvoiceType: idv,company"
         "invoice_no":
-            type: "varchar(255)"
+            type: "varchar"
         "invoice_data":
             type: "json"
             nullable: true
         "state_id":
             type: "int"
         "state_text":
-            type: "varchar(255)"
+            type: "varchar"
         "payment_id":
-            type: "varchar(255)"
+            type: "varchar"
         "payment_no":
-            type: "varchar(255)"
+            type: "varchar"
         "payment_data":
             type: "json"
             nullable: true
@@ -818,11 +818,11 @@
             type: "json"
             nullable: true
         "shipping_id":
-            type: "varchar(255)"
+            type: "varchar"
         "shipping_no":
-            type: "varchar(255)"
+            type: "varchar"
         "shipping_status":
-            type: "varchar(255)"
+            type: "varchar"
         "shipping_data":
             type: "json"
             nullable: true
@@ -902,27 +902,27 @@
         "order_state_id":
             type: "int"
         "classname":
-            type: "varchar(255)"
+            type: "varchar"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "subtitle":
-            type: "varchar(255)"
+            type: "varchar"
             description: "副標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "description":
             type: "longtext"
             description: "介紹"
         "note":
-            type: "varchar(255)"
+            type: "varchar"
             description: "備註"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "state":
             type: "bool"
@@ -968,12 +968,12 @@
         "attribute_id":
             type: "int"
         "key":
-            type: "varchar(255)"
+            type: "varchar"
             description: "鍵名"
         "value":
-            type: "varchar(255)"
+            type: "varchar"
         "locale":
-            type: "varchar(255)"
+            type: "varchar"
             default: "*"
     keys:
         primary: "id"
@@ -994,13 +994,13 @@
             type: "int"
             description: "分類 ID"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "key":
-            type: "varchar(255)"
+            type: "varchar"
             description: "鍵名"
         "display":
             type: "bool"
@@ -1046,15 +1046,15 @@
             serial: true
             description: "ID"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "default":
-            type: "varchar(255)"
+            type: "varchar"
         "note":
-            type: "varchar(255)"
+            type: "varchar"
             description: "備註"
         "ordering":
             type: "int"
@@ -1096,7 +1096,7 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "article_id":
             type: "int"
@@ -1146,25 +1146,25 @@
         "product_id":
             type: "int"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "hash":
-            type: "varchar(255)"
+            type: "varchar"
             description: "雜湊值"
         "primary":
             type: "bool"
         "sku":
-            type: "varchar(255)"
+            type: "varchar"
         "upc":
-            type: "varchar(255)"
+            type: "varchar"
         "ean":
-            type: "varchar(255)"
+            type: "varchar"
         "jan":
-            type: "varchar(255)"
+            type: "varchar"
         "isbn":
-            type: "varchar(255)"
+            type: "varchar"
         "mpn":
-            type: "varchar(255)"
+            type: "varchar"
         "stock_quantity":
             type: "int"
         "subtract":
@@ -1178,9 +1178,9 @@
         "stock_buyable":
             type: "bool"
         "out_of_stock_text":
-            type: "varchar(255)"
+            type: "varchar"
         "cover":
-            type: "varchar(255)"
+            type: "varchar"
         "images":
             type: "json"
             nullable: true
@@ -1227,12 +1227,12 @@
         "primary_variant_id":
             type: "int"
         "model":
-            type: "varchar(255)"
+            type: "varchar"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "origin_price":
             type: "decimal(20,4)"
@@ -1323,7 +1323,7 @@
             type: "decimal(20,4)"
             default: "0.0000"
         "ratio":
-            type: "varchar(255)"
+            type: "varchar"
         "time":
             type: "datetime"
             nullable: true
@@ -1352,27 +1352,27 @@
         "location_id":
             type: "int"
         "classname":
-            type: "varchar(255)"
+            type: "varchar"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "subtitle":
-            type: "varchar(255)"
+            type: "varchar"
             description: "副標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "description":
             type: "longtext"
             description: "介紹"
         "note":
-            type: "varchar(255)"
+            type: "varchar"
             description: "備註"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "payments":
             type: "json"
@@ -1425,7 +1425,7 @@
             serial: true
             description: "ID"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "target_id":
             type: "int"

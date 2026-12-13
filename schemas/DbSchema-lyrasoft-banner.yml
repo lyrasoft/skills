@@ -15,28 +15,28 @@
             type: "varchar(50)"
             description: "類型"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "subtitle":
-            type: "varchar(255)"
+            type: "varchar"
             description: "副標題"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "mobile_image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "手機版圖片"
         "video_type":
             type: "char(5)"
             description: "影片類型"
         "video":
-            type: "varchar(255)"
+            type: "varchar"
             description: "影片"
         "mobile_video":
-            type: "varchar(255)"
+            type: "varchar"
             description: "手機版影片"
         "link":
-            type: "varchar(255)"
+            type: "varchar"
             description: "連結"
         "description":
             type: "longtext"

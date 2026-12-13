@@ -8,23 +8,23 @@
             serial: true
             description: "ID"
         "session_id":
-            type: "varchar(255)"
+            type: "varchar"
         "user_id":
-            type: "varchar(255)"
+            type: "varchar"
             description: "使用者"
         "email":
-            type: "varchar(255)"
+            type: "varchar"
             description: "Email"
         "username":
-            type: "varchar(255)"
+            type: "varchar"
             description: "帳號"
         "name":
-            type: "varchar(255)"
+            type: "varchar"
             description: "名稱"
         "ip":
-            type: "varchar(255)"
+            type: "varchar"
         "device":
-            type: "varchar(255)"
+            type: "varchar"
         "ua":
             type: "varchar(512)"
         "referrer":
@@ -33,18 +33,18 @@
             type: "varchar(1024)"
             description: "URL"
         "stage":
-            type: "varchar(255)"
+            type: "varchar"
         "route":
-            type: "varchar(255)"
+            type: "varchar"
         "controller":
-            type: "varchar(255)"
+            type: "varchar"
         "status":
             type: "int"
             description: "狀態代碼"
         "method":
             type: "char(10)"
         "task":
-            type: "varchar(255)"
+            type: "varchar"
         "ids":
             type: "text"
         "body":

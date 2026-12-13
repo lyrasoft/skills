@@ -26,28 +26,28 @@
         "plan_id":
             type: "int"
         "plan_title":
-            type: "varchar(255)"
+            type: "varchar"
         "no":
-            type: "varchar(255)"
+            type: "varchar"
         "price":
             type: "decimal(10,2)"
             default: "0.00"
         "name":
-            type: "varchar(255)"
+            type: "varchar"
             description: "名稱"
         "email":
-            type: "varchar(255)"
+            type: "varchar"
             description: "Email"
         "nick":
-            type: "varchar(255)"
+            type: "varchar"
         "mobile":
-            type: "varchar(255)"
+            type: "varchar"
             description: "手機"
         "phone":
-            type: "varchar(255)"
+            type: "varchar"
             description: "電話"
         "address":
-            type: "varchar(255)"
+            type: "varchar"
             description: "地址"
         "details":
             type: "json"
@@ -57,7 +57,7 @@
             type: "json"
             nullable: true
         "state":
-            type: "varchar(255)"
+            type: "varchar"
             description: "狀態"
         "checked_in_at":
             type: "datetime"
@@ -96,7 +96,7 @@
     description: "活動主講者"
     columns:
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "member_id":
             type: "int"
@@ -124,11 +124,11 @@
         "stage_id":
             type: "int"
         "no":
-            type: "varchar(255)"
+            type: "varchar"
         "transaction_no":
-            type: "varchar(255)"
+            type: "varchar"
         "invoice_type":
-            type: "varchar(255)"
+            type: "varchar"
         "invoice_data":
             type: "json"
             nullable: true
@@ -139,21 +139,21 @@
             type: "json"
             nullable: true
         "name":
-            type: "varchar(255)"
+            type: "varchar"
             description: "名稱"
         "email":
-            type: "varchar(255)"
+            type: "varchar"
             description: "Email"
         "nick":
-            type: "varchar(255)"
+            type: "varchar"
         "mobile":
-            type: "varchar(255)"
+            type: "varchar"
             description: "手機"
         "phone":
-            type: "varchar(255)"
+            type: "varchar"
             description: "電話"
         "address":
-            type: "varchar(255)"
+            type: "varchar"
             description: "地址"
         "details":
             type: "json"
@@ -163,14 +163,14 @@
             type: "json"
             nullable: true
         "state":
-            type: "varchar(255)"
+            type: "varchar"
             description: "狀態"
         "attends":
             type: "int"
         "alternates":
             type: "int"
         "payment":
-            type: "varchar(255)"
+            type: "varchar"
         "payment_data":
             type: "json"
             nullable: true
@@ -227,7 +227,7 @@
         "stage_id":
             type: "int"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "price":
             type: "decimal(10,2)"
@@ -290,13 +290,13 @@
         "venue_id":
             type: "int"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "cover":
-            type: "varchar(255)"
+            type: "varchar"
         "images":
             type: "json"
             nullable: true
@@ -304,7 +304,7 @@
             type: "longtext"
             description: "介紹"
         "attend_url":
-            type: "varchar(255)"
+            type: "varchar"
         "quota":
             type: "int"
             nullable: true
@@ -370,16 +370,16 @@
         "last_stage_id":
             type: "int"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "subtitle":
-            type: "varchar(255)"
+            type: "varchar"
             description: "副標題"
         "cover":
-            type: "varchar(255)"
+            type: "varchar"
         "images":
             type: "json"
             nullable: true
@@ -438,18 +438,18 @@
             type: "int"
             description: "分類 ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "url":
-            type: "varchar(255)"
+            type: "varchar"
             description: "URL"
         "address":
-            type: "varchar(255)"
+            type: "varchar"
             description: "地址"
         "map_url":
-            type: "varchar(255)"
+            type: "varchar"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "description":
             type: "longtext"

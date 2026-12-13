@@ -30,7 +30,7 @@
             serial: true
             description: "ID"
         "key":
-            type: "varchar(255)"
+            type: "varchar"
             description: "鍵名"
         "payload":
             type: "json"

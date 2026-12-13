@@ -9,22 +9,22 @@
             serial: true
             description: "ID"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "email":
-            type: "varchar(255)"
+            type: "varchar"
             description: "Email"
         "name":
-            type: "varchar(255)"
+            type: "varchar"
             description: "名稱"
         "url":
             type: "varchar(2048)"
             description: "URL"
         "phone":
-            type: "varchar(255)"
+            type: "varchar"
             description: "電話"
         "content":
             type: "longtext"
@@ -34,7 +34,7 @@
             nullable: true
             description: "細節"
         "state":
-            type: "char(255)"
+            type: "char"
             description: "狀態"
         "created":
             type: "datetime"

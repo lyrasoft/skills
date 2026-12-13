@@ -10,13 +10,13 @@
             serial: true
             description: "ID"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "kind":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類別"
         "range":
-            type: "varchar(255)"
+            type: "varchar"
             description: "範圍"
         "paths":
             type: "text"
@@ -65,7 +65,7 @@
             serial: true
             description: "ID"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "src":
             type: "varchar(1024)"

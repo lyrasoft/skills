@@ -18,21 +18,21 @@
             type: "int"
             description: "使用者"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "content":
             type: "longtext"
             description: "內容"
         "avatar":
-            type: "varchar(255)"
+            type: "varchar"
             description: "頭像"
         "nickname":
-            type: "varchar(255)"
+            type: "varchar"
         "email":
-            type: "varchar(255)"
+            type: "varchar"
             description: "Email"
         "reply":
             type: "longtext"
@@ -96,7 +96,7 @@
             type: "int"
             description: "使用者"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "rank":
             type: "decimal(10,2)"

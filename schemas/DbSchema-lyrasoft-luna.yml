@@ -35,13 +35,13 @@
             type: "char(15)"
             description: "類型"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "introtext":
             type: "longtext"
@@ -99,7 +99,7 @@
             type: "int"
             description: "目標 ID"
         "key":
-            type: "varchar(255)"
+            type: "varchar"
             description: "鍵名"
         "hash":
             type: "char(32)"
@@ -141,13 +141,13 @@
             type: "varchar(50)"
             description: "類型"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "description":
             type: "longtext"
@@ -221,19 +221,19 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "title_native":
-            type: "varchar(255)"
+            type: "varchar"
             description: "本地標題"
         "code":
             type: "varchar(50)"
             description: "代碼"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "description":
             type: "varchar(1024)"
@@ -285,16 +285,16 @@
             type: "varchar(50)"
             description: "類型"
         "view":
-            type: "varchar(255)"
+            type: "varchar"
             description: "視圖"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "url":
-            type: "varchar(255)"
+            type: "varchar"
             description: "URL"
         "target":
             type: "char(10)"
@@ -304,7 +304,7 @@
             nullable: true
             description: "變數"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "state":
             type: "bool"
@@ -352,7 +352,7 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "type":
             type: "char(6)"
@@ -361,7 +361,7 @@
             type: "text"
             description: "介紹"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "content":
             type: "json"
@@ -399,16 +399,16 @@
             type: "int"
             description: "分類 ID"
         "extends":
-            type: "varchar(255)"
+            type: "varchar"
             description: "繼承自"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "content":
             type: "json"
@@ -472,9 +472,9 @@
             type: "int"
             description: "使用者"
         "sess_id":
-            type: "varchar(255)"
+            type: "varchar"
         "stage":
-            type: "varchar(255)"
+            type: "varchar"
         "created":
             type: "datetime"
             nullable: true
@@ -502,22 +502,22 @@
     description: "權限規則"
     columns:
         "role_id":
-            type: "varchar(255)"
+            type: "varchar"
             description: "身分"
         "name":
-            type: "varchar(255)"
+            type: "varchar"
             description: "名稱"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "action":
-            type: "varchar(255)"
+            type: "varchar"
             description: "行為"
         "target_id":
-            type: "varchar(255)"
+            type: "varchar"
             description: "目標 ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "allow":
             type: "bool"
@@ -549,7 +549,7 @@
             nullable: true
             description: "記住"
         "stage":
-            type: "varchar(255)"
+            type: "varchar"
         "time":
             type: "int"
             description: "時間"
@@ -565,7 +565,7 @@
     description: "標籤對照"
     columns:
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "target_id":
             type: "int"
@@ -588,10 +588,10 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "state":
             type: "bool"
@@ -631,7 +631,7 @@
             type: "int"
             description: "使用者"
         "role_id":
-            type: "varchar(255)"
+            type: "varchar"
             description: "身分"
     keys:
         primary: ["user_id", "role_id"]
@@ -659,7 +659,7 @@
             type: "int"
             description: "層級"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "description":
             type: "longtext"
@@ -698,7 +698,7 @@
             type: "int"
             description: "使用者"
         "identifier":
-            type: "varchar(255)"
+            type: "varchar"
             description: "識別 ID"
         "provider":
             type: "char(20)"
@@ -720,16 +720,16 @@
             serial: true
             description: "ID"
         "username":
-            type: "varchar(255)"
+            type: "varchar"
             description: "帳號"
         "email":
-            type: "varchar(255)"
+            type: "varchar"
             description: "Email"
         "name":
-            type: "varchar(255)"
+            type: "varchar"
             description: "名稱"
         "avatar":
-            type: "varchar(255)"
+            type: "varchar"
             description: "頭像"
         "password":
             type: "varchar(1024)"
@@ -741,13 +741,13 @@
             type: "bool"
             description: "已認證"
         "activation":
-            type: "varchar(255)"
+            type: "varchar"
             description: "認證碼"
         "receive_mail":
             type: "bool"
             description: "可收到系統信件"
         "reset_token":
-            type: "varchar(255)"
+            type: "varchar"
             description: "重設令牌"
         "last_reset":
             type: "datetime"
@@ -783,16 +783,16 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "position":
-            type: "varchar(255)"
+            type: "varchar"
             description: "位置"
         "note":
-            type: "varchar(255)"
+            type: "varchar"
             description: "備註"
         "content":
             type: "longtext"

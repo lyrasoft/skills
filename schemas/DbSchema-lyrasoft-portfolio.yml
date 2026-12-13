@@ -12,24 +12,24 @@
             type: "int"
             description: "分類 ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "subtitle":
-            type: "varchar(255)"
+            type: "varchar"
             description: "副標題"
         "description":
             type: "longtext"
             description: "介紹"
         "cover":
-            type: "varchar(255)"
+            type: "varchar"
         "images":
             type: "json"
             nullable: true
         "url":
-            type: "varchar(255)"
+            type: "varchar"
             description: "URL"
         "meta":
             type: "json"

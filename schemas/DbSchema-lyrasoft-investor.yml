@@ -10,7 +10,7 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "stock_dividend":
             type: "decimal(20,8)"
@@ -66,32 +66,32 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alias":
-            type: "varchar(255)"
+            type: "varchar"
             description: "網址用別名"
         "q1_consolidated":
-            type: "varchar(255)"
+            type: "varchar"
             description: "第一季合併財報檔案"
         "q2_consolidated":
-            type: "varchar(255)"
+            type: "varchar"
             description: "第二季合併財報檔案"
         "q3_consolidated":
-            type: "varchar(255)"
+            type: "varchar"
             description: "第三季合併財報檔案"
         "q4_consolidated":
-            type: "varchar(255)"
+            type: "varchar"
             description: "第四季合併財報檔案"
         "q4_individual":
-            type: "varchar(255)"
+            type: "varchar"
             description: "第四季個體財報檔案"
         "monthly_report":
             type: "json"
             nullable: true
             description: "每月營收報告"
         "annual_report":
-            type: "varchar(255)"
+            type: "varchar"
             description: "年報檔案"
         "earnings_call_files":
             type: "json"
@@ -138,15 +138,15 @@
             serial: true
             description: "ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "agm_date":
             type: "datetime"
             nullable: true
         "agm_location":
-            type: "varchar(255)"
+            type: "varchar"
         "agm_video":
-            type: "varchar(255)"
+            type: "varchar"
         "top_shareholders":
             type: "json"
             nullable: true
@@ -154,17 +154,17 @@
             type: "json"
             nullable: true
         "primary_shareholder_doc":
-            type: "varchar(255)"
+            type: "varchar"
         "show_primary":
             type: "bool"
         "notice_file":
-            type: "varchar(255)"
+            type: "varchar"
             description: "開會通知"
         "agenda_file":
-            type: "varchar(255)"
+            type: "varchar"
             description: "議事手冊"
         "minutes_file":
-            type: "varchar(255)"
+            type: "varchar"
             description: "議事錄"
         "state":
             type: "bool"

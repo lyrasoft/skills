@@ -5,10 +5,10 @@
     description: "序列號管理"
     columns:
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "prefix":
-            type: "varchar(255)"
+            type: "varchar"
             description: "前綴"
         "serial":
             type: "int"

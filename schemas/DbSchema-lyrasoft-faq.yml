@@ -11,10 +11,10 @@
             type: "int"
             description: "分類 ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "image":
-            type: "varchar(255)"
+            type: "varchar"
             description: "圖片"
         "state":
             type: "bool"

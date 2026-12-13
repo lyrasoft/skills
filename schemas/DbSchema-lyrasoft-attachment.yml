@@ -9,25 +9,25 @@
             serial: true
             description: "ID"
         "type":
-            type: "varchar(255)"
+            type: "varchar"
             description: "類型"
         "target_id":
             type: "int"
             description: "目標 ID"
         "title":
-            type: "varchar(255)"
+            type: "varchar"
             description: "標題"
         "alt":
-            type: "varchar(255)"
+            type: "varchar"
             description: "替代文字"
         "size":
             type: "int"
             description: "大小"
         "mime":
-            type: "varchar(255)"
+            type: "varchar"
             description: "媒體類型"
         "path":
-            type: "varchar(255)"
+            type: "varchar"
             description: "路徑"
         "description":
             type: "text"
