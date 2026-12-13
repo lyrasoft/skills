@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
+# Tables:
+# - ip_rules: IP 規則
+# - redirects: 重導向
+"ip_rules":
+    description: "IP 規則"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "kind":
+            type: "varchar"
+            description: "類別"
+        "range":
+            type: "varchar"
+            description: "範圍"
+        "paths":
+            type: "text"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "note":
+            type: "text"
+            description: "備註"
+        "expired_at":
+            type: "datetime"
+            nullable: true
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "expired_at"
+            - "ordering"
+            - "type"
+
+"redirects":
+    description: "重導向"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "src":
+            type: "varchar"
+            length: "1024"
+            description: "來源位置"
+        "dest":
+            type: "varchar"
+            length: "1024"
+            description: "目的位置"
+        "status":
+            type: "int"
+            description: "狀態代碼"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "note":
+            type: "text"
+            description: "備註"
+        "hits":
+            type: "int"
+        "last_hit":
+            type: "datetime"
+            nullable: true
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "ordering"
+            - "src"
+            - "type"
+

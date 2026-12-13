@@ -1,0 +1,859 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
+# Tables:
+# - articles: 文章
+# - associations: 語言或其他關連
+# - categories: 分類
+# - configs: 設定檔
+# - languages: 語言
+# - menus: 選單
+# - page_templates: 頁面模版
+# - pages: 頁面
+# - remember_tokens
+# - rules: 權限規則
+# - sessions: 使用者會話
+# - tag_maps: 標籤對照
+# - tags: 標籤
+# - user_role_maps: 身分對照
+# - user_roles: 身分
+# - user_socials: 社群資訊
+# - users: 使用者
+# - widgets: 小工具
+"articles":
+    description: "文章"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "category_id":
+            type: "int"
+            description: "分類 ID"
+        "page_id":
+            type: "int"
+            description: "頁面 ID"
+        "type":
+            type: "char"
+            length: "15"
+            description: "類型"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "introtext":
+            type: "longtext"
+            description: "摘要"
+        "fulltext":
+            type: "longtext"
+            description: "全文"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "extra":
+            type: "json"
+            nullable: true
+            description: "額外資訊"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "language":
+            type: "char"
+            length: "7"
+            description: "語言"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "alias"
+            - "category_id"
+            - "created_by"
+            - "language"
+            - "page_id"
+
+"associations":
+    description: "語言或其他關連"
+    columns:
+        "type":
+            type: "char"
+            length: "50"
+            description: "類型"
+        "target_id":
+            type: "int"
+            description: "目標 ID"
+        "key":
+            type: "varchar"
+            description: "鍵名"
+        "hash":
+            type: "char"
+            length: "32"
+            description: "雜湊值"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        index:
+            - "hash"
+            - "key"
+            - "target_id"
+            - "type"
+
+"categories":
+    description: "分類"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "parent_id":
+            type: "int"
+            description: "上層 ID"
+        "lft":
+            type: "int"
+            description: "左鍵"
+        "rgt":
+            type: "int"
+            description: "右鍵"
+        "level":
+            type: "int"
+            description: "層級"
+        "path":
+            type: "varchar"
+            length: "1024"
+            description: "路徑"
+        "type":
+            type: "varchar"
+            length: "50"
+            description: "類型"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "description":
+            type: "longtext"
+            description: "介紹"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "language":
+            type: "char"
+            length: "7"
+            description: "語言"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "alias"
+            - "created_by"
+            - "language"
+            - ["lft", "rgt"]
+            - "parent_id"
+            - "path"
+            - "type"
+
+"configs":
+    description: "設定檔"
+    columns:
+        "type":
+            type: "char"
+            length: "50"
+            description: "類型"
+        "subtype":
+            type: "char"
+            length: "50"
+            description: "子類型"
+        "content":
+            type: "json"
+            nullable: true
+            description: "內容"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+    keys:
+        primary: ["type", "subtype"]
+        index:
+            - "subtype"
+            - "type"
+
+"languages":
+    description: "語言"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "title_native":
+            type: "varchar"
+            description: "本地標題"
+        "code":
+            type: "varchar"
+            length: "50"
+            description: "代碼"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "description":
+            type: "varchar"
+            length: "1024"
+            description: "介紹"
+        "meta":
+            type: "json"
+            nullable: true
+            description: "Metadata"
+        "sitename":
+            type: "varchar"
+            length: "1024"
+            description: "網站名稱"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+    keys:
+        primary: "id"
+        index:
+            - "alias"
+            - "code"
+            - "image"
+            - "ordering"
+
+"menus":
+    description: "選單"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "parent_id":
+            type: "int"
+            description: "上層 ID"
+        "lft":
+            type: "int"
+            description: "左鍵"
+        "rgt":
+            type: "int"
+            description: "右鍵"
+        "level":
+            type: "int"
+            description: "層級"
+        "path":
+            type: "varchar"
+            length: "1024"
+            description: "路徑"
+        "type":
+            type: "varchar"
+            length: "50"
+            description: "類型"
+        "view":
+            type: "varchar"
+            description: "視圖"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "url":
+            type: "varchar"
+            description: "URL"
+        "target":
+            type: "char"
+            length: "10"
+            description: "目標"
+        "variables":
+            type: "json"
+            nullable: true
+            description: "變數"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "hidden":
+            type: "bool"
+            description: "隱藏"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "language":
+            type: "char"
+            length: "7"
+            description: "語言"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "alias"
+            - "created_by"
+            - "language"
+            - ["lft", "rgt"]
+            - "path"
+            - "type"
+            - "view"
+
+"page_templates":
+    description: "頁面模版"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "type":
+            type: "char"
+            length: "6"
+            description: "類型"
+        "description":
+            type: "text"
+            description: "介紹"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "content":
+            type: "json"
+            nullable: true
+            description: "內容"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+
+"pages":
+    description: "頁面"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "category_id":
+            type: "int"
+            description: "分類 ID"
+        "extends":
+            type: "varchar"
+            description: "繼承自"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "content":
+            type: "json"
+            nullable: true
+            description: "內容"
+        "css":
+            type: "longtext"
+            description: "CSS"
+        "meta":
+            type: "json"
+            nullable: true
+            description: "Metadata"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "language":
+            type: "char"
+            length: "7"
+            description: "語言"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "alias"
+            - "category_id"
+            - "extends"
+            - "language"
+
+"remember_tokens":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "selector":
+            type: "binary"
+            length: "16"
+            default: "0x"
+        "validator":
+            type: "binary"
+            length: "32"
+            default: "0x"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "sess_id":
+            type: "varchar"
+        "stage":
+            type: "varchar"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "expired_at":
+            type: "datetime"
+            nullable: true
+        "last_used_at":
+            type: "datetime"
+            nullable: true
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "expired_at"
+            - "sess_id"
+            - "user_id"
+        unique:
+            - "selector"
+
+"rules":
+    description: "權限規則"
+    columns:
+        "role_id":
+            type: "varchar"
+            description: "身分"
+        "name":
+            type: "varchar"
+            description: "名稱"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "action":
+            type: "varchar"
+            description: "行為"
+        "target_id":
+            type: "varchar"
+            description: "目標 ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "allow":
+            type: "bool"
+            nullable: true
+            description: "允許"
+    keys:
+        primary: ["role_id", "name", "target_id"]
+        index:
+            - "action"
+            - "name"
+            - "role_id"
+            - "target_id"
+            - "type"
+
+"sessions":
+    description: "使用者會話"
+    columns:
+        "id":
+            type: "varchar"
+            length: "192"
+            description: "ID"
+        "data":
+            type: "text"
+            description: "資料"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "remember":
+            type: "binary"
+            length: "16"
+            nullable: true
+            description: "記住"
+        "stage":
+            type: "varchar"
+        "time":
+            type: "int"
+            description: "時間"
+    keys:
+        index:
+            - "remember"
+            - "time"
+            - "user_id"
+        unique:
+            - "id"
+
+"tag_maps":
+    description: "標籤對照"
+    columns:
+        "type":
+            type: "varchar"
+            description: "類型"
+        "target_id":
+            type: "int"
+            description: "目標 ID"
+        "tag_id":
+            type: "int"
+            description: "標籤 ID"
+    keys:
+        primary: ["type", "target_id", "tag_id"]
+        index:
+            - "tag_id"
+            - "target_id"
+            - "type"
+
+"tags":
+    description: "標籤"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "language":
+            type: "char"
+            length: "7"
+            description: "語言"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "alias"
+            - "created_by"
+            - "language"
+
+"user_role_maps":
+    description: "身分對照"
+    columns:
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "role_id":
+            type: "varchar"
+            description: "身分"
+    keys:
+        primary: ["user_id", "role_id"]
+        index:
+            - "role_id"
+            - "user_id"
+
+"user_roles":
+    description: "身分"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "parent_id":
+            type: "int"
+            description: "上層 ID"
+        "lft":
+            type: "int"
+            description: "左鍵"
+        "rgt":
+            type: "int"
+            description: "右鍵"
+        "level":
+            type: "int"
+            description: "層級"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "description":
+            type: "longtext"
+            description: "介紹"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "created_by"
+            - ["lft", "rgt"]
+
+"user_socials":
+    description: "社群資訊"
+    columns:
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "identifier":
+            type: "varchar"
+            description: "識別 ID"
+        "provider":
+            type: "char"
+            length: "20"
+            description: "提供者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        index:
+            - "identifier"
+            - "user_id"
+
+"users":
+    description: "使用者"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "username":
+            type: "varchar"
+            description: "帳號"
+        "email":
+            type: "varchar"
+            description: "Email"
+        "name":
+            type: "varchar"
+            description: "名稱"
+        "avatar":
+            type: "varchar"
+            description: "頭像"
+        "password":
+            type: "varchar"
+            length: "1024"
+            description: "密碼"
+        "enabled":
+            type: "bool"
+            description: "啟用"
+        "verified":
+            type: "bool"
+            description: "已認證"
+        "activation":
+            type: "varchar"
+            description: "認證碼"
+        "receive_mail":
+            type: "bool"
+            description: "可收到系統信件"
+        "reset_token":
+            type: "varchar"
+            description: "重設令牌"
+        "last_reset":
+            type: "datetime"
+            nullable: true
+            description: "最後重設時間"
+        "last_login":
+            type: "datetime"
+            nullable: true
+            description: "最後登入時間"
+        "registered":
+            type: "datetime"
+            nullable: true
+            description: "註冊時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "email"
+            - "username"
+
+"widgets":
+    description: "小工具"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "position":
+            type: "varchar"
+            description: "位置"
+        "note":
+            type: "varchar"
+            description: "備註"
+        "content":
+            type: "longtext"
+            description: "內容"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "language":
+            type: "char"
+            length: "7"
+            description: "語言"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "created_by"
+            - "language"
+            - "position"
+

@@ -1,0 +1,1476 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
+# Tables:
+# - additional_purchase_attachments
+# - additional_purchase_targets
+# - additional_purchases
+# - addresses
+# - coupons
+# - currencies
+# - discount_usages
+# - discounts
+# - locations
+# - manufacturers
+# - order_histories
+# - order_items
+# - order_states
+# - order_totals
+# - orders
+# - payments
+# - product_attribute_maps
+# - product_attributes
+# - product_features
+# - product_tabs
+# - product_variants
+# - products
+# - reward_histories
+# - shippings
+# - shop_category_maps
+"additional_purchase_attachments":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "additional_purchase_id":
+            type: "int"
+        "product_id":
+            type: "int"
+        "variant_id":
+            type: "int"
+        "method":
+            type: "char"
+            length: "10"
+        "price":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "max_quantity":
+            type: "int"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "additional_purchase_id"
+            - "ordering"
+            - "product_id"
+            - "variant_id"
+
+"additional_purchase_targets":
+    columns:
+        "additional_purchase_id":
+            type: "int"
+        "product_id":
+            type: "int"
+    keys:
+        index:
+            - "additional_purchase_id"
+            - "product_id"
+
+"additional_purchases":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "publish_up":
+            type: "datetime"
+            nullable: true
+        "publish_down":
+            type: "datetime"
+            nullable: true
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "ordering"
+
+"addresses":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "location_id":
+            type: "int"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "firstname":
+            type: "varchar"
+        "lastname":
+            type: "varchar"
+        "name":
+            type: "varchar"
+            description: "名稱"
+        "email":
+            type: "varchar"
+            description: "Email"
+        "phone":
+            type: "varchar"
+            description: "電話"
+        "mobile":
+            type: "varchar"
+            description: "手機"
+        "company":
+            type: "varchar"
+        "country":
+            type: "varchar"
+        "state":
+            type: "varchar"
+            description: "狀態"
+        "city":
+            type: "varchar"
+        "postcode":
+            type: "varchar"
+        "address1":
+            type: "varchar"
+        "address2":
+            type: "varchar"
+        "vat":
+            type: "varchar"
+        "formatted":
+            type: "varchar"
+        "details":
+            type: "json"
+            nullable: true
+            description: "細節"
+        "enabled":
+            type: "bool"
+            description: "啟用"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+    keys:
+        primary: "id"
+        index:
+            - "location_id"
+            - "user_id"
+
+"coupons":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "discount_id":
+            type: "int"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "code":
+            type: "varchar"
+            description: "代碼"
+        "used":
+            type: "bool"
+        "used_at":
+            type: "datetime"
+            nullable: true
+    keys:
+        primary: "id"
+        index:
+            - "code"
+            - "discount_id"
+            - "user_id"
+
+"currencies":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "code":
+            type: "char"
+            length: "10"
+            description: "代碼"
+        "code_num":
+            type: "int"
+        "sign":
+            type: "varchar"
+        "sign_position":
+            type: "char"
+            length: "5"
+            description: "SignPosition: start,end"
+        "decimal_place":
+            type: "tinyint"
+        "decimal_point":
+            type: "varchar"
+        "num_separator":
+            type: "varchar"
+        "exchange_rate":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "space":
+            type: "bool"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "code"
+            - "code_num"
+
+"discount_usages":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "discount_id":
+            type: "int"
+        "order_id":
+            type: "int"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "used_at":
+            type: "datetime"
+            nullable: true
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "discount_id"
+            - "order_id"
+            - "type"
+            - "user_id"
+
+"discounts":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "product_id":
+            type: "int"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "subtype":
+            type: "varchar"
+            description: "子類型"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "price":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "publish_up":
+            type: "datetime"
+            nullable: true
+        "publish_down":
+            type: "datetime"
+            nullable: true
+        "description":
+            type: "longtext"
+            description: "介紹"
+        "code":
+            type: "varchar"
+            description: "代碼"
+        "notice":
+            type: "longtext"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "hide":
+            type: "bool"
+        "min_price":
+            type: "decimal"
+            length: "20,4"
+            nullable: true
+        "quantity":
+            type: "int"
+            nullable: true
+        "times_per_user":
+            type: "int"
+            nullable: true
+        "first_buy":
+            type: "int"
+            nullable: true
+        "after_registered":
+            type: "int"
+            nullable: true
+        "can_rollback":
+            type: "bool"
+        "combine":
+            type: "char"
+            length: "8"
+            description: "DiscountCombine: open,stop,includes,excludes"
+        "combine_targets":
+            type: "json"
+            nullable: true
+        "users":
+            type: "json"
+            nullable: true
+        "categories":
+            type: "json"
+            nullable: true
+        "products":
+            type: "json"
+            nullable: true
+        "tags":
+            type: "json"
+            nullable: true
+        "payments":
+            type: "json"
+            nullable: true
+        "shippings":
+            type: "json"
+            nullable: true
+        "apply_products":
+            type: "json"
+            nullable: true
+        "min_product_quantity":
+            type: "int"
+            nullable: true
+        "min_cart_items":
+            type: "int"
+            nullable: true
+        "min_cart_price":
+            type: "decimal"
+            length: "20,4"
+            nullable: true
+        "free_shipping":
+            type: "bool"
+        "method":
+            type: "char"
+            length: "10"
+            description: "DiscountMethod: offset,fixed,percentage"
+        "accumulate":
+            type: "bool"
+        "apply_to":
+            type: "char"
+            length: "8"
+            description: "DiscountApplyTo: order,products,matched"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "code"
+            - "ordering"
+            - "product_id"
+            - "publish_down"
+            - "publish_up"
+            - "subtype"
+            - "type"
+
+"locations":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "category_id":
+            type: "int"
+            description: "分類 ID"
+        "parent_id":
+            type: "int"
+            description: "上層 ID"
+        "type":
+            type: "char"
+            description: "類型"
+        "lft":
+            type: "int"
+            description: "左鍵"
+        "rgt":
+            type: "int"
+            description: "右鍵"
+        "level":
+            type: "int"
+            description: "層級"
+        "region":
+            type: "varchar"
+        "subregion":
+            type: "varchar"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "native":
+            type: "varchar"
+        "code":
+            type: "char"
+            length: "32"
+            description: "代碼"
+        "code3":
+            type: "char"
+            length: "3"
+        "address_format":
+            type: "text"
+        "postcode_required":
+            type: "bool"
+        "has_states":
+            type: "bool"
+        "can_ship":
+            type: "bool"
+        "call_prefix":
+            type: "varchar"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "category_id"
+            - "code"
+            - "code3"
+            - "level"
+            - "lft"
+            - "parent_id"
+            - "rgt"
+            - "type"
+
+"manufacturers":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "introtext":
+            type: "longtext"
+            description: "摘要"
+        "page_id":
+            type: "int"
+            description: "頁面 ID"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "meta":
+            type: "json"
+            nullable: true
+            description: "Metadata"
+        "search_index":
+            type: "longtext"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "language":
+            type: "char"
+            length: "7"
+            description: "語言"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "alias"
+            - "language"
+            - "page_id"
+
+"order_histories":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "order_id":
+            type: "int"
+        "type":
+            type: "char"
+            description: "類型"
+        "state_id":
+            type: "int"
+        "state_text":
+            type: "varchar"
+        "state_color":
+            type: "varchar"
+        "notify":
+            type: "bool"
+        "message":
+            type: "longtext"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+    keys:
+        primary: "id"
+        index:
+            - "order_id"
+            - "state_id"
+
+"order_items":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "parent_id":
+            type: "int"
+            description: "上層 ID"
+        "order_id":
+            type: "int"
+        "product_id":
+            type: "int"
+        "variant_id":
+            type: "int"
+        "attachment_id":
+            type: "int"
+        "variant_hash":
+            type: "varchar"
+        "key":
+            type: "varchar"
+            description: "鍵名"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "variant_title":
+            type: "varchar"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "product_data":
+            type: "json"
+            nullable: true
+        "quantity":
+            type: "int"
+        "price_unit":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "base_price_unit":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "total":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "price_set":
+            type: "json"
+            nullable: true
+        "options":
+            type: "json"
+            nullable: true
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "attachment_id"
+            - "order_id"
+            - "parent_id"
+            - "product_id"
+            - "variant_hash"
+            - "variant_id"
+
+"order_states":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "default":
+            type: "bool"
+        "color":
+            type: "varchar"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "notice":
+            type: "bool"
+        "attach_invoice":
+            type: "bool"
+        "shipped":
+            type: "bool"
+        "paid":
+            type: "bool"
+        "returned":
+            type: "bool"
+        "done":
+            type: "bool"
+        "cancel":
+            type: "bool"
+        "rollback":
+            type: "bool"
+        "ordering":
+            type: "int"
+            description: "排序"
+    keys:
+        primary: "id"
+        index:
+            - "alias"
+            - "ordering"
+
+"order_totals":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "order_id":
+            type: "int"
+        "discount_id":
+            type: "int"
+        "discount_type":
+            type: "varchar"
+            length: "20"
+        "type":
+            type: "varchar"
+            length: "10"
+            description: "類型"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "code":
+            type: "varchar"
+            description: "代碼"
+        "value":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "protect":
+            type: "bool"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "code"
+            - "discount_id"
+            - "discount_type"
+            - "order_id"
+            - "ordering"
+
+"orders":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "no":
+            type: "varchar"
+        "total":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "rewards":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "invoice_type":
+            type: "char"
+            length: "7"
+            description: "InvoiceType: idv,company"
+        "invoice_no":
+            type: "varchar"
+        "invoice_data":
+            type: "json"
+            nullable: true
+        "state_id":
+            type: "int"
+        "state_text":
+            type: "varchar"
+        "payment_id":
+            type: "varchar"
+        "payment_no":
+            type: "varchar"
+        "payment_data":
+            type: "json"
+            nullable: true
+        "payment_args":
+            type: "json"
+            nullable: true
+        "payment_info":
+            type: "json"
+            nullable: true
+        "shipping_id":
+            type: "varchar"
+        "shipping_no":
+            type: "varchar"
+        "shipping_status":
+            type: "varchar"
+        "shipping_data":
+            type: "json"
+            nullable: true
+        "shipping_args":
+            type: "json"
+            nullable: true
+        "shipping_info":
+            type: "json"
+            nullable: true
+        "shipping_history":
+            type: "json"
+            nullable: true
+        "note":
+            type: "longtext"
+            description: "備註"
+        "paid_at":
+            type: "datetime"
+            nullable: true
+        "shipped_at":
+            type: "datetime"
+            nullable: true
+        "returned_at":
+            type: "datetime"
+            nullable: true
+        "done_at":
+            type: "datetime"
+            nullable: true
+        "cancelled_at":
+            type: "datetime"
+            nullable: true
+        "rollback_at":
+            type: "datetime"
+            nullable: true
+        "expiry_on":
+            type: "datetime"
+            nullable: true
+        "search_index":
+            type: "longtext"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "payment_no"
+            - "shipping_no"
+            - "state_id"
+            - "user_id"
+        unique:
+            - "no"
+
+"payments":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "location_category_id":
+            type: "int"
+        "location_id":
+            type: "int"
+        "order_state_id":
+            type: "int"
+        "classname":
+            type: "varchar"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "subtitle":
+            type: "varchar"
+            description: "副標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "description":
+            type: "longtext"
+            description: "介紹"
+        "note":
+            type: "varchar"
+            description: "備註"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "alias"
+            - "location_category_id"
+            - "location_id"
+            - "order_state_id"
+            - "type"
+
+"product_attribute_maps":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "product_id":
+            type: "int"
+        "attribute_id":
+            type: "int"
+        "key":
+            type: "varchar"
+            description: "鍵名"
+        "value":
+            type: "varchar"
+        "locale":
+            type: "varchar"
+            default: "*"
+    keys:
+        primary: "id"
+        index:
+            - "attribute_id"
+            - "key"
+            - "locale"
+            - "product_id"
+            - "value"
+
+"product_attributes":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "category_id":
+            type: "int"
+            description: "分類 ID"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "key":
+            type: "varchar"
+            description: "鍵名"
+        "display":
+            type: "bool"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "options":
+            type: "json"
+            nullable: true
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "category_id"
+            - "key"
+            - "ordering"
+            - "type"
+
+"product_features":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "default":
+            type: "varchar"
+        "note":
+            type: "varchar"
+            description: "備註"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "options":
+            type: "json"
+            nullable: true
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "ordering"
+            - "type"
+
+"product_tabs":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "article_id":
+            type: "int"
+        "page_id":
+            type: "int"
+            description: "頁面 ID"
+        "content":
+            type: "longtext"
+            description: "內容"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "article_id"
+            - "ordering"
+            - "page_id"
+
+"product_variants":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "product_id":
+            type: "int"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "hash":
+            type: "varchar"
+            description: "雜湊值"
+        "primary":
+            type: "bool"
+        "sku":
+            type: "varchar"
+        "upc":
+            type: "varchar"
+        "ean":
+            type: "varchar"
+        "jan":
+            type: "varchar"
+        "isbn":
+            type: "varchar"
+        "mpn":
+            type: "varchar"
+        "stock_quantity":
+            type: "int"
+        "subtract":
+            type: "bool"
+        "price":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "dimension":
+            type: "json"
+            nullable: true
+        "stock_buyable":
+            type: "bool"
+        "out_of_stock_text":
+            type: "varchar"
+        "cover":
+            type: "varchar"
+        "images":
+            type: "json"
+            nullable: true
+        "options":
+            type: "json"
+            nullable: true
+        "state":
+            type: "bool"
+            description: "狀態"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "hash"
+            - "product_id"
+            - "sku"
+
+"products":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "category_id":
+            type: "int"
+            description: "分類 ID"
+        "primary_variant_id":
+            type: "int"
+        "model":
+            type: "varchar"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "origin_price":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "safe_stock":
+            type: "int"
+        "intro":
+            type: "longtext"
+            description: "簡介"
+        "description":
+            type: "longtext"
+            description: "介紹"
+        "meta":
+            type: "json"
+            nullable: true
+            description: "Metadata"
+        "can_attach":
+            type: "bool"
+            description: "是否是加價購商品"
+        "variants":
+            type: "int"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "hide":
+            type: "bool"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "search_index":
+            type: "longtext"
+        "shippings":
+            type: "json"
+            nullable: true
+        "publish_up":
+            type: "datetime"
+            nullable: true
+        "publish_down":
+            type: "datetime"
+            nullable: true
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "hits":
+            type: "int"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "alias"
+            - "category_id"
+            - "model"
+            - "publish_down"
+            - "publish_up"
+
+"reward_histories":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "order_id":
+            type: "int"
+        "action":
+            type: "char"
+            length: "5"
+            description: "行為"
+        "points":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "remain":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "ratio":
+            type: "varchar"
+        "time":
+            type: "datetime"
+            nullable: true
+            description: "時間"
+        "note":
+            type: "text"
+            description: "備註"
+        "created_by":
+            type: "int"
+            description: "建立者"
+    keys:
+        primary: "id"
+        index:
+            - "action"
+            - "order_id"
+            - "user_id"
+
+"shippings":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "location_category_id":
+            type: "int"
+        "location_id":
+            type: "int"
+        "classname":
+            type: "varchar"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "subtitle":
+            type: "varchar"
+            description: "副標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "description":
+            type: "longtext"
+            description: "介紹"
+        "note":
+            type: "varchar"
+            description: "備註"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "payments":
+            type: "json"
+            nullable: true
+        "allow_tags":
+            type: "json"
+            nullable: true
+        "unallow_tags":
+            type: "json"
+            nullable: true
+        "pricing":
+            type: "json"
+            nullable: true
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "alias"
+            - "location_category_id"
+            - "location_id"
+            - "type"
+
+"shop_category_maps":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "target_id":
+            type: "int"
+            description: "目標 ID"
+        "category_id":
+            type: "int"
+            description: "分類 ID"
+        "primary":
+            type: "bool"
+        "ordering":
+            type: "int"
+            description: "排序"
+    keys:
+        primary: "id"
+        index:
+            - "category_id"
+            - "ordering"
+            - "target_id"
+            - "type"
+

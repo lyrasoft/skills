@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
+# Tables:
+# - attachments: 檔案
+"attachments":
+    description: "檔案"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "target_id":
+            type: "int"
+            description: "目標 ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alt":
+            type: "varchar"
+            description: "替代文字"
+        "size":
+            type: "int"
+            description: "大小"
+        "mime":
+            type: "varchar"
+            description: "媒體類型"
+        "path":
+            type: "varchar"
+            description: "路徑"
+        "description":
+            type: "text"
+            description: "介紹"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "target_id"
+

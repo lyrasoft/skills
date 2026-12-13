@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
+# Tables:
+# - dividend_histories
+# - financial_statements
+# - shareholder_infos
+"dividend_histories":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "stock_dividend":
+            type: "decimal"
+            length: "20,8"
+            default: "0.00000000"
+        "cash_dividend":
+            type: "decimal"
+            length: "20,8"
+            default: "0.00000000"
+        "ex_dividend_date":
+            type: "datetime"
+            nullable: true
+        "record_date":
+            type: "datetime"
+            nullable: true
+        "payment_date":
+            type: "datetime"
+            nullable: true
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "language":
+            type: "char"
+            length: "7"
+            description: "語言"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "ordering"
+
+"financial_statements":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "q1_consolidated":
+            type: "varchar"
+            description: "第一季合併財報檔案"
+        "q2_consolidated":
+            type: "varchar"
+            description: "第二季合併財報檔案"
+        "q3_consolidated":
+            type: "varchar"
+            description: "第三季合併財報檔案"
+        "q4_consolidated":
+            type: "varchar"
+            description: "第四季合併財報檔案"
+        "q4_individual":
+            type: "varchar"
+            description: "第四季個體財報檔案"
+        "monthly_report":
+            type: "json"
+            nullable: true
+            description: "每月營收報告"
+        "annual_report":
+            type: "varchar"
+            description: "年報檔案"
+        "earnings_call_files":
+            type: "json"
+            nullable: true
+            description: "法人說明會檔案"
+        "state":
+            type: "tinyint"
+            description: "狀態"
+        "language":
+            type: "char"
+            length: "7"
+            description: "語言"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "alias"
+            - "created"
+            - "ordering"
+
+"shareholder_infos":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "agm_date":
+            type: "datetime"
+            nullable: true
+        "agm_location":
+            type: "varchar"
+        "agm_video":
+            type: "varchar"
+        "top_shareholders":
+            type: "json"
+            nullable: true
+        "primary_shareholders":
+            type: "json"
+            nullable: true
+        "primary_shareholder_doc":
+            type: "varchar"
+        "show_primary":
+            type: "bool"
+        "notice_file":
+            type: "varchar"
+            description: "開會通知"
+        "agenda_file":
+            type: "varchar"
+            description: "議事手冊"
+        "minutes_file":
+            type: "varchar"
+            description: "議事錄"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "language":
+            type: "char"
+            length: "7"
+            description: "語言"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "ordering"
+

@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
+# Tables:
+# - comments
+# - ratings
+"comments":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "parent_id":
+            type: "int"
+            description: "上層 ID"
+        "target_id":
+            type: "int"
+            description: "目標 ID"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "content":
+            type: "longtext"
+            description: "內容"
+        "avatar":
+            type: "varchar"
+            description: "頭像"
+        "nickname":
+            type: "varchar"
+        "email":
+            type: "varchar"
+            description: "Email"
+        "reply":
+            type: "longtext"
+        "reply_user_id":
+            type: "int"
+        "last_reply_at":
+            type: "datetime"
+            nullable: true
+        "last_reply_id":
+            type: "int"
+        "rating":
+            type: "decimal"
+            length: "10,2"
+            default: "0.00"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "email"
+            - "last_reply_at"
+            - "last_reply_id"
+            - "ordering"
+            - "parent_id"
+            - "rating"
+            - "reply_user_id"
+            - "target_id"
+            - "user_id"
+
+"ratings":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "target_id":
+            type: "int"
+            description: "目標 ID"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "rank":
+            type: "decimal"
+            length: "10,2"
+            default: "0.00"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "ordering"
+            - "target_id"
+            - "user_id"
+

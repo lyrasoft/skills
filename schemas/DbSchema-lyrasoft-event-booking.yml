@@ -1,0 +1,492 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
+# Tables:
+# - event_attends: 活動參與者
+# - event_member_maps: 活動主講者
+# - event_orders: 活動訂單
+# - event_plans: 活動方案
+# - event_stages: 活動梯次
+# - events: 活動
+# - venues: 場館
+"event_attends":
+    description: "活動參與者"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "order_id":
+            type: "int"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "event_id":
+            type: "int"
+        "stage_id":
+            type: "int"
+        "plan_id":
+            type: "int"
+        "plan_title":
+            type: "varchar"
+        "no":
+            type: "varchar"
+        "price":
+            type: "decimal"
+            length: "10,2"
+            default: "0.00"
+        "name":
+            type: "varchar"
+            description: "名稱"
+        "email":
+            type: "varchar"
+            description: "Email"
+        "nick":
+            type: "varchar"
+        "mobile":
+            type: "varchar"
+            description: "手機"
+        "phone":
+            type: "varchar"
+            description: "電話"
+        "address":
+            type: "varchar"
+            description: "地址"
+        "details":
+            type: "json"
+            nullable: true
+            description: "細節"
+        "snapshots":
+            type: "json"
+            nullable: true
+        "state":
+            type: "varchar"
+            description: "狀態"
+        "checked_in_at":
+            type: "datetime"
+            nullable: true
+        "alternate":
+            type: "bool"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "event_id"
+            - "no"
+            - "order_id"
+            - "plan_id"
+            - "stage_id"
+            - "user_id"
+
+"event_member_maps":
+    description: "活動主講者"
+    columns:
+        "type":
+            type: "varchar"
+            description: "類型"
+        "member_id":
+            type: "int"
+        "target_id":
+            type: "int"
+            description: "目標 ID"
+    keys:
+        index:
+            - "member_id"
+            - "target_id"
+            - "type"
+
+"event_orders":
+    description: "活動訂單"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "event_id":
+            type: "int"
+        "stage_id":
+            type: "int"
+        "no":
+            type: "varchar"
+        "transaction_no":
+            type: "varchar"
+        "invoice_type":
+            type: "varchar"
+        "invoice_data":
+            type: "json"
+            nullable: true
+        "total":
+            type: "decimal"
+            length: "10,2"
+            default: "0.00"
+        "totals":
+            type: "json"
+            nullable: true
+        "name":
+            type: "varchar"
+            description: "名稱"
+        "email":
+            type: "varchar"
+            description: "Email"
+        "nick":
+            type: "varchar"
+        "mobile":
+            type: "varchar"
+            description: "手機"
+        "phone":
+            type: "varchar"
+            description: "電話"
+        "address":
+            type: "varchar"
+            description: "地址"
+        "details":
+            type: "json"
+            nullable: true
+            description: "細節"
+        "histories":
+            type: "json"
+            nullable: true
+        "state":
+            type: "varchar"
+            description: "狀態"
+        "attends":
+            type: "int"
+        "alternates":
+            type: "int"
+        "payment":
+            type: "varchar"
+        "payment_data":
+            type: "json"
+            nullable: true
+        "payment_params":
+            type: "json"
+            nullable: true
+        "expired_at":
+            type: "datetime"
+            nullable: true
+        "paid_at":
+            type: "datetime"
+            nullable: true
+        "done_at":
+            type: "datetime"
+            nullable: true
+        "snapshots":
+            type: "json"
+            nullable: true
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "event_id"
+            - "no"
+            - "stage_id"
+            - "user_id"
+
+"event_plans":
+    description: "活動方案"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "event_id":
+            type: "int"
+        "stage_id":
+            type: "int"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "price":
+            type: "decimal"
+            length: "10,2"
+            default: "0.00"
+        "origin_price":
+            type: "decimal"
+            length: "10,2"
+            nullable: true
+        "state":
+            type: "bool"
+            description: "狀態"
+        "start_date":
+            type: "datetime"
+            nullable: true
+            description: "開始時間"
+        "end_date":
+            type: "datetime"
+            nullable: true
+            description: "結束時間"
+        "require_validate":
+            type: "bool"
+        "quota":
+            type: "int"
+        "sold":
+            type: "int"
+        "once_max":
+            type: "int"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "event_id"
+            - "stage_id"
+
+"event_stages":
+    description: "活動梯次"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "event_id":
+            type: "int"
+        "venue_id":
+            type: "int"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "cover":
+            type: "varchar"
+        "images":
+            type: "json"
+            nullable: true
+        "description":
+            type: "longtext"
+            description: "介紹"
+        "attend_url":
+            type: "varchar"
+        "quota":
+            type: "int"
+            nullable: true
+        "alternate":
+            type: "int"
+            nullable: true
+        "less":
+            type: "int"
+            nullable: true
+        "attends":
+            type: "int"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "publish_up":
+            type: "datetime"
+            nullable: true
+        "start_date":
+            type: "datetime"
+            nullable: true
+            description: "開始時間"
+        "end_date":
+            type: "datetime"
+            nullable: true
+            description: "結束時間"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "event_id"
+            - "venue_id"
+
+"events":
+    description: "活動"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "category_id":
+            type: "int"
+            description: "分類 ID"
+        "last_stage_id":
+            type: "int"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "subtitle":
+            type: "varchar"
+            description: "副標題"
+        "cover":
+            type: "varchar"
+        "images":
+            type: "json"
+            nullable: true
+        "intro":
+            type: "longtext"
+            description: "簡介"
+        "description":
+            type: "longtext"
+            description: "介紹"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "publish_up":
+            type: "datetime"
+            nullable: true
+        "start_date":
+            type: "datetime"
+            nullable: true
+            description: "開始時間"
+        "end_date":
+            type: "datetime"
+            nullable: true
+            description: "結束時間"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "category_id"
+            - "last_stage_id"
+
+"venues":
+    description: "場館"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "category_id":
+            type: "int"
+            description: "分類 ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "url":
+            type: "varchar"
+            description: "URL"
+        "address":
+            type: "varchar"
+            description: "地址"
+        "map_url":
+            type: "varchar"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "description":
+            type: "longtext"
+            description: "介紹"
+        "links":
+            type: "json"
+            nullable: true
+        "note":
+            type: "longtext"
+            description: "備註"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "category_id"
+

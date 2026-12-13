@@ -1,0 +1,553 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
+# Tables:
+# - lesson_category_maps
+# - lessons
+# - melo_order_histories
+# - melo_order_items
+# - melo_order_totals
+# - melo_orders
+# - questions
+# - segments
+# - user_answers
+# - user_lesson_maps
+# - user_segment_maps
+"lesson_category_maps":
+    columns:
+        "lesson_id":
+            type: "int"
+        "category_id":
+            type: "int"
+            description: "分類 ID"
+        "is_primary":
+            type: "bool"
+    keys:
+        index:
+            - "category_id"
+            - "lesson_id"
+
+"lessons":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "category_id":
+            type: "int"
+            description: "分類 ID"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "teacher_id":
+            type: "int"
+        "description":
+            type: "longtext"
+            description: "介紹"
+        "acquired":
+            type: "longtext"
+            description: "可以學習到什麼"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "state":
+            type: "tinyint"
+            description: "狀態"
+        "start_date":
+            type: "datetime"
+            nullable: true
+            description: "開始時間"
+        "end_date":
+            type: "datetime"
+            nullable: true
+            description: "結束時間"
+        "is_step_by_step":
+            type: "bool"
+        "has_certificate":
+            type: "bool"
+        "price":
+            type: "decimal"
+            length: "10,2"
+            default: "0.00"
+        "special_price":
+            type: "decimal"
+            length: "10,2"
+            default: "0.00"
+        "is_special":
+            type: "bool"
+        "is_free":
+            type: "bool"
+        "pass_average_score":
+            type: "float"
+            length: "10,2"
+            default: "0.00"
+        "pass_min_score":
+            type: "float"
+            length: "10,2"
+            default: "0.00"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "category_id"
+            - "teacher_id"
+
+"melo_order_histories":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "order_id":
+            type: "int"
+        "type":
+            type: "char"
+            length: "7"
+            description: "類型"
+        "state":
+            type: "varchar"
+            nullable: true
+            description: "狀態"
+        "notify":
+            type: "bool"
+        "message":
+            type: "longtext"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+    keys:
+        primary: "id"
+        index:
+            - "order_id"
+
+"melo_order_items":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "order_id":
+            type: "int"
+        "lesson_id":
+            type: "int"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "price":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "total":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "price_set":
+            type: "json"
+            nullable: true
+        "snapshots":
+            type: "json"
+            nullable: true
+        "options":
+            type: "json"
+            nullable: true
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "lesson_id"
+            - "order_id"
+
+"melo_order_totals":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "order_id":
+            type: "int"
+        "discount_id":
+            type: "int"
+        "discount_type":
+            type: "varchar"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "code":
+            type: "varchar"
+            description: "代碼"
+        "value":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "protect":
+            type: "bool"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "discount_id"
+            - "order_id"
+
+"melo_orders":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "no":
+            type: "varchar"
+        "total":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+        "invoice_no":
+            type: "varchar"
+        "invoice_type":
+            type: "char"
+            length: "7"
+            description: "InvoiceType: idv,company"
+        "invoice_data":
+            type: "json"
+            nullable: true
+        "state":
+            type: "varchar"
+            description: "狀態"
+        "payment":
+            type: "varchar"
+        "payment_no":
+            type: "varchar"
+        "payment_data":
+            type: "json"
+            nullable: true
+        "note":
+            type: "longtext"
+            description: "備註"
+        "paid_at":
+            type: "datetime"
+            nullable: true
+        "cancelled_at":
+            type: "datetime"
+            nullable: true
+        "expired_on":
+            type: "datetime"
+            nullable: true
+        "snapshots":
+            type: "json"
+            nullable: true
+        "search_index":
+            type: "longtext"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "payment_no"
+            - "user_id"
+        unique:
+            - "no"
+
+"questions":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "lesson_id":
+            type: "int"
+        "segment_id":
+            type: "int"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "content":
+            type: "longtext"
+            description: "內容"
+        "answer":
+            type: "longtext"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "score":
+            type: "decimal"
+            length: "10,2"
+            default: "0.00"
+        "state":
+            type: "tinyint"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "lesson_id"
+            - "segment_id"
+
+"segments":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "lesson_id":
+            type: "int"
+        "parent_id":
+            type: "int"
+            description: "上層 ID"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "title":
+            type: "varchar"
+            description: "標題"
+        "cover":
+            type: "varchar"
+        "content":
+            type: "longtext"
+            description: "內容"
+        "src":
+            type: "varchar"
+            description: "來源位置"
+        "filename":
+            type: "varchar"
+        "ext":
+            type: "varchar"
+        "caption_src":
+            type: "varchar"
+        "duration":
+            type: "int"
+            description: "unit is second"
+        "can_skip":
+            type: "bool"
+        "preview":
+            type: "bool"
+        "state":
+            type: "tinyint"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "lesson_id"
+            - "parent_id"
+
+"user_answers":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "lesson_id":
+            type: "int"
+        "quiz_id":
+            type: "int"
+        "question_id":
+            type: "int"
+        "question_type":
+            type: "varchar"
+        "score":
+            type: "decimal"
+            length: "10,2"
+            default: "0.00"
+        "value":
+            type: "json"
+            nullable: true
+        "is_correct":
+            type: "bool"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+    keys:
+        primary: "id"
+        index:
+            - "lesson_id"
+            - "question_id"
+            - "quiz_id"
+            - "user_id"
+
+"user_lesson_maps":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "lesson_id":
+            type: "int"
+        "status":
+            type: "char"
+            length: "7"
+            description: "狀態代碼"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+    keys:
+        primary: "id"
+        index:
+            - "lesson_id"
+            - "user_id"
+
+"user_segment_maps":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "user_id":
+            type: "int"
+            description: "使用者"
+        "lesson_id":
+            type: "int"
+        "segment_id":
+            type: "int"
+        "segment_type":
+            type: "varchar"
+        "status":
+            type: "char"
+            length: "7"
+            description: "狀態代碼"
+        "description":
+            type: "longtext"
+            description: "介紹"
+        "score":
+            type: "decimal"
+            length: "10,2"
+            default: "0.00"
+        "assignment":
+            type: "varchar"
+        "assignment_upload_time":
+            type: "datetime"
+            nullable: true
+            description: "作業上傳時間"
+        "front_show":
+            type: "bool"
+        "details":
+            type: "json"
+            nullable: true
+            description: "細節"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "lesson_id"
+            - "segment_id"
+            - "user_id"
+

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
+# Tables:
+# - token_coin_histories
+"token_coin_histories":
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "target_id":
+            type: "varchar"
+            description: "目標 ID"
+        "order_id":
+            type: "varchar"
+            description: "Order ID"
+        "agent_id":
+            type: "varchar"
+            description: "Agent ID"
+        "type":
+            type: "varchar"
+            description: "類型"
+        "action":
+            type: "varchar"
+            description: "行為"
+        "value":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+            description: "Point"
+        "remain":
+            type: "decimal"
+            length: "20,4"
+            default: "0.0000"
+            description: "Remain"
+        "note":
+            type: "text"
+            description: "備註"
+        "date":
+            type: "datetime"
+            nullable: true
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "agent_id"
+            - "order_id"
+            - "target_id"
+

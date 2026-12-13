@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
+# Tables:
+# - sequences: 序列號管理
+"sequences":
+    description: "序列號管理"
+    columns:
+        "type":
+            type: "varchar"
+            description: "類型"
+        "prefix":
+            type: "varchar"
+            description: "前綴"
+        "serial":
+            type: "int"
+            description: "序號"
+    keys:
+        primary: ["type", "prefix"]
+        index:
+            - "prefix"
+            - "type"
+

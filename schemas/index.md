@@ -1,0 +1,21 @@
+# LYRASOFT Packages Db Schemas
+
+- [lyrasoft/action-log](./DbSchema-lyrasoft-action-log.yml) — 記錄並檢視系統操作，可透過 Middleware 自動記錄，也支援手動記錄。
+- [lyrasoft/attachment](./DbSchema-lyrasoft-attachment.yml) — 提供附件上傳與前端上傳元件。
+- [lyrasoft/banner](./DbSchema-lyrasoft-banner.yml) — 管理橫幅及其類型／分類，並提供前端 Widget 與輪播展示。
+- [lyrasoft/contact](./DbSchema-lyrasoft-contact.yml) — 管理多類型聯絡表單與提交內容，並提供速率限制以降低垃圾提交。
+- [lyrasoft/event-booking](./DbSchema-lyrasoft-event-booking.yml) — 管理活動、場地與報名訂單，支援簽到及付款流程。
+- [lyrasoft/faq](./DbSchema-lyrasoft-faq.yml) — 管理常見問題及其分類。
+- [lyrasoft/favorite](./DbSchema-lyrasoft-favorite.yml) — 提供收藏功能，包含 AJAX 收藏按鈕、收藏資料查詢與服務介面。
+- [lyrasoft/feedback](./DbSchema-lyrasoft-feedback.yml) — 提供留言／評論、回覆與評分功能，包含 AJAX 操作。
+- [lyrasoft/firewall](./DbSchema-lyrasoft-firewall.yml) — 管理防火牆規則與網址重新導向，並可透過 Middleware 套用轉址。
+- [lyrasoft/formkit](./DbSchema-lyrasoft-formkit.yml) — 建立及管理可設定的表單，支援獨立頁面、短碼、欄位元件與郵件設定。
+- [lyrasoft/investor](./DbSchema-lyrasoft-investor.yml) — 管理投資人專區內容，包含財務報告、股東資訊及歷年股利資料。
+- [lyrasoft/luna](./DbSchema-lyrasoft-luna.yml) — Windwalker CMF 套件，提供網站內容管理與使用者、分類、標籤等基礎功能。
+- [lyrasoft/melo](./DbSchema-lyrasoft-melo.yml) — 管理線上學習內容，包含課程單元、題目與作答，並支援購物車及訂單。
+- [lyrasoft/member](./DbSchema-lyrasoft-member.yml) — 管理成員資料及成員分類。
+- [lyrasoft/portfolio](./DbSchema-lyrasoft-portfolio.yml) — 管理作品集內容及作品分類。
+- [lyrasoft/sequence](./DbSchema-lyrasoft-sequence.yml) — 為資料紀錄產生唯一流水號。
+- [lyrasoft/shopgo](./DbSchema-lyrasoft-shopgo.yml) — 電子商務套件，涵蓋商品、購物車、訂單及付款等商店流程。
+- [lyrasoft/throttle](./DbSchema-lyrasoft-throttle.yml) — 提供並行鎖定與速率限制功能。
+- [lyrasoft/token-coin](./DbSchema-lyrasoft-token-coin.yml) — 管理 Token／點數及其異動紀錄。

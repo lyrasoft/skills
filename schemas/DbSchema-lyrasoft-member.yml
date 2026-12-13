@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
+# Tables:
+# - members: 成員
+"members":
+    description: "成員"
+    columns:
+        "id":
+            type: "int"
+            serial: true
+            description: "ID"
+        "category_id":
+            type: "int"
+            description: "分類 ID"
+        "name":
+            type: "varchar"
+            description: "名稱"
+        "alias":
+            type: "varchar"
+            description: "網址用別名"
+        "image":
+            type: "varchar"
+            description: "圖片"
+        "intro":
+            type: "longtext"
+            description: "簡介"
+        "description":
+            type: "longtext"
+            description: "介紹"
+        "job_title":
+            type: "varchar"
+            description: "職稱"
+        "email":
+            type: "varchar"
+            description: "Email"
+        "phone":
+            type: "varchar"
+            description: "電話"
+        "state":
+            type: "bool"
+            description: "狀態"
+        "ordering":
+            type: "int"
+            description: "排序"
+        "created":
+            type: "datetime"
+            nullable: true
+            description: "建立時間"
+        "modified":
+            type: "datetime"
+            nullable: true
+            description: "修改時間"
+        "created_by":
+            type: "int"
+            description: "建立者"
+        "modified_by":
+            type: "int"
+            description: "修改者"
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "category_id"
+            - "ordering"
+

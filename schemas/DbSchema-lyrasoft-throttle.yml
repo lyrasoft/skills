@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
+# Tables:
+# - lock_keys
+# - rate_limits
+"lock_keys":
+    columns:
+        "id":
+            type: "bigint"
+            serial: true
+            description: "ID"
+        "key":
+            type: "binary"
+            length: "32"
+            default: "0x"
+            description: "鍵名"
+        "token":
+            type: "varchar"
+            length: "44"
+        "expiration":
+            type: "int"
+    keys:
+        primary: "id"
+        index:
+            - "expiration"
+        unique:
+            - "key"
+
+"rate_limits":
+    columns:
+        "id":
+            type: "bigint"
+            serial: true
+            description: "ID"
+        "key":
+            type: "varchar"
+            description: "鍵名"
+        "payload":
+            type: "json"
+            nullable: true
+        "expired_at":
+            type: "datetime"
+            nullable: true
+        "params":
+            type: "json"
+            nullable: true
+            description: "其他參數"
+    keys:
+        primary: "id"
+        index:
+            - "expired_at"
+        unique:
+            - "key"
+
