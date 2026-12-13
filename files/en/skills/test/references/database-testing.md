@@ -50,7 +50,7 @@ Rules:
 - Configure the DSN through `WINDWALKER_TEST_DB_DSN_*` in `phpunit.xml`. Leave it commented out by default
   so the test suite remains opt-in.
 - Never run database test suites against the same database in parallel.
-- Use environment variables for control; each agent can use a random ID suffix to create its own database and avoid conflicts between parallel tests.
+- When running tests in a worktree or when multiple sub-agents run tests concurrently, each agent must append a random suffix to its test database name to avoid conflicts. Do not use sequential numbers as suffixes. Drop the test database when testing is complete.
 
 Use `Windwalker\Core\Testing\Traits\DatabaseTestTrait`: it requires an `AbstractTestApp` subclass (such as `TestApp`), migrations, and the app ORM. It drops and recreates the configured database, so use it only with a dedicated disposable database.
 

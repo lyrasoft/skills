@@ -52,7 +52,7 @@ class ExampleRepositoryTest extends TestCase
 - 透過 `phpunit.xml` 中的 `WINDWALKER_TEST_DB_DSN_*` 設定 DSN。預設保持註解狀態，
   讓測試套件保持為需主動啟用。
 - 絕對不要在同一個資料庫平行執行資料庫測試套件。
-- 藉由 env 控制，每個 agent 可以用後綴 Rand ID 來建立自己的資料庫，避免平行測試互相干擾。
+- 在 worktree 內測試時，或者有多個 sub-agents 同時測試時，請每個 agent 在資料庫名稱後加上隨機碼，避免踩踏。避免使用數字序號當隨機碼，測試完成後刪除資料庫。
 
 使用 `Windwalker\Core\Testing\Traits\DatabaseTestTrait`：需 `AbstractTestApp` 子類（如 `TestApp`）、migration、app ORM；會 drop 並重建設定的 DB，只用於專用可拋棄 DB。
 
