@@ -35,20 +35,12 @@ applyTo: "**"
  *     meta: array{created_at: string, source: 'api'|'web'}
  * } $payload
  */
-function importPayload(array $payload): void
-{
-}
+function importPayload(array $payload): void { ... }
 
 /**
  * @return array{id: int, name: string}|null
  */
-function decodeUser(string $json): ?array
-{
-    /** @var array{id: int, name: string}|null $data */
-    $data = json_decode($json, true);
-
-    return $data;
-}
+function decodeUser(string $json): ?array { ... }
 ```
 
 ### 函式簽名中的 `mixed` 與 `array`
@@ -61,25 +53,13 @@ function decodeUser(string $json): ?array
  * @param class-string<T> $class
  * @return T
  */
-function make(string $class, mixed ...$args): object
-{
-    return new $class(...$args);
-}
+function make(string $class, mixed ...$args): object { ... }
 
 /**
  * @param list<User> $users
  * @return array<int, string> User names keyed by ID
  */
-function mapUserNames(array $users): array
-{
-    $result = [];
-
-    foreach ($users as $user) {
-        $result[$user->id] = $user->name;
-    }
-
-    return $result;
-}
+function mapUserNames(array $users): array { ... }
 ```
 
 ### 跨變數傳遞的 Entity
@@ -90,19 +70,45 @@ function mapUserNames(array $users): array
 /** @var Keyword $item */
 $item = $someDynamicActions();
 
-// OR
 /** @var ?Category $category */
 $category = $orm->tryEntity($item->category);
-
-// OR
 
 /** @var Tag[] $tags */
 $tags = array_maps($orm->toEntity(...), $item->tags); 
 ```
 
-## Download，登錄身分等，建議 Rate Limit
+## 安全
 
-如果有前台 download、聚合 download、發送聯繫表單、登入註冊 Email or newsletter 等高資源需求，建議加上 Rate Limit，避免被濫用或攻擊。
+任何安全問題皆應該盡量回報，以下只是一些常見的安全檢查項目，並非完整列表。
+
+### 跳脫
+
+- 可換行文字，不可使用 `{!! nl2br($text) !!}` 直接輸出換行文字，若要處理使用者任意輸入文字的換行，但又要能跳脫 HTML，Windwalker 內建 `html_escape($text)` ，可加上第二個參數 `html_escape($text, nl2br: true)`，會自動將換行轉成 `<br>`，並跳脫 HTML。
+- JSON: 優先建議使用 `@json()` 跳脫 JSON 內容
+- HTML Attributes: 優先建議使用 `@attr()` 跳脫 HTML attributes 內容避免 `{!! ... !!}`
+
+### 輸入與驗證
+
+- 檢查 IDOR (Controller / AJAX / API / View)
+- 檢查是否權限穿透
+- 檢查是否有路徑穿透
+- 檢查是型別安全，或是意外的型別轉換 (例如字串變成 1)
+- 檢查是否有 SQL Injection
+- 檢查輸入或上傳內容是否可信任，是否限制檔案類型、大小、內容等。
+- 檢查是否有 CSRF 防護
+
+### 錯誤輸出
+
+- Exception 內的錯誤訊息可以被 APP_VERBOSITY=0 or 1 關閉，所以只要確保不要輸出敏感資訊即可，像是資料庫連線資訊、密碼、金鑰等。
+- ValidateFailException 的錯誤訊息無論如何都會被輸出，應該只包含 User 可讀的提示資訊
+  - 另有 `VerbosityExceptionInterface` 介面可以記載詳細錯誤。
+- 提醒使用者移除 `show()`、`dd()`、`dump()`、`var_dump()`、`print_r()`、`Query::debug()` 等除錯輸出。
+
+### 避免濫用
+
+- 如果有前台 download、聚合 download、發送聯繫表單、登入註冊 Email or newsletter 等高資源需求，建議開發者加上 Rate Limit，避免被濫用或攻擊。
+- 分析任何寄送 Email 或通知訊息的程式，確保不會受到 Spam 發送或劫持。
+- 避免可能的枚舉、猜測、偽造、暴力破解、重放攻擊、旁道攻擊等等可能性。
 
 ## 相關文件
 
