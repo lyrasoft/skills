@@ -93,4 +93,4 @@ Read all instructions and the relevant skills' `SKILL.md` and references. In you
 - When a task matches multiple types, load all relevant skills; do not choose only one.
 - If a skill conflicts with project guidance, follow the project's guidance and explain the difference in your response.
 - Load only references relevant to the current task; avoid reading the entire skills directory at once.
-- After adding a skill, update `skills/index.md` and the corresponding mapping in this guidance.
+- After adding a skill, update `./skills/index.md` and the corresponding mapping in this guidance.

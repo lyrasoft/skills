@@ -31,20 +31,20 @@ This skill generally applies to projects developed with PHP / the Windwalker fra
   - Chat API <POST https://docs-search.windwalker.io/chat/completions> - OpenAI Chat Completions API
   - Search MCP tool: `windwalker-docs-search`
 - Core knowledge `references/knowledge/`
-  - Available CLI commands and usage: `references/knowledge/commands.md`
-  - DI container and service registration: `references/knowledge/di-injection.md`
-  - I18n and multilingual development: `references/development-app/i18n.md`
-  - Unicorn JS and PHP collaboration workflow: `references/knowledge/unicorn-js-script-pipeline.md`
-  - Vite / Fusion build and AssetService asset resolution: `references/knowledge/frontend-and-assets.md`
+  - Available CLI commands and usage: `./references/knowledge/commands.md`
+  - DI container and service registration: `./references/knowledge/di-injection.md`
+  - I18n and multilingual development: `./references/development-app/i18n.md`
+  - Unicorn JS and PHP collaboration workflow: `./references/knowledge/unicorn-js-script-pipeline.md`
+  - Vite / Fusion build and AssetService asset resolution: `./references/knowledge/frontend-and-assets.md`
 - Application development `references/development-app/`
-  - MVC module generator commands and notes: `references/development-app/mvc-generation.md`
-  - Vue components, mounting, and plugin configuration: `references/development-app/vue-development.md`
+  - MVC module generator commands and notes: `./references/development-app/mvc-generation.md`
+  - Vue components, mounting, and plugin configuration: `./references/development-app/vue-development.md`
 - Debugging
-  - Built-in app debugging tools and MCP tools: `references/debug/debugging.md`
+  - Built-in app debugging tools and MCP tools: `./references/debug/debugging.md`
 - Core development `references/development-core/`
-  - Package development and editing: `references/development-core/package-development.md`
+  - Package development and editing: `./references/development-core/package-development.md`
 - Testing
-  - Windwalker testing tasks: `references/test/testing.md`
+  - Windwalker testing tasks: `./references/test/testing.md`
 
 ## Verification
 

@@ -1,4 +1,4 @@
-<!-- agent: 本檔為 LYRASOFT 套件 README 範本。使用前先依 references/packages/lyrasoft-package-readme.md 判斷套件類型，刪除不適用的章節，並移除所有 agent 註解與未替換的 {{ }} 佔位符。 -->
+<!-- agent: 本檔為 LYRASOFT 套件 README 範本。使用前先依 ../../references/packages/lyrasoft-package-readme.md 判斷套件類型，刪除不適用的章節，並移除所有 agent 註解與未替換的 {{ }} 佔位符。 -->
 <!-- agent: 說明文字預設使用繁體中文，程式碼、指令、設定鍵名維持英文。若既有 README 為英文，沿用原語言。 -->
 
 # LYRASOFT {{Package Title}} Package

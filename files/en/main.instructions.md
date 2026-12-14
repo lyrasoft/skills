@@ -57,4 +57,4 @@ See `./instructions/review.instructions.md` for the review entry point.
 
 ## Skills lookup
 
-@instructions/skills-lookup.instructions.md
+@./instructions/skills-lookup.instructions.md

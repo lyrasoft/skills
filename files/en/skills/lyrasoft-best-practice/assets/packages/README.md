@@ -1,4 +1,4 @@
-<!-- agent: This file is the LYRASOFT package README template. Before use, decide the package type by following references/packages/lyrasoft-package-readme.md, remove sections that do not apply, and remove all agent comments and any unreplaced {{ }} placeholders. -->
+<!-- agent: This file is the LYRASOFT package README template. Before use, decide the package type by following ../../references/packages/lyrasoft-package-readme.md, remove sections that do not apply, and remove all agent comments and any unreplaced {{ }} placeholders. -->
 <!-- agent: Write prose in Traditional Chinese by default. Keep code, commands, and config keys in English. If the existing README is in English, keep its language. -->
 
 # LYRASOFT {{Package Title}} Package

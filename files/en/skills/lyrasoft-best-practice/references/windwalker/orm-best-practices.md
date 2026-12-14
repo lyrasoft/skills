@@ -147,4 +147,4 @@ public static function beforeSave(BeforeSaveEvent $event): void
 ## Detailed references
 
 - Querying and grouping details: see `references/knowledge/` and `references/development-app/`
-- Testing database behavior: see `references/test/testing.md`
+- Testing database behavior: see `../../../test/references/windwalker-testing.md`

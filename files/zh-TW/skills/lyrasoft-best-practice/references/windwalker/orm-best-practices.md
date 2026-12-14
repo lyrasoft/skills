@@ -147,8 +147,7 @@ public static function beforeSave(BeforeSaveEvent $event): void
 ## 詳細參考
 
 - 查詢與分組細節：參見 `references/knowledge/` 與 `references/development-app/`
-- 測試資料庫行為：參見 `references/test/testing.md`
-
+- 測試資料庫行為：參見 `../../../test/references/windwalker-testing.md`
 
 
 

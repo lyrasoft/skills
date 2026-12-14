@@ -57,4 +57,4 @@ Review 入口請見 `./instructions/review.instructions.md`
 
 ## Skills 任務知識入口
 
-@instructions/skills-lookup.instructions.md
+@./instructions/skills-lookup.instructions.md
