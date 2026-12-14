@@ -19,8 +19,9 @@ Guide development of reusable LYRASOFT packages by combining the standard Windwa
 
 1. Follow the [Windwalker package development documentation](https://windwalker.io/documentation/framework/packages/package-development.md) for the standard package structure and behavior.
 2. Read `./references/package-develoment.md` for LYRASOFT-specific package setup, coding tools, testing, and release guidance.
-3. When a README is explicitly requested, read `./references/package-readme.md` and use `./assets/packages/README.md` as the package README template.
-4. Adapt all setup, commands, paths, and README sections to the actual package; do not describe files or features that do not exist.
+3. When developing package JavaScript, read `./references/package-js.md`.
+4. When a README is explicitly requested, read `./references/package-readme.md` and use `./assets/packages/README.md` as the package README template.
+5. Adapt all setup, commands, paths, and README sections to the actual package; do not describe files or features that do not exist.
 
 ## Scope
 
