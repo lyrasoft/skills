@@ -1,10 +1,10 @@
 # LYRASOFT Package README Writing Guide
 
-This document explains how to write a README for a LYRASOFT package with the [README template](../../assets/packages/README.md). It covers the agent directive syntax, package type decisions, and section selection.
+This document explains how to write a README for a LYRASOFT package with the [README template](../assets/packages/README.md). It covers the agent directive syntax, package type decisions, and section selection.
 
 ## Template Location and Purpose
 
-- Template: `../../assets/packages/README.md`
+- Template: `../assets/packages/README.md`
 - Purpose: copy it to the package root as `README.md` for new packages, or use it to fill in missing standard sections in an existing README.
 - `<!-- agent: ... -->` comments are instructions for the agent. Remove all of them after filling in the template.
 

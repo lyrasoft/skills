@@ -63,7 +63,7 @@ For frontend JS development or HTML / Blade / CSS / SCSS / Vue theming in Windwa
 For modifying Windwalker Components / Core / Unicorn / Luna packages, or developing new packages:
 
 - `./architecture.instructions.md` Overall project architecture guidance.
-- `../skills/lyrasoft-best-practice/references/packages/lyrasoft-package-develoment.md` LYRASOFT package development guidance.
+- `lyrasoft-package-dev` skill for LYRASOFT package development guidance.
 
 <!-- agents: Add new task types here as the project grows. -->
 

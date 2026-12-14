@@ -1,13 +1,13 @@
 # LYRASOFT Package Development Guide
 
-For general package development guidance, see `../../../windwalker/references/development-core/package-development.md`.
+For general package development guidance, see the [Windwalker package development documentation](https://windwalker.io/documentation/framework/packages/package-development.md).
 
 This document supplements the LYRASOFT package development workflow. First complete the work according to the standard workflow above, then use this document to add the LYRASOFT-specific development environment.
 
 ## Development files in the package root
 
 - `.gitignore`: Use this shared version as a reference: <https://raw.githubusercontent.com/lyrasoft/luna/refs/heads/master/.gitignore>, and adjust it as needed.
-- `.gitattributes`: Use the template at `../../assets/.gitattributes` and adjust it as needed for the package.
+- `.gitattributes`: Use the [shared template](../assets/.gitattributes) and adjust it as needed for the package.
 - `VERSION`: Start with `0.1.0`.
 - `README.md`: Add the package title only.
 
@@ -17,10 +17,10 @@ Packages can use PHP-CS-Fixer to check and fix code, and optionally enable a pre
 
 | Template | Location in package |
 | --- | --- |
-| [`.php-cs-fixer.dist.php`](../../assets/cs-fixer/.php-cs-fixer.dist.php) | `.php-cs-fixer.dist.php` |
-| [`autoload.app.php`](../../assets/cs-fixer/autoload.app.php) | `bin/autoload.app.php` |
-| [`cs-fixer.php`](../../assets/cs-fixer/cs-fixer.php) | `bin/cs-fixer.php` |
-| [`pre-commit`](../../assets/cs-fixer/pre-commit) | `.githooks/pre-commit` |
+| [`.php-cs-fixer.dist.php`](../assets/cs-fixer/.php-cs-fixer.dist.php) | `.php-cs-fixer.dist.php` |
+| [`autoload.app.php`](../assets/cs-fixer/autoload.app.php) | `bin/autoload.app.php` |
+| [`cs-fixer.php`](../assets/cs-fixer/cs-fixer.php) | `bin/cs-fixer.php` |
+| [`pre-commit`](https://raw.githubusercontent.com/windwalker-io/core/refs/heads/master/.githooks/pre-commit) | `.githooks/pre-commit` |
 
 PHP-CS-Fixer uses Windwalker Core's shared `.php-cs-fixer.rules.php` rules, loading them from `../core/` or `vendor/windwalker/core/`, in that order.
 
@@ -96,8 +96,8 @@ php bin/release.php x.x.x    # Set a specific version
 
 Refer to the test examples under `vendor/windwalker/core/tests/` in the host app, and create:
 
-- `tests/bootstrap.app.php` - Loads the package autoloader and test environment. See the template at `../../assets/packages/bootstrap.app.php`.
-- `phpunit.dist.xml` - PHPUnit configuration file. See the template at `../../assets/packages/phpunit.dist.xml`.
+- `tests/bootstrap.app.php` - Loads the package autoloader and test environment. See the [template](../assets/packages/bootstrap.app.php).
+- `phpunit.dist.xml` - PHPUnit configuration file. See the [template](../assets/packages/phpunit.dist.xml).
 - `phpunit.app.dist.xml` - PHPUnit configuration file that uses the host app environment. Use the same configuration as above, but set `WINDWALKER_TEST_APP_ROOT=../../..`.
 - `.github/workflows/ci.yml` - GitHub Actions CI configuration file. Write it as needed and use the latest Actions modules.
 
@@ -108,4 +108,4 @@ Other considerations:
 
 ## Complete README
 
-Only refer to this when the user explicitly asks for a README: copy the template `../../assets/packages/README.md` to the package root, fill it in by following the [package README writing guide](lyrasoft-package-readme.md), and remove all `agent` comments. Usually handle this after the feature is complete.
+Only refer to this when the user explicitly asks for a README: copy the [template](../assets/packages/README.md) to the package root, fill it in by following the [package README writing guide](./package-readme.md), and remove all `agent` comments. Usually handle this after the feature is complete.
