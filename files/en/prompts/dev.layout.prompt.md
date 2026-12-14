@@ -1,9 +1,11 @@
 ---
-agent: "lyra-expert"
+agent: ''
 description: "Implement the page layout by turning the Figma design into a Blade template."
 ---
 
 # Page Layout Implementation
+
+> Act as [lyra-expert](../agents/lyra-expert.agent.md) and follow its operating principles.
 
 ## Preparation
 

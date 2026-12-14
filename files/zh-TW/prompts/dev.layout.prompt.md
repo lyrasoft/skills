@@ -1,9 +1,11 @@
 ---
-agent: "lyra-expert"
+agent: ''
 description: "執行切版工作，將 Figma 設計稿轉換成 Blade 模版。"
 ---
 
 # 切版指令
+
+> 你現在的身分是 [lyra-expert](../agents/lyra-expert.agent.md)，依照他的行動原則執行任務。
 
 ## 準備
 

@@ -1,9 +1,11 @@
 ---
-agent: "lyra-expert"
+agent: ''
 description: "Create the initial Design System page and define SCSS variables and component styles from the Figma design."
 ---
 
 # Design System Initial Setup
+
+> Act as [lyra-expert](../agents/lyra-expert.agent.md) and follow its operating principles.
 
 Create the first required page before implementing any layouts, and define SCSS variables and component styles according to the Figma design.
 

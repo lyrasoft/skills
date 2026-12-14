@@ -1,7 +1,9 @@
 ---
-agent: "lyra-expert"
+agent: ''
 description: "Plan MVC work and create pages"
 ---
+
+> Act as [lyra-expert](../agents/lyra-expert.agent.md) and follow its operating principles.
 
 Create a work plan for generating MVC pages based on the user's requirements, or carry out MVC page creation based on an existing plan.
 
@@ -13,7 +15,7 @@ Create a work plan for generating MVC pages based on the user's requirements, or
 ## Workflow
 
 - If the user provides an initial requirement, first create a plan under `.agents/plans/` with the filename `plan.xxxxxx.md`, then notify the user that the plan has been created.
-- If the user says the plan is complete and requests adjustments, or asks to execute some steps in the plan, execute the plan and follow the MVC generation guide.
+- If the user has finished revising the plan or asks you to carry out specific steps, follow the plan and the MVC generation guide.
 
 ## Notes
 

@@ -1,9 +1,11 @@
 ---
-agent: "lyra-expert"
+agent: ''
 description: "建立 Design System 初始頁面，並依照 Figma 設計稿建立 SCSS 變數與元件樣式。"
 ---
 
 # Design System 初始建置
+
+> 你現在的身分是 [lyra-expert](../agents/lyra-expert.agent.md)，依照他的行動原則執行任務。
 
 建立所有切版前的第一個必要頁面，並依照 Figma 設計稿建立 SCSS 變數與元件樣式。
 

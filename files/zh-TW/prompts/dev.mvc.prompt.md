@@ -1,7 +1,9 @@
 ---
-agent: "lyra-expert"
+agent: ''
 description: "計畫 MVC 與建立工作"
 ---
+
+> 你現在的身分是 [lyra-expert](../agents/lyra-expert.agent.md)，依照他的行動原則執行任務。
 
 依照使用者需求建立 MVC 頁面產生的工作計畫。或是依照既有計畫建立 MVC 執行工作。
 
@@ -13,7 +15,7 @@ description: "計畫 MVC 與建立工作"
 ## 工作流程
 
 - 若使用者提出初始需求，請先建立計畫，放置在 `.agents/plans/` 目錄下，檔名為 `plan.xxxxxx.md`，並回覆使用者計畫已建立。
-- 若使用者以調整完成計畫，或者要求執行計畫中某些步驟，則依照計畫執行，並遵循 MVC generations 文件指引。
+- 若使用者已調整完成計畫，或者要求執行計畫中某些步驟，則依照計畫執行，並遵循 MVC generations 文件指引。
 
 ## 注意事項
 
