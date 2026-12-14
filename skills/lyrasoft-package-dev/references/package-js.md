@@ -3,23 +3,13 @@
 ## Requirements
 
 - Use this workflow for Windwalker 4.2 and later.
-- Put package JavaScript sources and build configuration under `assets/`.
+- Keep JavaScript sources and build configuration under `assets/`.
 - Replace `flower` and example dependencies with the actual package name and requirements.
+- Use the [legacy asset-link approach](#legacy-asset-link) only for existing projects that require it.
 
-## 1. Set up the assets workspace
+## Build setup
 
-Use this layout:
-
-```text
-assets/
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-└── src/
-    └── index.ts
-```
-
-Set `assets/package.json`:
+Use the following `assets/package.json` scripts:
 
 ```json
 {
@@ -36,26 +26,9 @@ Set `assets/package.json`:
 }
 ```
 
-From `assets/`, install:
+Install `vite` and `unplugin-dts` as development dependencies. Add `@windwalker-io/unicorn-next` and Vue tooling only when required. Declare externalized runtime dependencies in `dependencies`; keep build tools and bundled dependencies in `devDependencies`.
 
-```shell
-yarn install
-yarn add vite unplugin-dts --dev
-```
-
-Install optional tools as needed:
-
-```shell
-yarn add @windwalker-io/unicorn-next --dev
-yarn add vue @vitejs/plugin-vue --dev
-```
-
-- Put externalized runtime dependencies in `dependencies`.
-- Put build tools and dependencies bundled into the output in `devDependencies`.
-
-## 2. Configure Vite and declaration output
-
-Configure Vite library mode and declaration output:
+Use this Vite configuration as the baseline:
 
 ```typescript
 import { resolve } from 'node:path';
@@ -104,7 +77,16 @@ export default defineConfig({
 });
 ```
 
-Update `external` to match runtime imports. If the package uses Vue single-file components, install and configure `@vitejs/plugin-vue`:
+Requirements:
+
+- Keep `external` aligned with runtime imports. Common shared externals are `@windwalker-io/unicorn-next`, `@lyrasoft/ts-toolkit`, `bootstrap`, and `vue`.
+- Declare each external runtime dependency in `dependencies`.
+- Set output naming to the package's public paths; include `[extname]` for assets with different extensions.
+- Set `bundleTypes: false` if declaration bundling conflicts.
+- Write public types in `.ts` files and export them from `src/index.ts`; do not use `.d.ts` files as type sources.
+- Include Vue files and configure `@vitejs/plugin-vue` only when the package uses Vue.
+
+When using Vue single-file components, add:
 
 ```typescript
 import vuePlugin from '@vitejs/plugin-vue';
@@ -123,26 +105,6 @@ vuePlugin({
 }),
 ```
 
-- Set `entryFileNames`, `chunkFileNames`, and `assetFileNames` to the required output paths. Use `[extname]` for assets with different extensions.
-- For conditional chunk names, use `chunkInfo`. See [Rollup chunk naming](https://rollupjs.org/configuration-options/#output-chunkfilenames) and [asset naming](https://rollupjs.org/configuration-options/#output-assetfilenames).
-
-If declaration bundling conflicts, set `bundleTypes: false`. Export public types from `src/index.ts`:
-
-```typescript
-export type * from './types';
-```
-
-or explicitly:
-
-```typescript
-export type {
-  FlowerOptions,
-  FlowerResult,
-} from './types';
-```
-
-Write exported types in `.ts` files, not `.d.ts` files. Verify generated declarations contain all public types.
-
 Use this `tsconfig.json` pattern:
 
 ```json
@@ -156,7 +118,7 @@ Use this `tsconfig.json` pattern:
 }
 ```
 
-Include Vue files and the Vue plugin only when needed. Add package-specific aliases and types. If TypeScript checks `vite.config.ts` separately, add `tsconfig.node.json`:
+If `vite.config.ts` requires a separate TypeScript configuration, use `tsconfig.node.json`:
 
 ```json
 {
@@ -171,23 +133,13 @@ Include Vue files and the Vue plugin only when needed. Add package-specific alia
 }
 ```
 
-Run `yarn dev` from `assets/`; output goes to `assets/dist/`.
+Run `yarn dev` in `assets/`; output goes to `assets/dist/`.
 
-## 3. Bundle dependencies
+## Dependencies and duplicate packages
 
-Externalize shared or large runtime dependencies in `rollupOptions.external`. Common packages:
-
-- `@windwalker-io/unicorn-next`
-- `@lyrasoft/ts-toolkit`
-- `bootstrap`
-- `vue`, when the consuming application provides Vue
-
-- Declare every externalized runtime dependency in `dependencies`.
-- Match external identifiers to imported package paths, including subpaths.
-
-Bundle small, package-private utilities when appropriate, such as individual `lodash-es` functions, `dush`, and `fs-extra`.
-
-If local development bundles duplicate dependencies, add only the affected packages to the host Vite config's `resolve.dedupe`:
+- Externalize shared or large runtime dependencies. Bundle small, package-private utilities when appropriate.
+- Keep host-provided packages such as Vue external when the host application supplies them.
+- Use `resolve.dedupe` only for confirmed local-development duplicates; resolve dependency or version conflicts in the package.
 
 ```typescript
 resolve: {
@@ -195,11 +147,13 @@ resolve: {
 }
 ```
 
-Use `dedupe` only as a development workaround; correct dependency declarations or version conflicts in the package.
+## Public entry points
 
-## 4. Export package entry points
-
-Export public functions from `src/index.ts`. Use dynamic imports for independently loaded features:
+- Export public functions and types from `src/index.ts`.
+- Use dynamic imports for independently loaded features.
+- Pass required selectors and options through exported functions.
+- Keep required initialization reachable through an exported function, promise, or symbol; do not rely on unreferenced top-level side effects.
+- Import and call the required export from the consuming application's TypeScript entry point.
 
 ```typescript
 export function useFlower(): Promise<typeof import('./flower')> {
@@ -213,38 +167,13 @@ export async function useFlowerEditor() {
 }
 ```
 
-In the consuming application's TypeScript entry point, import and call the function:
-
 ```typescript
-import { useFlower } from '@lyrasoft/flower';
-
-useFlower();
+export type * from './types';
 ```
 
-- Pass required selectors and options through the exported function.
-- Do not rely on implicit browser-script loading; use the host application's bundler.
+## Package metadata
 
-Do not leave required initialization as an unreferenced top-level side effect. Put it in a function and export the initialization promise or another reachable symbol:
-
-```typescript
-async function init() {
-  customElement.define(Foo.name, Foo);
-
-  return useUniDirective('foo', {
-    mounted(el) {
-      module(el, 'foo', () => new Foo());
-    },
-  });
-}
-
-export const ready = init();
-```
-
-Import the relevant export in the consuming application.
-
-## 5. Configure package metadata
-
-Match metadata paths to generated files. For `src/index.ts` emitting `dist/index.js`, set:
+Match package metadata to generated files. For `src/index.ts` emitting `dist/index.js`:
 
 ```json
 {
@@ -256,11 +185,11 @@ Match metadata paths to generated files. For `src/index.ts` emitting `dist/index
 }
 ```
 
-Update paths for other entry filenames. For multiple public entry points, define an `exports` map and verify each JavaScript and declaration file exists in `dist/`.
+For multiple public entry points, declare an `exports` map and ensure every JavaScript and declaration path exists in `dist/`.
 
-## 6. Register assets with Windwalker
+## Windwalker asset registration
 
-For Windwalker 4.2 and later, register the assets as a vendor in the package's `composer.json`:
+Register package assets under `extra.windwalker.assets.vendors` in `composer.json`, preserving existing entries:
 
 ```json
 {
@@ -276,33 +205,13 @@ For Windwalker 4.2 and later, register the assets as a vendor in the package's `
 }
 ```
 
-Merge the vendor entry into existing `extra.windwalker.assets`; retain other package and module entries.
+Run `./windwalker asset:sync` or `composer install`, then run `yarn` in the host application. Import the package by its npm name. During development, run the package's `yarn dev` or `yarn watch` in `assets/` alongside the host application's dev server.
 
-Run asset synchronization or Composer installation, then install host JavaScript dependencies:
+Add the vendor name to `installVendors()` when the host must expose package CSS, fonts, or other assets to the browser.
 
-```shell
-./windwalker asset:sync
-# or
-composer install
-yarn
-```
+### Legacy asset-link
 
-Import the package by its npm name from the host application:
-
-```typescript
-import { useFlower } from '@lyrasoft/flower';
-
-useFlower();
-```
-
-- Run `yarn dev` or `yarn watch` in package `assets/`.
-- Run the host application's dev server separately.
-
-If the host must expose package CSS or fonts to the browser, add the vendor name to `installVendors()`.
-
-### Legacy asset-link approach
-
-For older Windwalker setups, configure:
+For existing projects requiring the legacy flow, configure:
 
 ```json
 {
@@ -316,23 +225,18 @@ For older Windwalker setups, configure:
 }
 ```
 
-After asset installation, import from TypeScript using `~vendor`, or load the built module dynamically:
+Use `~vendor` for TypeScript imports or `@vendor` for browser imports:
 
 ```typescript
 import { useFlower } from '~vendor/lyrasoft/flower/dist';
-
-useFlower();
-```
-
-```typescript
 import('@vendor/lyrasoft/flower/dist/index.js');
 ```
 
-Use vendor registration for new packages.
+## Vue
 
-## 7. Vue entry points
-
-Put Vue app creation and mounting behind an exported function:
+- Keep app creation and mounting behind an exported initializer.
+- Load the Vue feature through a dynamic import from `src/index.ts`.
+- Type props as `Record<string, unknown>` unless a package-specific type is available.
 
 ```typescript
 import { createApp } from 'vue';
@@ -346,38 +250,12 @@ export function init(
 }
 ```
 
-Load the Vue feature lazily from `src/index.ts`:
+## Source imports and overrides
 
-```typescript
-export async function useFlowerVue(
-  selector: string | Element,
-  props?: Record<string, unknown>,
-) {
-  const { init } = await import('./flower-vue');
-
-  return init(selector, props);
-}
-```
-
-Import and initialize it in the host application:
-
-```typescript
-import { useFlowerVue } from '@lyrasoft/flower';
-
-useFlowerVue('#flower-app');
-```
-
-## 8. Source imports and overrides
-
-For local development before vendor registration, import the built `assets/dist/` entry by relative path. Replace it with the package name import after registration.
-
-When importing package `src/` directly:
-
-- Avoid package-only aliases (`~`, `~flower`) unless configured in the host with an absolute source path.
-- Keep package and host TypeScript settings compatible, including `.ts` import extensions.
-- Add `resolve.dedupe` only for confirmed duplicate dependencies.
-
-For a full source override, install source files into the host project and rebuild them there. In `Package::install()`:
+- Prefer package-name imports after vendor registration. Use relative imports to `assets/dist/` only during local setup.
+- Import package `src/` directly only when host aliases and TypeScript settings resolve and compile it.
+- For full source overrides, install `assets/src/**/*` into the host project and rebuild there.
+- Expose extension points for targeted overrides; do not instruct consumers to edit generated bundles.
 
 ```php
 $installer->installFiles(
@@ -387,11 +265,10 @@ $installer->installFiles(
 );
 ```
 
-For targeted customization, expose extension points such as replaceable Vue components. Do not instruct consumers to edit generated bundles.
+## CSS and SCSS
 
-## 9. CSS and SCSS
-
-For one stylesheet that always accompanies a feature, import it inline and inject it during initialization:
+- Inline and inject a stylesheet only when it always accompanies its JavaScript feature.
+- Build separately loadable stylesheets as independent CSS assets.
 
 ```typescript
 import css from '../../scss/field/file-drag.scss?inline';
@@ -399,19 +276,21 @@ import { injectCssToDocument } from '@windwalker-io/unicorn-next';
 
 async function init() {
   injectCssToDocument(css);
-  // Initialize the feature.
 }
 
 export const ready = init();
 ```
 
-For independently loaded stylesheets, build separate CSS assets and load them from the host application. See the [Unicorn asset Vite configuration](https://github.com/windwalker-io/unicorn/blob/main/assets/vite.assets.config.ts).
+## Verification
 
-## Verification checklist
+- [ ] `yarn build` and `yarn build:prod` succeed from `assets/`.
+- [ ] `main`, `module`, `types`, and `exports` paths match files in `assets/dist/`.
+- [ ] Public types are exported and present in generated declarations.
+- [ ] External runtime dependencies are declared in `dependencies`.
+- [ ] The host imports the public entry and explicitly calls required initializers.
+- [ ] Vue tooling, aliases, CSS outputs, and dedupe settings are included only when required.
 
-- [ ] `yarn build` and `yarn build:prod` succeed from the package's `assets/` directory.
-- [ ] The output files in `assets/dist/` match `main`, `module`, `types`, and any `exports` entries.
-- [ ] Public types are exported from `src/index.ts` and present in the generated declarations.
-- [ ] External runtime dependencies are declared in `dependencies` and installed by the host application.
-- [ ] The host app imports a public package entry and explicitly calls the required initializer.
-- [ ] Vue plugin, aliases, CSS outputs, and dedupe settings are included only when the package actually needs them.
+## Extra Documentation
+
+- [Windwalker Package JavaScript guide](https://windwalker.io/documentation/framework/packages/package-javascript.md)
+- [LYRASOFT package JavaScript guide](https://lyrasoft.atlassian.net/wiki/x/DACsgQ)
