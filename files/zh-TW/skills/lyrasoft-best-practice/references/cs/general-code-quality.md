@@ -46,6 +46,24 @@
 // 這裡加上背景圖片
 ```
 
+## 控制結構一律需要括號
+
+無論任何語言，禁止單行控制結構不使用括號。
+
+```php
+// Bad
+if ($foo) echo 'foo';
+foreach ($items as $item) echo $item;
+
+// Good
+if ($foo) {
+    echo 'foo';
+}
+foreach ($items as $item) {
+    echo $item;
+}
+```
+
 ## 避免塞邏輯在單行
 
 一行一行將邏輯寫清楚，不需要節省變數，除非是簡易邏輯:
@@ -97,6 +115,8 @@ if ($bar) {
 ```
 
 ## 避免在型別不清時進行操作
+
+確保大多數物件或 assoc array 的屬性可以被追蹤與識別。
 
 ```php
 // PHP 部分善用 phpdoc

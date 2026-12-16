@@ -46,6 +46,24 @@ Avoid:
 // Add a background image here
 ```
 
+## Control Structures Must Always Use Braces
+
+Regardless of language, prohibit single-line control structures without braces.
+
+```php
+// Bad
+if ($foo) echo 'foo';
+foreach ($items as $item) echo $item;
+
+// Good
+if ($foo) {
+    echo 'foo';
+}
+foreach ($items as $item) {
+    echo $item;
+}
+```
+
 ## Avoid compressing logic into a single line
 
 Write the logic clearly, one step at a time. Do not omit variables just to save lines unless the logic is simple:
@@ -97,6 +115,8 @@ if ($bar) {
 ```
 
 ## Avoid operations when types are unclear
+
+Ensure that the properties of most objects or associative arrays can be tracked and identified.
 
 ```php
 // In PHP, use PHPDoc where appropriate
