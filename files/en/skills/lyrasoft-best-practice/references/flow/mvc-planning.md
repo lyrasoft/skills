@@ -23,13 +23,16 @@ Before creating an MVC, plan how the tables, models, controllers, routes, views,
 
 - Read all specified documents thoroughly to get a high-level understanding of the MVC architecture, how to use the generator, and the Unicorn MVC List / Item architecture.
 - Use the askQuestion tool to ask the user for the `$stage` and `$subject` parameters.
-- Based on any additional instructions from the user, plan:
+- MySQL field planning
+  - If the Entity and Migration already exist, check whether they meet the current requirements. If they do, do not create them again.
   - The table columns of this Entity ($subject), recommended indexes, whether related tables are needed, etc.
+  - For MySQL field planning guidelines, refer to <https://lyrasoft.atlassian.net/wiki/x/A4Dkow>
+- Based on any additional instructions from the user, plan:
   - Following the Windwalker ORM style, plan special column castings: JSON, Enum, DateTime, Record, etc.
   - The Edit View / Form Fields that correspond to the columns above.
   - The accompanying Services, how they work, access strategies, etc.
   - Any other code planning and flow required to complete this task
-- Create a Markdown plan document named `plan.<subject>.md` in the project's `.agents/plans/` directory (unless the user specifies another location).
+- Create a Markdown plan document named `plan.<subject>.md` in the project's `.agents/plans/mvc/` directory (unless the user specifies another location).
   - Include everything planned above, keeping the section hierarchy clear and using plain text and lists so the user can make necessary edits.
   - After editing, the plan can be handed to an agent for direct execution.
   - For the plan template, see `../../assets/plan.Flower.example.md`; create the plan document following this template.

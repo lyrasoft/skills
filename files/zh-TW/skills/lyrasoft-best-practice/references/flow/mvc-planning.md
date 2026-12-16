@@ -23,13 +23,16 @@
 
 - 確實閱讀所有指定文件，建立大方向了解 MVC 架構與產生器的使用方式，還有 Unicorn MVC 的 List / Item 架構。
 - 使用 askQuestion tool 詢問使用者，取得 `$stage` 與 `$subject` 參數。
+- MySQL 欄位規劃
+  - 如果 Entity 與 Migration 已存在，請先確認是否符合現有需求，若已符合，不用重複建立。
+  - 若沒有，則規劃這個 Entity ($subject) 的資料表欄位、建議的 indexes、是否需要關聯表等等
+  - MySQL 欄位規劃指引請參考 <https://lyrasoft.atlassian.net/wiki/x/A4Dkow>
 - 根據使用者提供的額外指示，規畫:
-  - 這個 Entity ($subject) 的資料表欄位、建議的 indexes、是否需要關聯表等等
   - 根據 Windwalker ORM 的風格，規劃特殊資料欄位: JSON、Enum、DateTime、Record 等等 Casting
   - 與上述欄位搭配的 Edit View / Form Fields 規劃。
   - 搭配的 Services，運作方式、存取策略等等。
   - 任何達成本次工作任務需要的相關程式規劃與流程
-- 建立一個 Markdown 計畫文件，命名為 `plan.<subject>.md`，放在專案 `.agents/plans/` 目錄 (除非使用者有指定其他位置)。
+- 建立一個 Markdown 計畫文件，命名為 `plan.<subject>.md`，放在專案 `.agents/plans/mvc/` 目錄 (除非使用者有指定其他位置)。
   - 包含上述規劃的所有內容，盡量讓章節層次清楚，使用簡單文字描述，清單條列等，讓使用者可以進行必要編輯。
   - 編輯後可以用這個計畫讓 agent 直接執行。
   - 計畫範本見 `../../assets/plan.Flower.example.md`，請依照此範本建立計畫文件。

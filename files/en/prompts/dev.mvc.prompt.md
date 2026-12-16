@@ -14,7 +14,7 @@ Create a work plan for generating MVC pages based on the user's requirements, or
 
 ## Workflow
 
-- If the user provides an initial requirement, first create a plan under `.agents/plans/` with the filename `plan.xxxxxx.md`, then notify the user that the plan has been created.
+- If the user provides an initial requirement, first create a plan under `.agents/plans/mvc/` with the filename `plan.xxxxxx.md`, then notify the user that the plan has been created.
 - If the user has finished revising the plan or asks you to carry out specific steps, follow the plan and the MVC generation guide.
 
 ## Notes
