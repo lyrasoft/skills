@@ -23,6 +23,8 @@ php windwalker g unicorn:mvc-admin <Stage>/<Name>
 - `<Stage>` 通常為 `Admin` 或 `Front`；後台模組建議放在 `Admin/` 下並做好權限控管。
 - `<Name>` 為 PascalCase 單數形式，例如 `Admin/Product`。
 - 產生前，若選項或行為不確定，請先查閱官方文件（見下節），不要猜測。
+- 編寫 migrations 時，必須使用 Entity class 當做資料表引用，不可使用純字串。除非是 Entity 不存在時。
+- 多次產生 MVC 時，可能出現空白無用 migration 或 seeder，請檢查後刪除，避免混淆。
 
 若是要產生前台用畫面，或者是不含編輯功能的 simple 頁面，請使用:
 
@@ -34,7 +36,7 @@ php windwalker g unicorn:mvc-simple <Stage>/<Name>
 
 產生前，或選項與行為不清楚時，請先查閱 Windwalker 官方文件，不要猜測。可使用以下任一來源：
 
-- MCP 工具 `windwalker-docs-search`：使用自然語言查詢，例如 `generator --pkg option`。
+- Windwalker MCP 工具 `search` or `chat`：使用自然語言查詢，例如 `generator --pkg option`。
 - `https://windwalker.io/llms.txt` ：文件頁面索引（每頁都有 `.md` 網址）；抓取相關頁面。
 
 只有在文件無法回答時，才退而閱讀產生器程式碼（`vendor/windwalker/core/src/Core/Generator/`、`vendor/windwalker/unicorn/src/Generator/`）。
@@ -55,7 +57,7 @@ php windwalker g unicorn:mvc-simple <Stage>/<Name>
 
 ## 模板
 
-若要改變產生內容，請編輯 `vendor/windwalker/unicorn/views/code/` 下的模板。不要為了修正產生器而直接編輯產生出來的檔案。
+產生器模版位於 `vendor/windwalker/unicorn/views/code/`。
 
 - `controller/`：controller class
 - `model/entity/` 與 `model/repo/`：entity 與 repository
@@ -67,9 +69,7 @@ php windwalker g unicorn:mvc-simple <Stage>/<Name>
 
 檔名本身也是模板，使用 `{% pascal($name) %}` 與 `{% kebab($name) %}` 佔位符。檔案副檔名為 `.tpl`。
 
-Vendor 檔案會在 `composer install`／`update` 時被覆寫。若要保留變更，請將其複製到專案中，或在更新相依套件前記錄在專門的筆記中。
-
-## 除錯流程（可丟棄的副本）
+## 除錯用流程（可丟棄的副本）
 
 1. 使用不同名稱產生，例如 `Admin/DebugTest<Name>`。
 2. 若頁面需要資料表，依建議流程定義 migration 並執行 `php windwalker mig:go`，然後重現 bug。
@@ -87,6 +87,8 @@ Vendor 檔案會在 `composer install`／`update` 時被覆寫。若要保留變
 
 - 清理後，`git status` 只顯示預期的檔案。
 - 在清理前，產生的列表與編輯頁面可在瀏覽器中正常載入。
+- 所有在程式中引用資料表時，一律使用 Entity class，包含 migrations, query 等情境。
+- 沒有空白無用 migration 或 seeder，確認皆已刪除。
 
 ## 參考連結
 

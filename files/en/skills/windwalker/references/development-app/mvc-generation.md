@@ -22,6 +22,8 @@ php windwalker g unicorn:mvc-admin <Stage>/<Name>
 - `<Stage>` is usually `Admin` or `Front`; backend modules should generally go under `Admin/` with appropriate access controls.
 - `<Name>` is a singular PascalCase name, such as `Admin/Product`.
 - Before generating, if you are unsure about an option or behavior, consult the official documentation (see below); do not guess.
+- When writing migrations, use the Entity class as the table reference instead of a plain string, unless the Entity does not exist.
+- When generating an MVC multiple times, empty or unused migrations or seeders may be created. Check and delete them to avoid confusion.
 
 To generate a frontend screen or a simple page without editing functionality, use:
 
@@ -86,6 +88,8 @@ Vendor files are overwritten by `composer install` / `update`. To preserve chang
 
 - After cleanup, `git status` shows only the expected files.
 - Before cleanup, the generated list and edit pages load correctly in a browser.
+- Whenever a table is referenced in code, always use the Entity class, including migrations and queries.
+- There should be no empty or unused migrations or seeders; confirm that they have all been deleted.
 
 ## References
 
