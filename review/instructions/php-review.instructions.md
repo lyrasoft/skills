@@ -13,6 +13,7 @@ applyTo: "**"
 ## 各類最佳實踐
 
 - ORM & DB 操作最佳實踐: `../../files/zh-TW/skills/lyrasoft-best-practice/references/windwalker/orm-best-practices.md`
+- CRUD 與 Controller 開發最佳實踐: `../../files/zh-TW/skills/lyrasoft-best-practice/references/windwalker/crud-basic.md`
 
 ## Migrations 變更
 

@@ -14,7 +14,7 @@
 ## 審查指引
 
 - [Assets 檔案管理審查指引](instructions/assets-review.instructions.md)
-- [PHP 審查指引](instructions/php-review.instructions.md) 
+- [PHP 審查指引](instructions/php-review.instructions.md)
 - [SQL 審查指引](instructions/sql-review.instructions.md)
 - [TypeScript 審查指引](instructions/ts-review.instructions.md)
 - [Vue 審查指引](instructions/vue-review.instructions.md)
@@ -31,6 +31,7 @@
 - PHP 與後端
   - [PHP 品質規範](../files/zh-TW/skills/lyrasoft-best-practice/references/cs/php-code-quality.md)
   - [Windwalker 4 開發指引](../files/zh-TW/instructions/windwalker.instructions.md)
+  - [Windwalker CRUD 開發規範](../files/zh-TW/skills/lyrasoft-best-practice/references/windwalker/crud-basic.md)
 - 前端
   - [TypeScript 品質規範](../files/zh-TW/skills/lyrasoft-best-practice/references/cs/ts-code-quality.md)
 

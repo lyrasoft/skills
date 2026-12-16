@@ -20,6 +20,6 @@ Create a work plan for generating MVC pages based on the user's requirements, or
 
 ## Notes
 
-- Unless the user instructs otherwise, do not create translation files at the start; write UI text directly in the language configured by the project's app locale.
+- Unless the user instructs otherwise, do not create translation files at the start; write UI text directly in the language configured by the project's app locale. Preserve locale strings that are already embedded in generated output.
 - At the start, provide only the plan unless the user asks you to execute it.
 - For the backend, after generating the pages you may add them to the menu so the user can review the results early.
