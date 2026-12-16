@@ -29,6 +29,7 @@ applyTo: '**'
 
 Windwalker 框架開發（MVC、DI、CLI、Vue、Unicorn JS 與 PHP 協作）
 
+- `./php.instructions.md` PHP 開發指引。
 - `./windwalker.instructions.md` Windwalker 開發指引。
 - `./cli.instructions.md` CLI 可用指令指引。
 - `./cs.instructions.md` 程式碼規範指引。
@@ -52,7 +53,7 @@ Windwalker 框架開發（MVC、DI、CLI、Vue、Unicorn JS 與 PHP 協作）
 
 Windwalker 內進行前端 js 開發或者 HTML / Blade / CSS / SCSS / Vue 套版
 
-- `./assets.instructions.md` 前端資產與建置指引。
+- `./assets.instructions.md` 前端開發、前端資產與建置指引。
 - `./cs.instructions.md` 程式碼規範指引。
 - `../skills/lyrasoft-best-practice/references/cs/css-cs.md` CSS / SCSS 規範指引。
 - `../skills/lyrasoft-best-practice/references/styling/design-system.md` Design System 切版標準規範。

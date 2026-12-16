@@ -29,6 +29,7 @@ For writing, modifying, running, or reviewing tests (PHPUnit, Windwalker / PHP, 
 
 For Windwalker framework development (MVC, DI, CLI, Vue, and Unicorn JS / PHP collaboration):
 
+- `./php.instructions.md` PHP development guidance.
 - `./windwalker.instructions.md` Windwalker development guidance.
 - `./cli.instructions.md` Available CLI commands.
 - `./cs.instructions.md` Code style guidance.
@@ -52,7 +53,7 @@ For Windwalker framework development (MVC, DI, CLI, Vue, and Unicorn JS / PHP co
 
 For frontend JS development or HTML / Blade / CSS / SCSS / Vue theming in Windwalker:
 
-- `./assets.instructions.md` Frontend assets and build guidance.
+- `./assets.instructions.md` Frontend development, asset, and build guidance.
 - `./cs.instructions.md` Code style guidance.
 - `../skills/lyrasoft-best-practice/references/cs/css-cs.md` CSS / SCSS standards.
 - `../skills/lyrasoft-best-practice/references/styling/design-system.md` Design System theming standards.
