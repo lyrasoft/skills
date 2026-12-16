@@ -44,6 +44,10 @@ For Windwalker framework development (MVC, DI, CLI, Vue, and Unicorn JS / PHP co
 - <https://windwalker.io/documentation/framework/packages/package-override.md> Package Override guidance.
 - You can also consult Windwalker official documentation and Atlassian Confluence MCP.
 
+### Frontend and backend MVC CRUD development
+
+- `../skills/lyrasoft-best-practice/references/windwalker/crud-basic.md` Windwalker / Unicorn CRUD development standards.
+
 ### Frontend development and theming in Windwalker
 
 For frontend JS development or HTML / Blade / CSS / SCSS / Vue theming in Windwalker:

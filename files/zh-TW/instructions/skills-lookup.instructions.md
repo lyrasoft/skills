@@ -44,7 +44,11 @@ Windwalker 框架開發（MVC、DI、CLI、Vue、Unicorn JS 與 PHP 協作）
 - <https://windwalker.io/documentation/framework/packages/package-override.md> 套件覆寫指引。
 - 可查詢 Windwalker 官方文件與 Atlassian Confluence MCP。
 
-### Windwalker 內前端開發與套版
+### 前後台 MVC CRUD 開發與套版
+
+- `../skills/lyrasoft-best-practice/references/windwalker/crud-basic.md` Windwalker / Unicorn CRUD 開發規範。
+
+### Windwalker 內前端開發與切版
 
 Windwalker 內進行前端 js 開發或者 HTML / Blade / CSS / SCSS / Vue 套版
 
