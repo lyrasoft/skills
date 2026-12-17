@@ -46,6 +46,8 @@ class ExampleRepositoryTest extends TestCase
 
 適用範圍: 大多數情況下，測試需要真實的資料庫連線，並且需要測試特定方言的 SQL 行為，它可能會在每個 test case 刪除並重建已設定的資料庫。
 
+需使用 `Windwalker\Core\Testing\Traits\DatabaseTestTrait` 作為資料庫測試的 trait。
+
 規則：
 
 - 使用專用、可拋棄的資料庫。絕對不要使用共享、staging 或正式環境的資料庫。
@@ -53,8 +55,26 @@ class ExampleRepositoryTest extends TestCase
   讓測試套件保持為需主動啟用。
 - 絕對不要在同一個資料庫平行執行資料庫測試套件。
 - 在 worktree 內測試時，或者有多個 sub-agents 同時測試時，請每個 agent 在資料庫名稱後加上隨機碼，避免踩踏。避免使用數字序號當隨機碼，測試完成後刪除資料庫。
+- `DatabaseTestTrait` 繼承 `ServiceAwareTestTrait` 所以也可以用 `make()` 來建立服務實例。
 
-使用 `Windwalker\Core\Testing\Traits\DatabaseTestTrait`：需 `AbstractTestApp` 子類（如 `TestApp`）、migration、app ORM；會 drop 並重建設定的 DB，只用於專用可拋棄 DB。
+### 資料庫內容準備
+
+- 在 Test 類別或單一 method 掛 `#[AutoMigrate]` 可以強迫自動刷新 migration，確保資料庫 schema 為最新。
+  - 測試時，只有在第一次跑到有 `#[AutoMigrate]` 的位置才會 lazy 執行 migration。
+  - 若掛了 `#[AutoMigrate]`，但希望用自己的 migration 邏輯，可以覆蓋 `runMigrations()`。
+- 若沒有掛 `#[AutoMigrate]`，則可以覆蓋 `clearTables()` 來清除資料表內容。
+  ```php
+  protected function clearTables(): void
+  {
+      static::truncateTables(
+          Flower::class,
+          Mountain::class,
+      );
+  }
+  ```
+- 可覆蓋 `prepareTablesBeforeClass()` 以在測試前建立或調整資料表。
+- 可覆蓋 `prepareFixtures()` 以在測試前準備測試資料。
+- 若要手動重跑 migration，可用 `TestDatabaseFixtures::reset([$dsn])`
 
 ## 基於 Mock 的測試
 

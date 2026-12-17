@@ -8,6 +8,7 @@ Host app tests are an integration environment from the start: configuration and 
   - Migrations run only the first time a database-dependent test is reached.
 - Before each test method: truncate tables.
 - Tests do not need to create tables or clear data themselves, and must not depend on data left by a previous test.
+- Database test guide: `./database-testing.md`
 
 ## Tiers
 
@@ -65,7 +66,8 @@ Choose the lowest tier that covers the behavior. Tiers 1 and 2 may both use a DB
 - Simulate login before dispatching: `AbstractTestApp::$ctx->retrieve(UserService::class)->setCurrentUser($user)`.
   - `UserService` is `Lyrasoft\Luna\User\UserService`.
   - `$user->id` must not be null; `isLogin()` is `id !== null`.
-- Login state lives in the shared container. For logged-out scenarios, call `setCurrentUser(null)` explicitly, and reset it in `tearDown` when needed.
+- Rebuild `UserService` and inject it where possible to avoid affecting other test boundaries.
+- For a controller method marked with `#[LoginRequireApi]`, try overriding or mocking the attribute definition with the Container `AttributeResolver`.
 
 ## Fixtures
 
