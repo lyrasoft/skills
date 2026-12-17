@@ -6,15 +6,21 @@
 
 ## 專案介紹
 
-<!-- 可在此填寫 -->
+<!-- agents: 可在此填寫 -->
 
-## 專案環境
+## 專案環境與標準值
 
-- PHP 8.4 up (依 `composer.json` 內的 `platform` 設定為準)
-- Node 24 up
-- Windwalker 4.2
+- 程式環境
+  - PHP: 8.4 up (依 `composer.json` 內的 `platform` 設定為準)
+  - Node: 24 up
+  - Windwalker: 4.2
+- 檢測標準
+  - 瀏覽器: Modern Chrome / Edge / Safari / Firefox
+  - 安全: OWASP ASVS Level 2 (電子商務、會員認證等功能)
+  - 顏色標準: APCA Lc 75 (下限 60)
 
 <!-- 可額外補充 -->
+<!-- agents: 此區若沒有明確指令，則由使用者手動修改 -->
 
 ## 專案結構
 
@@ -45,7 +51,6 @@
 `./docs` 可能會包含較長的說明文件，請依「需要時才載入」的原則處理，不要一開始就一次讀完整個資料夾：
 
 - `./docs/index.md`：文件總覽與分段入口，先讀這個即可快速判斷需要看哪個文件。
-- `./docs/templates/`：文件模板、文件架構與寫作方式，適合創建或修正文件時載入。
 - 新增 docs 類別時，請同步補充此處的段落說明，讓後續使用者知道該文件適合在哪個情境下載入。
 - 若不確定要看哪個 docs，先讀 `./docs/index.md`，再依主題定位到需要的長文件。
 

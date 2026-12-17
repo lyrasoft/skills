@@ -29,6 +29,12 @@ description: '熟悉本專案 instructions 寫法，能寫出正確，好閱讀�
 - `search_windwalker_docs_subagent`：用於搜尋 Windwalker 官方文件。
 - `search_skills_subagent`：用於搜尋 Skills 文件。
 
+## 連結
+
+- 大多數連結優先採用 `path` (反引號) 形式
+- 只有在明確需要標題或是外部連結時，才使用 `[title](url)` 形式
+- 有些位置採用 `@files/...` 表示改文件要直接展開，不需要取代成其他形式
+
 ## 規範
 
 - instructions / skills 應該精簡，條列清楚，避免冗長的說明，也不需要詳細因果。參考: `../prompts/simplify.prompt.md`

@@ -6,15 +6,21 @@ This file provides in-repository agent guidance, including operating rules and c
 
 ## Project overview
 
-<!-- You can fill here -->
+<!-- agents: Fill this in here -->
 
-## Project environment
+## Project environment and standards
 
-- PHP 8.4 up (see the `platform` setting in `composer.json`)
-- Node 24 up
-- Windwalker 4.2
+- Runtime environment
+  - PHP: 8.4 up (based on the `platform` setting in `composer.json`)
+  - Node: 24 up
+  - Windwalker: 4.2
+- Validation standards
+  - Browsers: Modern Chrome / Edge / Safari / Firefox
+  - Security: OWASP ASVS Level 2 (e-commerce, member authentication, and similar features)
+  - Color: APCA Lc 75 (minimum 60)
 
 <!-- Add more details if needed -->
+<!-- agents: If there is no explicit instruction here, the user should update this section manually -->
 
 ## Project structure
 

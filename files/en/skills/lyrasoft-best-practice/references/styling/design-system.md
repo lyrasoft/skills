@@ -77,7 +77,7 @@ Good: Apply styles to the existing HTML structure; add project-specific componen
 - Report missing or conflicting styles at handoff, including:
   - Pagination is not designed.
   - Common states such as hover, focus, active, or disabled are missing for a component.
-  - A color has too little contrast to meet WCAG 2.1 AA.
+  - A color has too little contrast to meet APCA Lc 75 (minimum 60).
   - Changing a component through variables may break other components.
   - If a component is not in scope, leave it unchanged.
 - When finished, use E2E tests to check for broken components on the page.
