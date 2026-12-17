@@ -24,6 +24,12 @@
 
 請見 `./instructions/architecture.instructions.md`
 
+## 工作指引
+
+- 工作任務入口: `./instructions/skills-lookup.instructions.md` - 依照任務類型尋找合適的技能與指引文件。
+- Review 入口: `./instructions/review.instructions.md`
+- 統一以繁體中文回應使用者。
+
 ## 指引文件目錄說明
 
 - `README.md`：專案總覽與共用標準
@@ -53,11 +59,3 @@
 - 若不確定要看哪個 docs，先讀 `./docs/index.md`，再依主題定位到需要的長文件。
 
 這些段落需保持簡短、可擴充，方便未來新增新的 docs 分類而不必重寫整份指引。
-
-## Review 入口
-
-Review 入口請見 `./instructions/review.instructions.md`
-
-## Skills 任務知識入口
-
-@./instructions/skills-lookup.instructions.md

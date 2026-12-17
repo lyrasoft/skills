@@ -24,6 +24,12 @@ This file provides in-repository agent guidance, including operating rules and c
 
 See `./instructions/architecture.instructions.md`
 
+## Working guidance
+
+- Task entry point: `./instructions/skills-lookup.instructions.md` - Find suitable skills and guidance documents according to the task type.
+- Review entry point: `./instructions/review.instructions.md`
+- Always respond to the user in Traditional Chinese.
+
 ## Guidance document directory
 
 - `README.md`: Project overview and shared standards

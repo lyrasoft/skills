@@ -103,3 +103,17 @@ new HttpClient(
     )
 );
 ```
+
+## 型別
+
+### 參數型別經過轉換時，盡量更換變數乘載
+
+用 if 也可以，不規定一定要三元運算子，以清楚易讀最重要
+
+```php
+    public function getAccountByBoard(Board|int $board): ?Account
+    {
+        $boardItem = is_int($board) 
+            ? $this->orm->findOne(Board::class, ['id' => $board]) 
+            : $board;
+```

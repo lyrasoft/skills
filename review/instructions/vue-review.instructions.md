@@ -4,6 +4,10 @@ applyTo: "**"
 
 # Vue 審查指引
 
+## 最佳實踐
+
+@files/zh-TW/skills/lyrasoft-best-practice/references/frontend/vue-nuxt-best-practices.md
+
 ## 元件盡量單一職責
 
 如果元件出現大量 if else 包裹重複的部分，建議改用 composition 模式

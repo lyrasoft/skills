@@ -103,3 +103,17 @@ new HttpClient(
     )
 );
 ```
+
+## Types
+
+### When converting a parameter type, prefer replacing the variable
+
+Using an `if` statement is also acceptable; a ternary operator is not mandatory. Clarity and readability take priority.
+
+```php
+    public function getAccountByBoard(Board|int $board): ?Account
+    {
+        $boardItem = is_int($board)
+            ? $this->orm->findOne(Board::class, ['id' => $board])
+            : $board;
+```

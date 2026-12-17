@@ -20,6 +20,8 @@ description: LYRASOFT 專案開發最佳實踐，涵蓋 Windwalker ORM、程式�
   - ORM （查詢分組、Entity 型別化、N+1 查詢、重複資料防護）：`./references/windwalker/orm-best-practices.md`
   - TypeScript in MVC: `./references/windwalker/mvc-ts-best-practices.md`
   - CRUD 與 Controller 開發最佳實踐: `./references/windwalker/crud-basic.md`
+- 前端開發最佳實踐
+  - Vue/Nuxt 最佳實踐: `./references/frontend/vue-nuxt-best-practices.md`
 - 程式碼規範（`references/cs/`）：
   - BEM 命名概念與規範：`./references/cs/bem.md`
   - CSS / SCSS 程式碼風格：`./references/cs/css-cs.md`
