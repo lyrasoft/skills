@@ -37,7 +37,7 @@ LYRASOFT 以 [AirBnb Javascript Style](https://github.com/airbnb/javascript) 為
 
 ## 型別
 
-- TypeScript 專案內，請盡量使用 TypeScript 的型別定義或 generics，避免使用 any。
+- TypeScript 專案內，請盡量使用 TypeScript 的型別定義或 generics，減少使用 any，但可用在無法預測的高變動陣列或 Record 中。
 - 可自動推論的型別不需要刻意宣告，除非是聯合型別或泛型。
 - 如果是純 JS 環境，可以用 JsDoc 宣告
 

@@ -34,7 +34,7 @@
 - 事件 hook 可以在每個功能區塊內容重複，例如可以有多個 `onMounted()`
 - 全頁共用變數例如 `const route = useRoute()` 可以考慮放上方
 
-## 善用 Vueuse Helpers
+## 善用 VueUse Helpers
 
-- 我們通常有裝 vueuse，請善用其 helpers 來簡化程式碼，例如 `useEventListener()`、`useIntervalFn()`、`useTimeoutFn()`、`useDebounceFn()`、`useThrottleFn()` 等。
+- 我們通常有裝 VueUse，請善用其 helpers 來簡化程式碼，例如 `useEventListener()`、`useIntervalFn()`、`useTimeoutFn()`、`useDebounceFn()`、`useThrottleFn()` 等。
 

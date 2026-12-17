@@ -37,7 +37,7 @@ This document adds style recommendations to the Airbnb standard. Read the Airbnb
 
 ## Types
 
-- In TypeScript projects, prefer TypeScript type definitions or generics and avoid `any`.
+- In TypeScript projects, prefer TypeScript type definitions or generics and minimize the use of `any`. It may be used in highly variable arrays or `Record` types whose shape cannot be predicted.
 - Types that can be inferred do not need explicit declarations, except for union types or generics.
 - In a pure JS environment, use JSDoc to declare types.
 
