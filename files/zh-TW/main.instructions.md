@@ -10,6 +10,8 @@
 
 ## 專案環境與標準值
 
+<!-- agents: 此區若沒有明確指令，則只能由使用者手動修改與補充 -->
+
 - 程式環境
   - PHP: 8.4 up (依 `composer.json` 內的 `platform` 設定為準)
   - Node: 24 up
@@ -18,9 +20,6 @@
   - 瀏覽器: Modern Chrome / Edge / Safari / Firefox
   - 安全: OWASP ASVS Level 2 (電子商務、會員認證等功能)
   - 顏色標準: APCA Lc 75 (下限 60)
-
-<!-- 可額外補充 -->
-<!-- agents: 此區若沒有明確指令，則由使用者手動修改 -->
 
 ## 專案結構
 

@@ -10,6 +10,8 @@ This file provides in-repository agent guidance, including operating rules and c
 
 ## Project environment and standards
 
+<!-- agents: If there is no explicit instruction here, only user can update this section manually -->
+
 - Runtime environment
   - PHP: 8.4 up (based on the `platform` setting in `composer.json`)
   - Node: 24 up
@@ -18,9 +20,6 @@ This file provides in-repository agent guidance, including operating rules and c
   - Browsers: Modern Chrome / Edge / Safari / Firefox
   - Security: OWASP ASVS Level 2 (e-commerce, member authentication, and similar features)
   - Color: APCA Lc 75 (minimum 60)
-
-<!-- Add more details if needed -->
-<!-- agents: If there is no explicit instruction here, the user should update this section manually -->
 
 ## Project structure
 
