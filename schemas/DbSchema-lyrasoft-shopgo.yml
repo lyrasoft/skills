@@ -29,6 +29,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "additional_purchase_id":
@@ -66,7 +67,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "additional_purchase_id"
             - "ordering"
@@ -88,6 +88,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "title":
@@ -119,7 +120,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "ordering"
 
@@ -127,6 +127,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "user_id":
@@ -185,7 +186,6 @@
             type: "datetime"
             description: "修改時間"
     keys:
-        primary: "id"
         index:
             - "location_id"
             - "user_id"
@@ -194,6 +194,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "discount_id":
@@ -209,7 +210,6 @@
         "used_at":
             type: "datetime"
     keys:
-        primary: "id"
         index:
             - "code"
             - "discount_id"
@@ -219,6 +219,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "title":
@@ -264,7 +265,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "code"
             - "code_num"
@@ -273,6 +273,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "discount_id":
@@ -291,7 +292,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "discount_id"
             - "order_id"
@@ -302,6 +302,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "product_id":
@@ -409,7 +410,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "code"
             - "ordering"
@@ -423,6 +423,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "category_id":
@@ -486,7 +487,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "category_id"
             - "code"
@@ -501,6 +501,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "title":
@@ -548,7 +549,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "alias"
             - "language"
@@ -558,6 +558,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "order_id":
@@ -582,7 +583,6 @@
             type: "int"
             description: "建立者"
     keys:
-        primary: "id"
         index:
             - "order_id"
             - "state_id"
@@ -591,6 +591,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "parent_id":
@@ -638,7 +639,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "attachment_id"
             - "order_id"
@@ -651,6 +651,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "title":
@@ -686,7 +687,6 @@
             type: "int"
             description: "排序"
     keys:
-        primary: "id"
         index:
             - "alias"
             - "ordering"
@@ -695,6 +695,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "order_id":
@@ -724,7 +725,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "code"
             - "discount_id"
@@ -736,6 +736,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "user_id":
@@ -819,7 +820,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "payment_no"
             - "shipping_no"
@@ -832,6 +832,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "location_category_id":
@@ -885,7 +886,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "alias"
             - "location_category_id"
@@ -897,6 +897,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "product_id":
@@ -912,7 +913,6 @@
             type: "varchar"
             default: "*"
     keys:
-        primary: "id"
         index:
             - "attribute_id"
             - "key"
@@ -924,6 +924,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "category_id":
@@ -964,7 +965,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "category_id"
             - "key"
@@ -975,6 +975,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "type":
@@ -1012,7 +1013,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "ordering"
             - "type"
@@ -1021,6 +1021,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "title":
@@ -1056,7 +1057,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "article_id"
             - "ordering"
@@ -1066,6 +1066,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "product_id":
@@ -1128,7 +1129,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "hash"
             - "product_id"
@@ -1138,6 +1138,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "category_id":
@@ -1206,7 +1207,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "alias"
             - "category_id"
@@ -1218,6 +1218,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "user_id":
@@ -1246,7 +1247,6 @@
             type: "int"
             description: "建立者"
     keys:
-        primary: "id"
         index:
             - "action"
             - "order_id"
@@ -1256,6 +1256,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "location_category_id":
@@ -1315,7 +1316,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "alias"
             - "location_category_id"
@@ -1326,6 +1326,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "type":
@@ -1343,7 +1344,6 @@
             type: "int"
             description: "排序"
     keys:
-        primary: "id"
         index:
             - "category_id"
             - "ordering"

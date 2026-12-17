@@ -5,6 +5,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "type":
@@ -20,7 +21,6 @@
             type: "datetime"
             description: "建立時間"
     keys:
-        primary: "id"
         index:
             - "target_id"
             - "type"

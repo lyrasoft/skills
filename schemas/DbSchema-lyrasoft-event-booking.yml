@@ -12,6 +12,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "order_id":
@@ -77,7 +78,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "event_id"
             - "no"
@@ -108,6 +108,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "user_id":
@@ -189,7 +190,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "event_id"
             - "no"
@@ -201,6 +201,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "event_id":
@@ -249,7 +250,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "event_id"
             - "stage_id"
@@ -259,6 +259,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "event_id":
@@ -321,7 +322,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "event_id"
             - "venue_id"
@@ -331,6 +331,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "category_id":
@@ -384,7 +385,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "category_id"
             - "last_stage_id"
@@ -394,6 +394,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "category_id":
@@ -440,7 +441,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "category_id"
 

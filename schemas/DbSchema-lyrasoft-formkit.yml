@@ -6,6 +6,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "formkit_id":
@@ -44,7 +45,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "created_by"
             - "formkit_id"
@@ -53,6 +53,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "title":
@@ -101,7 +102,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "created_by"
             - "language"

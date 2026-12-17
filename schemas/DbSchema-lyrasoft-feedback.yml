@@ -6,6 +6,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "parent_id":
@@ -67,7 +68,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "email"
             - "last_reply_at"
@@ -83,6 +83,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "target_id":
@@ -110,7 +111,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "ordering"
             - "target_id"

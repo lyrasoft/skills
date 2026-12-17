@@ -23,6 +23,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "category_id":
@@ -77,7 +78,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "alias"
             - "category_id"
@@ -115,6 +115,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "parent_id":
@@ -169,7 +170,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "alias"
             - "created_by"
@@ -208,6 +208,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "title":
@@ -241,7 +242,6 @@
             type: "int"
             description: "排序"
     keys:
-        primary: "id"
         index:
             - "alias"
             - "code"
@@ -253,6 +253,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "parent_id":
@@ -319,7 +320,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "alias"
             - "created_by"
@@ -334,6 +334,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "title":
@@ -366,14 +367,13 @@
         "params":
             type: "json"
             description: "其他參數"
-    keys:
-        primary: "id"
 
 "pages":
     description: "頁面"
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "category_id":
@@ -425,7 +425,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "alias"
             - "category_id"
@@ -436,6 +435,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "selector":
@@ -462,7 +462,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "expired_at"
             - "sess_id"
@@ -557,6 +556,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "title":
@@ -587,7 +587,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "alias"
             - "created_by"
@@ -613,6 +612,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "parent_id":
@@ -652,7 +652,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "created_by"
             - ["lft", "rgt"]
@@ -682,6 +681,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "username":
@@ -730,7 +730,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "email"
             - "username"
@@ -740,6 +739,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "title":
@@ -782,7 +782,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "created_by"
             - "language"

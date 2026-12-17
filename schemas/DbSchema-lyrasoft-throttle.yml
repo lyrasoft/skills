@@ -6,6 +6,7 @@
     columns:
         "id":
             type: "bigint"
+            primary: true
             serial: true
             description: "ID"
         "key":
@@ -17,7 +18,6 @@
         "expiration":
             type: "int"
     keys:
-        primary: "id"
         index:
             - "expiration"
         unique:
@@ -27,6 +27,7 @@
     columns:
         "id":
             type: "bigint"
+            primary: true
             serial: true
             description: "ID"
         "key":
@@ -40,7 +41,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "expired_at"
         unique:

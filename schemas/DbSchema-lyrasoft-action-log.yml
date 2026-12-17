@@ -5,6 +5,7 @@
     columns:
         "id":
             type: "bigint"
+            primary: true
             serial: true
             description: "ID"
         "session_id":
@@ -53,7 +54,6 @@
             type: "datetime"
             description: "時間"
     keys:
-        primary: "id"
         index:
             - "email"
             - "task"

@@ -6,6 +6,7 @@
     columns:
         "id":
             type: "int"
+            primary: true
             serial: true
             description: "ID"
         "type":
@@ -45,7 +46,6 @@
             type: "json"
             description: "其他參數"
     keys:
-        primary: "id"
         index:
             - "target_id"
 
