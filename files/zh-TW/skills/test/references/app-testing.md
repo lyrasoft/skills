@@ -62,11 +62,9 @@ Host app 的測試從一開始就是整合環境：config、provider 已設定�
 
 ## Controller 測試：模擬登入
 
-- 需要登入的 endpoint（例如 `LoginRequireApi`）未登入時回 401。
 - dispatch 前模擬登入：`AbstractTestApp::$ctx->retrieve(UserService::class)->setCurrentUser($user)`。
   - `UserService` 為 `Lyrasoft\Luna\User\UserService`。
   - `$user->id` 不可為 null；`isLogin()` 即 `id !== null`。
-- request 方法須符合 endpoint 的 `#[Method]`，否則回 405。
 - 登入狀態存在共用 container；測試未登入情境時明確呼叫 `setCurrentUser(null)`，必要時在 `tearDown` 重置。
 
 ## Fixture
