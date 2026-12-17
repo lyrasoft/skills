@@ -60,6 +60,13 @@ Choose the lowest tier that covers the behavior. Tiers 1 and 2 may both use a DB
 - Default tasks: GET `index`, POST/PUT/PATCH `save`, DELETE `delete`.
 - Do not assert full HTML in unit tests; test layouts and templates at tier 2.
 
+## Controller tests: login simulation
+
+- Simulate login before dispatching: `AbstractTestApp::$ctx->retrieve(UserService::class)->setCurrentUser($user)`.
+  - `UserService` is `Lyrasoft\Luna\User\UserService`.
+  - `$user->id` must not be null; `isLogin()` is `id !== null`.
+- Login state lives in the shared container. For logged-out scenarios, call `setCurrentUser(null)` explicitly, and reset it in `tearDown` when needed.
+
 ## Fixtures
 
 - Do not use names, routes, or config specific to other projects in tests.
