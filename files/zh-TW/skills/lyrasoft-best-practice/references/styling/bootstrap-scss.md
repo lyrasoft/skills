@@ -2,9 +2,12 @@
 
 使用 Bootstrap 時，優先透過 SCSS 變數與 Sass 函式客製化，再重新編譯，而非覆蓋編譯後的 CSS。
 
-## 修改變數
+## 變數
 
-變數需寫在 `@import "bootstrap/scss/..."` 之前；Bootstrap 的預設變數可在 `bootstrap/scss/_variables.scss` 搜尋。
+- 優先使用覆蓋 Bootstrap 變數的方式進行客製化。
+- 需寫在 `@import "bootstrap/scss/..."` 之前才會覆蓋 `!default`。
+- utilities / spacers 等變數擴充則需寫在 `@import "bootstrap/scss/maps"` 後。
+- 自訂專案變數也一樣統一放 `_variables.scss`，不要自己建立檔案，除非是單頁內部使用的變數。
 
 ```scss
 // Bad: 變數寫在 Bootstrap import 之後，不會生效
@@ -170,12 +173,8 @@ a {
 // 開頭要確保正確 imports
 // _variables.scss
 // ...
-@import "bootstrap/scss/functions";
-@import "bootstrap/scss/variables";
-@import "bootstrap/scss/variables-dark";
-@import "bootstrap/scss/mixins";
-@import "bootstrap/scss/maps";
-@import "bootstrap/scss/utilities";
+
+// Bootstrap @imports ...
 
 // Bad: 直接覆寫，會丟失 Bootstrap 預設的 utilities
 $utilities: (
@@ -198,11 +197,6 @@ $utilities: map-merge(
 擴充間距時使用 `mt-[48px]` 格式，而非 `mt-48px`；map key 中的方括號需跳脫。
 
 ```scss
-// 在 Bootstrap 5.3 載入 maps 和 utilities 前擴充 `$spacers`：
-@import "bootstrap/scss/functions";
-@import "bootstrap/scss/variables";
-@import "bootstrap/scss/variables-dark";
-
 $spacers: map-merge(
   $spacers, 
   (
@@ -216,54 +210,17 @@ $spacers: map-merge(
     "\\[96px\\]": 96px,
   )
 );
-
-@import "bootstrap/scss/maps";
-@import "bootstrap/scss/mixins";
-@import "bootstrap/scss/utilities";
-@import "bootstrap/scss/utilities/api";
 ```
 
 HTML 可使用 `class="mt-[48px]"` 或 `class="mt-md-[48px]"`；編譯後的 CSS 選擇器為 `.mt-\[48px\]`。
 
-## 善用 CSS 變數
+## 其他
 
-```scss
-// Good: 直接使用 CSS 變數
-.foo { color: var(--bs-primary); }
-
-// Bad: rgba() 不接受整組顏色變數
-.foo { background-color: rgba(var(--bs-primary), .5); }
-
-// Good: 使用 -rgb 版本做半透明
-.foo { background-color: rgba(var(--bs-primary-rgb), .5); }
-```
-
-自訂 CSS 變數：
-
-```scss
-$special-color: #D18B3B;
-
-:root {
-  --my-color: #f5f5f5;
-  --banner-bg: #{$primary};
-  --special-color: #{$special-color};
-  --special-color-rgb: #{to-rgb($special-color)};
-}
-```
-
-## Class 命名與組織
-
-見 [CSS / SCSS Best Practices：Class 命名與組織](../organizing/css-scss-organizing.md#class-命名與組織)
-
-## 常見問題
-
-### 按鈕文字變黑色
-
-設計主色較淺時，Bootstrap 會自動把文字轉為黑色。可在 `_variables.scss` 於 Bootstrap import 前降低對比門檻（常用 2.7–3 之間）：
-
-```scss
-$min-contrast-ratio: 2.8;
-```
+- Class 命名與組織見: `../organizing/css-scss-organizing.md#class-命名與組織`
+- 設計主色較淺時，Bootstrap 會自動把文字轉為黑色。可在 `_variables.scss` 於 Bootstrap import 前降低對比門檻（常用 2.7–3 之間）：
+    ```scss
+    $min-contrast-ratio: 2.8;
+    ```
 
 ## 原始文件
 

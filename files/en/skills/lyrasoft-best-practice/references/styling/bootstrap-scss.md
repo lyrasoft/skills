@@ -1,10 +1,13 @@
-# Bootstrap SCSS Best Practices
+# Bootstrap SCSS Best Practice
 
 When using Bootstrap, customize it through SCSS variables and Sass functions, then recompile, rather than overriding the compiled CSS.
 
-## Modify variables
+## Variables
 
-Variables must be declared before `@import "bootstrap/scss/..."`. Search `bootstrap/scss/_variables.scss` for Bootstrap's default variables.
+- Prefer overriding Bootstrap variables for customization.
+- Variables must be declared before `@import "bootstrap/scss/..."` to override `!default`.
+- Extensions for utilities, spacers, and similar variables must be declared after `@import "bootstrap/scss/maps"`.
+- Custom project variables should also be placed in `_variables.scss`; do not create a separate file unless they are used only within one page.
 
 ```scss
 // Bad: the variable is declared after the Bootstrap import and has no effect
@@ -169,12 +172,8 @@ When extending spacers or adding classes with `$utilities`, merge with existing 
 // Ensure the required imports are included at the beginning
 // _variables.scss
 // ...
-@import "bootstrap/scss/functions";
-@import "bootstrap/scss/variables";
-@import "bootstrap/scss/variables-dark";
-@import "bootstrap/scss/mixins";
-@import "bootstrap/scss/maps";
-@import "bootstrap/scss/utilities";
+
+// Bootstrap @imports ...
 
 // Bad: overwrite the map and lose Bootstrap's default utilities
 $utilities: (
@@ -197,11 +196,6 @@ $utilities: map-merge(
 Use the `mt-[48px]` format for custom spacing, not `mt-48px`; escape the brackets in the map key.
 
 ```scss
-// In Bootstrap 5.3, extend `$spacers` before importing maps and utilities
-@import "bootstrap/scss/functions";
-@import "bootstrap/scss/variables";
-@import "bootstrap/scss/variables-dark";
-
 $spacers: map-merge(
   $spacers,
   (
@@ -215,54 +209,17 @@ $spacers: map-merge(
     "\\[96px\\]": 96px,
   )
 );
-
-@import "bootstrap/scss/maps";
-@import "bootstrap/scss/mixins";
-@import "bootstrap/scss/utilities";
-@import "bootstrap/scss/utilities/api";
 ```
 
 In HTML, use `class="mt-[48px]"` or `class="mt-md-[48px]"`; the compiled CSS selector is `.mt-\[48px\]`.
 
-## Make use of CSS variables
+## Other
 
-```scss
-// Good: use CSS variables directly
-.foo { color: var(--bs-primary); }
-
-// Bad: rgba() does not accept a complete color variable
-.foo { background-color: rgba(var(--bs-primary), .5); }
-
-// Good: use the -rgb version for transparency
-.foo { background-color: rgba(var(--bs-primary-rgb), .5); }
-```
-
-Custom CSS variables:
-
-```scss
-$special-color: #D18B3B;
-
-:root {
-  --my-color: #f5f5f5;
-  --banner-bg: #{$primary};
-  --special-color: #{$special-color};
-  --special-color-rgb: #{to-rgb($special-color)};
-}
-```
-
-## Class Naming and Organization
-
-See [CSS / SCSS Best Practices: Class Naming and Organization](../organizing/css-scss-organizing.md#class-naming-and-organization).
-
-## Common issue
-
-### Button text turns black
-
-When the design's primary color is light, Bootstrap automatically changes the text to black. Lower the contrast threshold in `_variables.scss` before importing Bootstrap (commonly to a value between 2.7 and 3):
-
-```scss
-$min-contrast-ratio: 2.8;
-```
+- See [CSS / SCSS Class Naming and Organization](../organizing/css-scss-organizing.md#class-naming-and-organization).
+- If the design's primary color is light, Bootstrap automatically changes the text to black. Lower the contrast threshold in `_variables.scss` before importing Bootstrap (usually a value between 2.7 and 3):
+    ```scss
+    $min-contrast-ratio: 2.8;
+    ```
 
 ## Original sources
 
