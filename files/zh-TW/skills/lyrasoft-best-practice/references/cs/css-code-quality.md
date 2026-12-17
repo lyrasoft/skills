@@ -76,34 +76,22 @@
 
 ### 不要把 div, span 或 icon 當成按鈕
 
-新手常常把 div 或 span 加上 `cursor: pointer`，看起來有手勢圖案，就當作按鈕用。這是錯誤的，按鈕或連結必須是 `a` 或 `button`，除非碰到不得已要模擬點擊的狀況，不然都應該要以正確的標籤作為點擊目標
+按鈕必須是 `a` or `button`，不要用 div 或 span 當作按鈕
 
 錯誤
 
-把 icon 拿來當作按鈕，綁定 JS
-
 ```html
-<div>
-    <span class="far fa-star" data-task="favorite" style="cursor: pointer"></span>
-</div>
-```
+<!-- Bad -->
+<div><span class="far fa-star" data-task="favorite" style="cursor: pointer"></span></div>
 
-正確
-
-用 `a` or `button` 包住 icon，JS 效果應該由 a or button 觸法
-
-```html
-<a href="javascript://" data-task="favorite">
-    <span class="far fa-star"></span>
-</a>
-<button type="button" data-task="favorite">
-    <span class="far fa-star"></span>
-</button>
+<!-- Good -->
+<a href="javascript:void(0)" data-task="favorite"><span class="far fa-star"></span></a>
+<button type="button" data-task="favorite"><span class="far fa-star"></span></button>
 ```
 
 ### `label` 要可以點擊觸發 `input`
 
-label 應該要有 `for` 並對應一個 input `id`，這樣 label 點擊時，可以 focus input
+label 應該要有 `for` to input `id`
 
 ```html
 <div class="form-group">
@@ -116,7 +104,7 @@ label 應該要有 `for` 並對應一個 input `id`，這樣 label 點擊時，�
 
 部落格文章、新聞文章等，或靜態頁面如關於我們、隱私條款，如果是純文章形式，用 css 去控制 `p, ul, ol, img` 等樣式，不使用任何 class。這樣之後才能正常更換內文。
 
-錯誤：對段落文章內文下了一堆 class
+Bad:
 
 ```html
 <div class="article-content">
@@ -128,8 +116,7 @@ label 應該要有 `for` 並對應一個 input `id`，這樣 label 點擊時，�
 </div>
 ```
 
-
-正確：僅用 CSS 控制段落文字樣式
+Good:
 
 ```html
 <div class="article-content">
@@ -161,49 +148,6 @@ label 應該要有 `for` 並對應一個 input `id`，這樣 label 點擊時，�
 
 
 ## CSS 樣式常見錯誤
-
-### 不要對基本元素直接下樣式
-
-錯誤
-
-直接對 `a > i` 或 `a > span` 下樣式，造成全站的 icon 都被掃到，後面的人根本無法開發，也不能改，因為根本找不到哪裡有用到。
-
-這種寫法跟神諭沒兩樣，後面工程師根本救不了，請不要這樣寫。
-
-```scss
-a {
-  color: $link-color;
-
-  i {
-    color: $gray-500;
-  }
-
-  span {
-    opacity: .5;
-  }
-}
-```
-
-
-正確
-
-a 連結本身的樣式請直接修改 Bootstrap 變數就好，下面的 i 與 span 請依照個別頁面的需求加 class
-
-```scss
-a {
-  i.spinner-icon {
-    // ...
-  }
-}
-
-// OR
-
-.l-main-nav .nav-link {
-  i {
-    // ...
-  }
-}
-```
 
 ### 不要把 Bootstrap 已有的樣式全部手寫到 CSS 內覆蓋
 
@@ -411,7 +355,7 @@ $colors: map-merge($colors, (
 
 特定區塊專屬的樣式，不要直接寫在內建標準 class 上，會造成全域污染
 
-```
+```scss
 .mb-lg-3 {
   color: red;
   border: 1px solid blue;
@@ -422,7 +366,7 @@ $colors: map-merge($colors, (
 
 另外命名專屬的 class
 
-```
+```scss
 .c-tag-badge {
   color: red;
   border: 1px solid blue;
@@ -437,64 +381,6 @@ $colors: map-merge($colors, (
   border-bottom: ...;
   box-shadow: ...;
 } 
-```
-
-### 不要把 `col` 下在元件本體上
-
-`row` or `col-*` 會附加額外的 Padding，會破壞你原本的樣式。元件或卡片本身請獨立編寫，不要跟 col 混在一起。用來當做 col 的 div 請獨立做好自己排版的職責就可
-
-錯誤: col 與 card 放在同一個元素上
-
-```
-<div class="row">
-    <div class="col-4 card">
-        <div class="card-body"></div>
-    </div>
-    <div class="col-4 card">
-        <div class="card-body"></div>
-    </div>
-</div>
-```
-
-正確: 分開設定
-
-```
-<div class="row">
-    <div class="col-4">
-        <div class="card">
-            <div class="card-body"></div>
-        </div>
-    </div>
-    <div class="col-4">
-        <div class="card">
-            <div class="card-body"></div>
-        </div>
-    </div>
-</div>
-```
-
-### 全版 div 不需要 col-12
-
-滿版的 div 不需要刻意加 row & col
-
-錯誤
-
-```
-<div class="row">
-    <div class="col-12">
-        ...
-    </div>
-</div>
-```
-
-正確
-
-直接放 div 就好
-
-```
-<div>
-    ...
-</div>
 ```
 
 ### 新按鈕類型，不要全部自己重寫
@@ -579,7 +465,6 @@ $colors: map-merge($colors, (
 </div>
 ```
 
-
 正確
 
 基本上來說，請盡量維持原本的 BS HTML 結構
@@ -630,50 +515,6 @@ $colors: map-merge($colors, (
 ```
 
 這樣就可以維持基礎表單樣式與特殊表單樣式
-
-### 用太多 me-\* 設定間距
-
-不良
-
-滿滿的手動間距，而且最後一個常常會忘記要設定
-
-```
-<div class="d-flex items">
-    <div class="item me-3">
-    <div class="item me-3">
-    <div class="item me-3">
-    <div class="item">
-</div>
-```
-
-優良
-
-善用 flex gap 設定
-
-```
-<div class="d-flex items gap-3">
-    <div class="item">
-    <div class="item">
-    <div class="item">
-    <div class="item">
-</div>
-```
-
-### 區塊上下間距常常忘了設定
-
-RWD 或是 row 換行時，如果忘了設定上下間距，就會擠在一起。同樣請善用 gap 屬性
-
-若是 row，可以加上 `gy-*` ，就能讓多行的卡片出現上下間距
-
-```
-<div class="row gy-4">
-```
-
-若是一般 flex，同樣也可以用 `gap-*` 設定上下間距
-
-下圖是沒有用 gap，單純手動控制間距，容易忘記上下也要兼顧
-
-改用 `d-flex flex-wrap gap-2` 後，上下左右間距穩定，第一個與最後一個也不會有額外間距出現
 
 ## BEM 命名風格常見錯誤
 

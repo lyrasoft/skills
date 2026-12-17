@@ -12,7 +12,7 @@
 ## Shared composables
 
 - Per-page state: use a regular `useXxx(options)` that creates a new ref on each call (for example, `useListFetcher`).
-- State shared across pages: use `createGlobalState()` ([vueuse](https://vueuse.org/shared/createGlobalState/)) and initialize it only once.
+- State shared across pages: use Vueuse `createGlobalState()` <https://vueuse.org/shared/createGlobalState/> and initialize it only once.
 
 ## File naming and purpose
 
@@ -29,7 +29,7 @@
 - Functions that return stateful content such as refs or methods must be composables.
 - Store wrappers for global core variables are named `store` even when written as composables (with `createGlobalState`), such as `useAuthStore`.
 
-## Service role suffixes (with `use` prefix)
+## Service / Controller naming and organization
 
 - Give each kind of functionality its own composable; do not mix editing, layout, and formatting.
 - `useXxxStore`: low-level globally shared variables.
@@ -37,23 +37,48 @@
 - `useXxxPresenter` or a plain noun (such as `useBreadcrumb`): visual and layout state, similar to a Windwalker ViewModel or `XxxViewService`; usually wrapped with `createGlobalState`.
 - `useXxxController`: corresponds to an API entry point and handles API calls that need to be shared.
 
+## Service role suffixes (with `use` prefix)
+
+Prefer splitting services by role.
+
+- Use “verb + role” or a common noun as a suffix. Other common roles include Presenter, Creator, Accessor, Monitor, Executor, Normalizer, and Builder.
+- Names based on an action noun, such as `AlertNoification` or `ProjectTagging`, are occasionally acceptable, but use them mainly when an *er role is hard to express.
+- Limit generic `*Service` names to avoid god classes.
+- Splitting by role can resolve circular injection: for example, `TaskComposer` can inject `ProjectFinder` and `TaskFinder`, while `ProjectWriter` does not inject `TaskComposer` in return.
+
 ## Directory structure (DDD)
 
-- At the top level of `src/`, use `core`, `features`, and `shared`, then subdirectories by domain.
-- `core/`: shared site-wide or initialization code; without it the whole site will not load (such as `core/main/`, `core/api/`, `core/events/`).
-- `features/`: specific to a feature or domain; removing it leaves other features operational (such as `features/user/`, `features/project/`, `features/product/`, `features/order/`, `features/my/`).
-- `shared/`: stateless libraries; do not put controllers / services / stores here. Without them, pages still load but some functionality may fail (such as `shared/datetime/`, `shared/lifecycle/`, `shared/routing/`, `shared/string/`).
-- Other top-level directories: `enum/`, `components/` (shared components), `views/`, `types/`, `theme/`.
-- When a domain has many files, further divide it by `composable/`, `store/`, or subdomain (`edit/`, `display/`, `auth/`).
-- Files of different types can be placed directly in the same domain directory; there is no need to divide them into subdirectories first:
+Organize the services directories by real-world entity (domain).
 
 ```
-features/flower/
-├── useFlower.ts
-├── flower.formatter.ts
-├── useFlowerController.ts
-└── v-flower.ts
+src/
+# Core directories
+├── components/
+├── enum/
+├── types/
+├── views/
+├── theme/
+
+# Services directories
+├── core/
+│   ├── api/          （useApiFetcher / createApiState）
+│   └── auth/         （useAuthStore / useUser）
+├── features/
+│   ├── project/      （useProjectcontroller / useProjectPresenter / project.helpers.ts）
+│   └── task/         （useTaskComposer / useTaskScroller / useTaskController）
+└── shared/
+    ├── currency/     （useCurrency / currency.formatter.ts / v-currency.ts）
+    ├── form/         （useValidation / v-input-validate.ts）
+    └── utilities/    （array.helpers.ts / str.helpers.ts / date.helpers.ts）
 ```
+
+- At the top level of `src/`, use `core`, `features`, and `shared`, then subdirectories by domain.
+  - `core/`: shared site-wide or initialization code; without it the whole site will not load (such as `core/main/`, `core/api/`, `core/events/`).
+  - `features/`: specific to a feature or domain; removing it leaves other features operational (such as `features/user/`, `features/project/`, `features/product/`, `features/order/`, `features/my/`).
+  - `shared/`: stateless libraries; do not put controllers / services / stores here. Without them, pages still load but some functionality may fail (such as `shared/datetime/`, `shared/lifecycle/`, `shared/routing/`, `shared/string/`).
+- Other top-level directories: `enum/`, `components/` (shared components), `views/`, `types/`, `theme/`.
+- When a domain has many files, further divide it by `composable/`, `store/`, or subdomain (`edit/`, `display/`, `auth/`).
+- Files of different types can be placed directly in the same domain directory; there is no need to divide them into subdirectories first.
 
 ## View files
 

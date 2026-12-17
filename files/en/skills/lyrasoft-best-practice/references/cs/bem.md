@@ -112,66 +112,6 @@ You can also consider treating an element as a new block at the next level:
 
 If you are concerned about block name collisions, see the Namespace section below.
 
-## Do not use an element across blocks
-
-Do not let the hierarchies of two blocks overlap.
-
-Bad:
-
-```html
-<div class="main-section">
-    <header class="header">
-        <div class="main-section__title">
-            <a class="header__link" href="...">
-            </a>
-        </div>
-    </header>
-</div>
-```
-
-Good:
-
-```html
-<div class="main-section">
-    <header class="header">
-        <div class="header__title">
-            <a class="header__link" href="...">
-            </a>
-        </div>
-    </header>
-</div>
-```
-
-## Do not reach down into loops
-
-This makes it difficult to restructure the page.
-
-Bad:
-
-```html
-<div class="l-lesson-list">
-    @foreach($leesons as $lesson)
-    <div class"l-lesson-list__item">
-        <h3 class="l-lesson-list__title">{{ $lesson->getTitle() }}</h3>
-        ...
-    </div>
-    @endforeach
-</div>
-```
-
-Good:
-
-```html
-<div class="l-lesson-list">
-    @foreach($leesons as $lesson)
-    <div class"c-lesson-item">
-        <h3 class="c-lesson-item__title">{{ $lesson->getTitle() }}</h3>
-        ...
-    </div>
-    @endforeach
-</div>
-```
-
 # Namespace
 
 Use Namespace abbreviations to quickly distinguish block characteristics. Common namespaces include:
@@ -277,6 +217,233 @@ If a Wrapper is still needed as well, the container goes outside the wrapper:
 
         </div>
     </div>
+</div>
+```
+
+## Incorrect usage
+
+### Do Not Use the Same Block for an Entire Page or Large Section
+
+Bad:
+
+The entire page uses `home`, which defeats the purpose of splitting the page into blocks.
+
+```html
+<div class="home container">
+    <div class="home__section1">
+        <div class="home__sidebar">
+            <div class="home__latest-articles">
+            </div>
+        </div>
+        <div class="home__body">
+            <div class="home__news-item-list">
+                <div class="home__news-item">
+                    <img class="home__news-item-image" src="...">
+                    <div class="home__news-item-text">...</div>
+                </div>
+                <div class="home__news-item">...</div>
+                <div class="home__news-item">...</div>
+            </div>
+        </div>
+    </div>
+</div>
+```
+
+Good:
+
+Distinguish blocks and elements according to their purpose and section. Start a new block for `news-list` and `news-item` instead of naming everything `news__`; otherwise, it will be difficult to copy and reuse elsewhere.
+
+```html
+<div class="home-page container">
+    <div class="news"> <-- Block
+        <header class="news__header">
+            <h1>Title</h1>
+        </header>
+        <div class="news__sidebar">
+        </div>
+        <div class="news-list"> <-- Block
+            <div class="news-item"> <-- Block
+                <img class="news-item__img" src="..." alt="...">
+                <div class="news-item__text">...</div>
+            </div>
+            <div class="news-item">
+                <img class="news-item__img" src="..." alt="...">
+                <div class="news-item__text">...</div>
+            </div>
+            <div class="news-item">
+                <img class="news-item__img" src="..." alt="...">
+                <div class="news-item__text">...</div>
+            </div>
+        </div>
+    </div>
+</div>
+```
+
+Bad: likewise, do not make every section the same block. For example, with `l-x-sidebar`, do not make everything below it an element. Elements cannot extend independently or be reused by others.
+
+```scss
+.l-x-sidebar {
+  &__title {}
+
+  &__menu {}
+
+  &__notice {}
+}
+```
+
+Good: only items that depend on the block should be elements.
+
+```scss
+.l-x-sidebar {
+  // These elements cannot be removed independently.
+  &__title {}
+  &__icon {}
+  &__overlay {}
+
+  // This menu is a new block with its own elements.
+  .l-x-sidebar-menu {
+    &__header {}
+
+    // Do not extend into a loop; each menu item is its own block.
+    .c-menu-item {}
+  }
+
+  .l-x-sidebar-notice {} // <-- This notice is also a new block.
+}
+```
+
+### Do Not Let a Block Extend into a Loop
+
+This makes it difficult to restructure a page.
+
+Bad:
+
+```html
+<div class="l-lesson-list">
+    @foreach($leesons as $lesson)
+    <div class"l-lesson-list__item"> <-- Do not extend into the loop.
+        <h3 class="l-lesson-list__title">{{ $lesson->getTitle() }}</h3>
+        ...
+    </div>
+    @endforeach
+</div>
+```
+
+Good:
+
+```html
+<div class="l-lesson-list">
+    @foreach($leesons as $lesson)
+    <div class"c-lesson-item"> <-- Start a new block inside the loop.
+        <h3 class="c-lesson-item__title">{{ $lesson->getTitle() }}</h3>
+        ...
+    </div>
+    @endforeach
+</div>
+```
+
+### Do Not Use an Element Across Blocks
+
+Do not let the hierarchies of two blocks overlap.
+
+Bad:
+
+```
+<div class="main-section">
+    <header class="header">
+        <div class="main-section__title"> <-- The block hierarchies overlap.
+            <a class="header__link" href="...">
+            </a>
+        </div>
+    </header>
+</div>
+```
+
+Good:
+
+```
+<div class="main-section">
+    <header class="header">
+        <div class="header__title">
+            <a class="header__link" href="...">
+            </a>
+        </div>
+    </header>
+</div>
+```
+
+### An Element Must Have a Block as Its Parent
+
+Do not create an element without a block.
+
+Bad:
+
+```
+<div class="main-section">
+    <header class="header__wrapper">
+        <div class="header__title">
+            <a class="header__link" href="...">
+            </a>
+        </div>
+    </header>
+</div>
+```
+
+Good:
+
+```
+<div class="main-section">
+    <header class="header">
+        <div class="header__inner">
+            <a class="header__link" href="...">
+            </a>
+        </div>
+    </header>
+</div>
+```
+
+### Avoid Multiple Levels of Elements
+
+Do not use more than one `__` to create multiple levels.
+
+Bad:
+
+```
+<div class="main-section">
+    <header class="header">
+        <div class="header__title">
+            <a class="header__title__link" href="...">
+            </a>
+        </div>
+    </header>
+</div>
+```
+
+Good:
+
+Make them two separate elements instead.
+
+```
+<div class="main-section">
+    <header class="header">
+        <div class="header__title">
+            <a class="header__link" href="...">
+            </a>
+        </div>
+    </header>
+</div>
+```
+
+Or start a new block instead.
+
+```html
+<div class="main-section">
+    <header class="header">
+        <div class="header__title">
+            <a class="header-link" href="...">
+            </a>
+        </div>
+    </header>
 </div>
 ```
 

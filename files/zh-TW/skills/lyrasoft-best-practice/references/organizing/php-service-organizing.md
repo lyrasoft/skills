@@ -2,8 +2,8 @@
 
 ## 基本規則
 
-- Service 統一放在 `Service` 目錄，依 Domain 命名（如 `ProjectService`）
-- 不封裝單純查詢（如只包一層 `findOne`），只封裝帶特定規則的查詢
+- Service 通常用於處理商業邏輯，跨資料表組織等等功能
+- 不封裝單純查詢（如只包一層 `findOne`），但可以封裝帶特定規則的複雜查詢，或查詢基礎物件讓外部再組裝
 
 ## 常用函式命名
 
@@ -23,36 +23,29 @@
 - `query*` 回傳的 Query 可直接 `foreach`，也可繼續 `where` / `order`
 - 需要撈出後再依規則過濾時，用 `Generator`（如 `queryExpiredProjects()` 內 `yield`）組成新 iterator
 
-## 注入規則
+## 命名與組織方式
 
-避免 ProjectService 與 TaskService 互相注入造成循環，以及 `getTasks` 在兩邊重複。
-
-- **從屬關係**：只能由上層注入下層（Task 屬於 Project，由 Project 注入 Task）
-- **依附關係**：依賴者注入被依賴者（Order 依賴 Product，由 Order 注入 Product）
-- **取從屬項目**：在從屬項目的 service 取得（`queryProjectTasks()` 放在 TaskService）
-- **上層聚合**：ProjectService 只在需要聚合時才呼叫 TaskService（如 `getProjectForDashboard()`）
-- TaskService 若必須取得所屬 Project，見「大型專案的處理方式」
-
-## 大型專案的處理方式
-
-當 Service 過大（如 ProjectService、ProjectRunnerService、ProjectTaskService 各有 20 幾個方法，或 read / write 混在一起）時，改用角色命名拆分。命名概念類似 Vue 專案，參考 `vue-service-organizing.md`
+優先使用角色命名拆分。命名概念類似 Vue 專案，參考 `vue-service-organizing.md`
 
 | 角色 | 職責 | 命名範例 |
 | --- | --- | --- |
 | Dispatcher | 協調、組合各動作，分派給 Writer 或 Runner | `ProjectDispatcher` |
 | Finder / Reader / Selector | 複雜篩選、過濾、正規化讀取 | `ProjectFinder`、`ProjectSelector` |
 | Writer / Updater | 複雜資料校驗、關聯寫入 | `ProjectWriter`、`ProjectUpdater` |
+| Manager | 同時要擁有讀與寫才能完成特定動作時 | `TaggingManager`、`MemberManager` |
 | Fetcher | 同 Finder，但讀取遠端 API | `ProjectApiFetcher` |
 | Runner | 非同步、排程、耗時背景作業 | `ProjectRunner`、`ProjectTaskRunner` |
 | Processor | 處理一項行為的動作、進度等 | `LessonProcessor` |
-| Resolver | 將字串正規化或解析為對應項目 | `ShortUrlResolver` |
-| Service / Facade / Composer / Orchestrator | 外層聚合多個 service 的組合功能 | `ProjectService`、`ProjectOrchestrator` |
+| Resolver | 將查詢正規化或解析為對應項目或正規化後保存 | `ShortUrlResolver` |
+| Composer / Orchestrator / Service / Facade | 外層聚合多個 service 的組合功能 | `ProjectService`、`ProjectOrchestrator` |
 | Handler | 處理單一事件，與 DB 無直接關聯 | `ShareHandler`、`ShortCodeHandler` |
 | Validator | 資料驗證 | `PersonalIDValidator` |
 | Formatter / Parser | 資料格式轉換或正規化 | `AddressFormatter` |
 
 - 結尾用「動詞 + 角色」或常見名詞；其他常用角色：Adapter、Creator、Accessor、Monitor、Executor、Normalizer、Builder
-- 拆分後可解決循環注入：TaskService 注入 `ProjectFinder`，ProjectService 只注入 `TaskFinder`
+- 也可接受偶爾使用名詞轉動詞的方式，如 `AlertNoification`、`ProjectTagging`，但建議只用在 *er 難以描述時。
+- 純 `*Service` 命名減少使用，避免出現 god class。
+- 使用角色拆分可解決循環注入問題，例如 `TaskComposer` 可注入 `ProjectFinder`、`TaskFinder` 等，但 `ProjectWriter` 不會反向注入 `TaskComposer`
 
 ## DDD 目錄切割
 

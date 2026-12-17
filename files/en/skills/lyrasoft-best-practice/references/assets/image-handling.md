@@ -7,7 +7,7 @@
   - Large banners, photos, and realistic illustrations: JPG or WebP.
   - Prefer WebP when supported by the target environment; look for a suitable conversion tool.
   - Name downloaded images according to their purpose using `[a-z0-9-]`; do not use their original IDs or numbers.
-- If the user does not have a WebP conversion tool, suggest installing one:
+- If the user does not have a WebP conversion environment, suggest installing any CLI WebP conversion tool:
   - macOS: `brew install webp`
   - Windows: <https://developers.google.com/speed/webp/docs/precompiled?hl=en>
 - Use appropriate image dimensions:

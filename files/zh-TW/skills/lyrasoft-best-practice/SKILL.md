@@ -53,6 +53,7 @@ description: LYRASOFT 專案開發最佳實踐，涵蓋 Windwalker ORM、程式�
 
 - 先確認任務屬於哪個主題，再讀取對應的 reference。
 - 以 Good 寫法為準，遇到 Bad 寫法時說明原因並提供修正方式。
+- 凡出現 🔍 符號的地方，代表建議用關鍵字搜尋遠端文件，包含 Windwalker or Confluence MCP 等。
 - 詳細原理與完整說明依 reference 內的連結查閱，不在回覆中重複長篇內容。
 - 讓結果保持簡潔、清楚，並符合專案慣例。
 

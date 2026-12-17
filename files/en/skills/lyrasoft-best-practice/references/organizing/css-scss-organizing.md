@@ -1,36 +1,8 @@
-# CSS / SCSS Best Practices
+# CSS / SCSS Structure and Organization
 
-- Use Bootstrap 5 as the foundation. Change its variables with SCSS and recompile instead of importing the original CSS and extensively overriding it.
-- Write HTML with a well-structured flex layout.
+- Bootstrap 5 SCSS guidance: `../styling/bootstrap-scss.md`
 
-## Overriding Bootstrap
-
-```scss
-// Bad: directly override component styles and hardcode colors
-.btn-primary {
-  background: #FF6666;
-  border: 1px solid #FF6666;
-  border-radius: 8px;
-}
-
-// Good: override Bootstrap variables in _variables.scss
-$primary: #355B81;
-$btn-border-radius: 8px;
-
-// Good: override styles only when variables cannot be adjusted and the style is definitely shared site-wide
-.btn {
-  transition: ...;
-}
-
-// OK: a small override inside a component is not obviously wrong, but changing a variable is still preferred
-.btn-primary {
-  background: #355B81;
-}
-```
-
-For details, see `../styling/bootstrap-scss.md`.
-
-## Main entry
+## Main entry: main.scss
 
 Load `main.scss` on every page in this order: variables → bootstrap → base → components → layout → pages.
 
@@ -68,6 +40,13 @@ yarn dev # Watch for changes
 - `layout/`: layout styles
 - `pages/`: styles for each page
 
+### Recommended file organization
+
+- Place global styles such as `:root`, `html`, and `body` in `base/base.scss`.
+- Place Bootstrap variables, custom global variables, and design tokens in `_variables.scss`; do not create a separate file for them.
+- Place both overridden and custom components in `components/`.
+- Place extended Bootstrap styles with their respective components in `components/`; do not create a separate `_extended.scss` file.
+
 ## Page wrappers
 
 Windwalker View generates body classes for each page. Use the page's body class to scope its styles and avoid affecting other pages.
@@ -80,6 +59,8 @@ Example body classes for a frontend page: `stage-front module-front-article view
 - Do not use a body class as a BEM block, or it cannot be reused across pages:
   - MVC views usually use a `.view-*` class as the wrapper.
   - Static pages, or initial layouts placed directly in a page, use `.view-page.layout-*` as the wrapper.
+
+Wrapper syntax:
 
 ```scss
 .view-home {
@@ -109,6 +90,8 @@ Example body classes for a frontend page: `stage-front module-front-article view
   }
 }
 ```
+
+Bad/Good examples:
 
 ```scss
 // Bad: the page class affects the whole page, and inner BEM elements cannot be reused across pages

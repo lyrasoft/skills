@@ -2,8 +2,8 @@
 
 ## Basic rules
 
-- Put Services in a `Service` directory and name them by domain (for example, `ProjectService`).
-- Do not wrap simple queries (such as a one-line `findOne`); only wrap queries with specific rules.
+- Services typically handle business logic and coordinate operations across database tables.
+- Do not wrap simple queries (such as a one-line `findOne`); complex queries with specific rules or base query objects for further composition may be wrapped.
 
 ## Common function naming
 
@@ -23,36 +23,29 @@
 - A Query returned by `query*` can be used directly in `foreach` or further constrained with `where` / `order`.
 - If records need to be fetched and then filtered by rules, use a `Generator` (for example, `yield` inside `queryExpiredProjects()`) to create a new iterator.
 
-## Injection rules
+## Naming and organization
 
-Avoid circular injection between ProjectService and TaskService, and avoid implementing `getTasks` in both.
-
-- **Parent-child relationship**: inject only from the parent into the child (Task belongs to Project, so Project injects Task).
-- **Dependency relationship**: the dependent injects the dependency (Order depends on Product, so Order injects Product).
-- **Retrieving child items**: retrieve them from the child item's service (`queryProjectTasks()` belongs in TaskService).
-- **Parent aggregation**: ProjectService should call TaskService only when aggregation is needed (such as `getProjectForDashboard()`).
-- If TaskService must retrieve its parent Project, see “Approach for large projects.”
-
-## Approach for large projects
-
-When a Service becomes too large (for example, ProjectService, ProjectRunnerService, and ProjectTaskService each have more than 20 methods, or read and write operations are mixed), split it by role. The naming concepts are similar to those in Vue projects; see `vue-service-organizing.md`.
+Prefer splitting services by role. The naming concepts are similar to those in Vue projects; see `vue-service-organizing.md`.
 
 | Role | Responsibility | Naming examples |
 | --- | --- | --- |
 | Dispatcher | Coordinates and composes actions; delegates to a Writer or Runner | `ProjectDispatcher` |
 | Finder / Reader / Selector | Complex filtering, selection, and normalization for reads | `ProjectFinder`, `ProjectSelector` |
 | Writer / Updater | Complex data validation and related writes | `ProjectWriter`, `ProjectUpdater` |
+| Manager | Performs an action that requires both reads and writes | `TaggingManager`, `MemberManager` |
 | Fetcher | Like a Finder, but reads from a remote API | `ProjectApiFetcher` |
 | Runner | Asynchronous, scheduled, or time-consuming background work | `ProjectRunner`, `ProjectTaskRunner` |
 | Processor | Actions, progress, and other work for a single operation | `LessonProcessor` |
-| Resolver | Normalizes a string or resolves it to a corresponding item | `ShortUrlResolver` |
-| Service / Facade / Composer / Orchestrator | Combines multiple services at a higher level | `ProjectService`, `ProjectOrchestrator` |
+| Resolver | Normalizes a query, resolves it to a corresponding item, or saves it after normalization | `ShortUrlResolver` |
+| Composer / Orchestrator / Service / Facade | Combines multiple services at a higher level | `ProjectService`, `ProjectOrchestrator` |
 | Handler | Handles a single event and has no direct DB relationship | `ShareHandler`, `ShortCodeHandler` |
 | Validator | Data validation | `PersonalIDValidator` |
 | Formatter / Parser | Data conversion or normalization | `AddressFormatter` |
 
 - Use “verb + role” or a common noun as a suffix. Other common roles include Adapter, Creator, Accessor, Monitor, Executor, Normalizer, and Builder.
-- Splitting services can resolve circular injection: TaskService injects `ProjectFinder`, while ProjectService injects only `TaskFinder`.
+- Names based on an action noun, such as `AlertNoification` or `ProjectTagging`, are occasionally acceptable, but use them mainly when an *er role is hard to express.
+- Limit generic `*Service` names to avoid god classes.
+- Splitting by role can resolve circular injection: for example, `TaskComposer` can inject `ProjectFinder` and `TaskFinder`, while `ProjectWriter` does not inject `TaskComposer` in return.
 
 ## DDD directory organization
 

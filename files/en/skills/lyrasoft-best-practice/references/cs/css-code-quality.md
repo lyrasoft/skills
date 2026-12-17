@@ -8,18 +8,13 @@
         * [`label` Must Be Able to Activate Its `input`](#label-must-be-able-to-activate-its-input)
         * [Avoid Classes on Article Content Elements](#avoid-classes-on-article-content-elements)
     * [Common CSS Styling Mistakes](#common-css-styling-mistakes)
-        * [Do Not Style Basic Elements Directly](#do-not-style-basic-elements-directly)
         * [Do Not Reimplement All Existing Bootstrap Styles in CSS](#do-not-reimplement-all-existing-bootstrap-styles-in-css)
         * [Do Not Duplicate Reusable Styles](#do-not-duplicate-reusable-styles)
     * [Common Bootstrap Mistakes](#common-bootstrap-mistakes)
         * [Do Not Add a Large Number of Variables to `theme-colors`](#do-not-add-a-large-number-of-variables-to-theme-colors)
         * [Do Not Directly Modify Built-in Bootstrap Classes for Non-shared Styles](#do-not-directly-modify-built-in-bootstrap-classes-for-non-shared-styles)
-        * [Do Not Put `col` on the Component Itself](#do-not-put-col-on-the-component-itself)
-        * [A Full-width `div` Does Not Need `col-12`](#a-full-width-div-does-not-need-col-12)
         * [Do Not Rebuild an Entirely New Button Type](#do-not-rebuild-an-entirely-new-button-type)
         * [Do Not Heavily Change the HTML Structure of Form Inputs (or Any Component)](#do-not-heavily-change-the-html-structure-of-form-inputs-or-any-component)
-        * [Avoid Using Too Many `me-*` Classes for Spacing](#avoid-using-too-many-me--classes-for-spacing)
-        * [Do Not Forget Vertical Spacing Between Sections](#do-not-forget-vertical-spacing-between-sections)
     * [Common BEM Naming Mistakes](#common-bem-naming-mistakes)
         * [Do Not Use the Same Block for an Entire Page or Large Section](#do-not-use-the-same-block-for-an-entire-page-or-large-section)
         * [Do Not Let a Block Extend into a Loop](#do-not-let-a-block-extend-into-a-loop)
@@ -75,34 +70,22 @@ Good:
 
 ### Do Not Use a `div`, `span`, or Icon as a Button
 
-Beginners often add `cursor: pointer` to a `div` or `span` and treat it as a button because the pointer cursor appears. This is incorrect: buttons and links must use an `a` or `button` element. Unless there is no other choice but to simulate a click target, always use the appropriate element.
+Buttons must use an `a` or `button` element; do not use a `div` or `span` as a button.
 
 Bad:
 
-Use an icon as a button and bind JavaScript to it.
-
 ```html
-<div>
-    <span class="far fa-star" data-task="favorite" style="cursor: pointer"></span>
-</div>
-```
+<!-- Bad -->
+<div><span class="far fa-star" data-task="favorite" style="cursor: pointer"></span></div>
 
-Good:
-
-Wrap the icon in an `a` or `button`; the JavaScript behavior should be triggered by the `a` or `button`.
-
-```html
-<a href="javascript://" data-task="favorite">
-    <span class="far fa-star"></span>
-</a>
-<button type="button" data-task="favorite">
-    <span class="far fa-star"></span>
-</button>
+<!-- Good -->
+<a href="javascript:void(0)" data-task="favorite"><span class="far fa-star"></span></a>
+<button type="button" data-task="favorite"><span class="far fa-star"></span></button>
 ```
 
 ### `label` Must Be Able to Activate Its `input`
 
-A `label` should have a `for` attribute that matches an `input`'s `id`. This lets users focus the input by clicking the label.
+A `label` should have a `for` attribute matching the `input`'s `id`.
 
 ```html
 <div class="form-group">
@@ -115,7 +98,7 @@ A `label` should have a `for` attribute that matches an `input`'s `id`. This let
 
 For blog posts, news articles, and static pages such as About Us or privacy policy pages, if the content is a plain article, style elements such as `p`, `ul`, `ol`, and `img` with CSS rather than adding classes to the prose elements themselves. This keeps the article content easy to replace later.
 
-Bad: adding many classes to the elements in an article.
+Bad:
 
 ```html
 <div class="article-content">
@@ -127,7 +110,7 @@ Bad: adding many classes to the elements in an article.
 </div>
 ```
 
-Good: use CSS to style the article content elements.
+Good:
 
 ```html
 <div class="article-content">
@@ -158,48 +141,6 @@ Good: use CSS to style the article content elements.
 ```
 
 ## Common CSS Styling Mistakes
-
-### Do Not Style Basic Elements Directly
-
-Bad:
-
-Styling `a > i` or `a > span` directly affects icons across the entire site. It makes future development difficult because developers cannot tell where the styles are being used or safely change them.
-
-This approach is like an oracle: future engineers will have no way to fix it. Do not write CSS this way.
-
-```scss
-a {
-  color: $link-color;
-
-  i {
-    color: $gray-500;
-  }
-
-  span {
-    opacity: .5;
-  }
-}
-```
-
-Good:
-
-For the link's own styles, modify the Bootstrap variables directly. Add classes to the `i` and `span` elements according to the needs of each page.
-
-```scss
-a {
-  i.spinner-icon {
-    // ...
-  }
-}
-
-// OR
-
-.l-main-nav .nav-link {
-  i {
-    // ...
-  }
-}
-```
 
 ### Do Not Reimplement All Existing Bootstrap Styles in CSS
 
@@ -404,7 +345,7 @@ Bad:
 
 Do not put styles specific to a particular section directly on a built-in standard class; this causes global style leakage.
 
-```
+```scss
 .mb-lg-3 {
   color: red;
   border: 1px solid blue;
@@ -415,7 +356,7 @@ Good:
 
 Give the section-specific styles their own class.
 
-```
+```scss
 .c-tag-badge {
   color: red;
   border: 1px solid blue;
@@ -430,64 +371,6 @@ Only styles shared by all components should go on a Bootstrap class, for example
   border-bottom: ...;
   box-shadow: ...;
 }
-```
-
-### Do Not Put `col` on the Component Itself
-
-`row` and `col-*` add extra padding, which can break your existing styles. Write components or cards independently; do not combine them with `col`. The `div` used as a column should have only the responsibility of arranging its own layout.
-
-Bad: `col` and `card` are on the same element.
-
-```
-<div class="row">
-    <div class="col-4 card">
-        <div class="card-body"></div>
-    </div>
-    <div class="col-4 card">
-        <div class="card-body"></div>
-    </div>
-</div>
-```
-
-Good: keep them separate.
-
-```
-<div class="row">
-    <div class="col-4">
-        <div class="card">
-            <div class="card-body"></div>
-        </div>
-    </div>
-    <div class="col-4">
-        <div class="card">
-            <div class="card-body"></div>
-        </div>
-    </div>
-</div>
-```
-
-### A Full-width `div` Does Not Need `col-12`
-
-For a full-width `div`, there is no need to add `row` and `col` just for the sake of it.
-
-Bad:
-
-```
-<div class="row">
-    <div class="col-12">
-        ...
-    </div>
-</div>
-```
-
-Good:
-
-Just use a `div`.
-
-```
-<div>
-    ...
-</div>
 ```
 
 ### Do Not Rebuild an Entirely New Button Type
@@ -622,50 +505,6 @@ The other is to wrap the form in a specific class:
 ```
 
 This lets you maintain both the basic form styles and the custom form styles.
-
-### Avoid Using Too Many `me-*` Classes for Spacing
-
-Bad:
-
-Spacing is set manually everywhere, and the final item is often forgotten.
-
-```
-<div class="d-flex items">
-    <div class="item me-3">
-    <div class="item me-3">
-    <div class="item me-3">
-    <div class="item">
-</div>
-```
-
-Good:
-
-Use flex `gap` to set the spacing.
-
-```
-<div class="d-flex items gap-3">
-    <div class="item">
-    <div class="item">
-    <div class="item">
-    <div class="item">
-</div>
-```
-
-### Do Not Forget Vertical Spacing Between Sections
-
-When responsive layouts or rows wrap, the items can become crowded if vertical spacing is forgotten. Use the `gap` property here as well.
-
-For a row, add `gy-*` to create vertical spacing between cards on multiple rows:
-
-```
-<div class="row gy-4">
-```
-
-For a regular flex layout, use `gap-*` to set vertical spacing as well.
-
-The example below has no `gap`; spacing is controlled manually, so it is easy to forget to account for the vertical spacing too.
-
-After switching to `d-flex flex-wrap gap-2`, spacing remains consistent in both directions, and there is no extra space before the first item or after the last.
 
 ## Common BEM Naming Mistakes
 

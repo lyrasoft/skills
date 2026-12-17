@@ -12,7 +12,7 @@
 ## 共用 composable
 
 - 每頁獨立狀態：一般 `useXxx(options)`，每次呼叫建立新 ref（如 `useListFetcher`）
-- 跨頁面共用狀態：`createGlobalState()`（[vueuse](https://vueuse.org/shared/createGlobalState/)），只初始化一次
+- 跨頁面共用狀態：Vueuse `createGlobalState()` <https://vueuse.org/shared/createGlobalState/>，只初始化一次
 
 ## 檔案命名與用途
 
@@ -29,7 +29,7 @@
 - 回傳 ref / methods 等有狀態內容者，必須放 composable
 - 全域核心變數的 store 包裝器即使用 composable 寫法（`createGlobalState`），仍命名為 `store`（如 `useAuthStore`）
 
-## Service 角色後綴（`use` 開頭）
+## Service / Controller 命名與組織方式
 
 - 每種功能各自一個 composable，不混用編輯、版面、格式化
 - `useXxxStore`：底層全域共用變數
@@ -37,23 +37,48 @@
 - `useXxxPresenter` 或純名詞（如 `useBreadcrumb`）：視覺與版面狀態，類似 Windwalker 的 ViewModel 或 `XxxViewService`；通常以 `createGlobalState` 包裝
 - `useXxxController`：對照 API 入口，處理需共用的 API 呼叫
 
+## Service 角色後綴（`use` 開頭）
+
+優先使用角色命名拆分。
+
+- 結尾用「動詞 + 角色」或常見名詞；其他常用角色：Presenter、Creator、Accessor、Monitor、Executor、Normalizer、Builder
+- 也可接受偶爾使用名詞轉動詞的方式，如 `AlertNoification`、`ProjectTagging`，但建議只用在 *er 難以描述時。
+- 純 `*Service` 命名減少使用，避免出現 god class。
+- 使用角色拆分可解決循環注入問題，例如 `TaskComposer` 可注入 `ProjectFinder`、`TaskFinder` 等，但 `ProjectWriter` 不會反向注入 `TaskComposer`
+
 ## 目錄結構（DDD）
 
+依現實世界實體（Domain）切分 services 目錄。
+
+```
+src/
+# 核心目錄
+├── components/
+├── enum/
+├── types/
+├── views/
+├── theme/
+
+# services 目錄
+├── core/
+│   ├── api/          （useApiFetcher / createApiState）
+│   └── auth/         （useAuthStore / useUser）
+├── features/
+│   ├── project/      （useProjectcontroller / useProjectPresenter / project.helpers.ts）
+│   └── task/         （useTaskComposer / useTaskScroller / useTaskController）
+└── shared/
+    ├── currency/     （useCurrency / currency.formatter.ts / v-currency.ts）
+    ├── form/         （useValidation / v-input-validate.ts）
+    └── utilities/    （array.helpers.ts / str.helpers.ts / date.helpers.ts）
+```
+
 - 頂層 `src/`：`core`、`features`、`shared`，其下再依 domain 分子目錄
-- `core/`：全站共用或初始化；缺少時全站打不開（如 `core/main/`、`core/api/`、`core/events/`）
-- `features/`：功能或 domain 專屬；移除後其他功能仍可運作（如 `features/user/`、`features/project/`、`features/product/`、`features/order/`、`features/my/`）
-- `shared/`：無狀態函式庫，不放 controller / service / store；缺少時頁面仍可開，只是部分失效（如 `shared/datetime/`、`shared/lifecycle/`、`shared/routing/`、`shared/string/`）
+  - `core/`：全站共用或初始化；缺少時全站打不開（如 `core/main/`、`core/api/`、`core/events/`）
+  - `features/`：功能或 domain 專屬；移除後其他功能仍可運作（如 `features/user/`、`features/project/`、`features/product/`、`features/order/`、`features/my/`）
+  - `shared/`：無狀態函式庫，不放 controller / service / store；缺少時頁面仍可開，只是部分失效（如 `shared/datetime/`、`shared/lifecycle/`、`shared/routing/`、`shared/string/`）
 - 其他頂層目錄：`enum/`、`components/`（共用元件）、`views/`、`types/`、`theme/`
 - domain 檔案過多時，可再依 `composable/`、`store/` 或子 domain（`edit/`、`display/`、`auth/`）細分
 - 同一 domain 目錄可直接混放不同類型的檔案，不必先細分子目錄：
-
-```
-features/flower/
-├── useFlower.ts
-├── flower.formatter.ts
-├── useFlowerController.ts
-└── v-flower.ts
-```
 
 ## View 檔案
 

@@ -53,6 +53,7 @@ Provide shared development best practices for LYRASOFT projects so developers ca
 
 - Identify the task's topic first, then read the corresponding reference.
 - Follow the Good examples; when encountering a Bad approach, explain why and provide a correction.
+- Wherever 🔍 appears, searching remote documentation by keyword is recommended, using tools such as the Windwalker or Confluence MCP.
 - Consult links in the references for detailed reasoning and full explanations rather than repeating long material in the response.
 - Keep results concise, clear, and consistent with project conventions.
 

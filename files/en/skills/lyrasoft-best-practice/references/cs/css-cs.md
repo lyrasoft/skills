@@ -1,169 +1,41 @@
 # CSS / SCSS Code Style
 
-# Introduction
+## Introduction
 
 LYRASOFT SCSS coding style follows the [Airbnb CSS/Sass Styleguide](https://github.com/airbnb/css).
 
-The guidance below supplements the Airbnb rules. Since much of the second half of the Airbnb CSS/Sass Styleguide is advisory rather than mandatory, some of our additions may conflict with it.
+The guidance below provides additional recommendations beyond the Airbnb rules.
 
-# Syntax and formatting
+## Syntax and formatting
 
-## Indentation
-
-Use 2 spaces for indentation in all CSS, SASS, and LESS files.
-
-Four spaces are acceptable when writing CSS in HTML or PHP, since our HTML / PHP uses four-space indentation. This follows the same rule as `php-cs.md`.
-
-## Rule declarations
-
-Each rule declaration must be on its own line.
-
-```css
-/* Correct */
-.example {
-  color: #000;
-  visibility: hidden;
-}
-
-/* Incorrect - written on the same line */
-.example {color: #000; visibility: hidden;}
-```
-
-## Alignment
-
-### Selectors and declarations
-
-The opening brace must be on the same line as the selector and preceded by one space. The closing brace must appear on its own line after the last property, at the same indentation level as the opening brace.
-
-```css
-/* Correct */
-.example {
-  color: #fff;
-}
-
-/* Incorrect - closing brace is misplaced and incorrectly indented */
-.example {
-  color: #fff;
-  }
-```
-
-Put each selector on its own line, with the last selector on the same line as the opening brace:
-
-```css
-.foo,
-.foo-bar,
-.baz {
-  display: block;
-}
-```
-
-### Prefix alignment
-
-For cross-browser engine declarations, it is recommended (but not required) to use spaces to align indentation, for example:
-
-```css
-.foo {
-  -webkit-border-radius: 3px;
-     -moz-border-radius: 3px;
-          border-radius: 3px;
-}
-```
-
-## HEX values
-
-HEX values should be lowercase and use the shortest possible notation:
-
-```css
-/* Correct */
-.example {
-  color: #eee;
-}
-
-/* Incorrect */
-.example {
-  color: #EEEEEE;
-}
-```
-
-## Units for zero values
-
-Do not specify a unit for a zero value.
-
-```css
-/* Correct */
-.example {
-   padding: 0;
-}
-
-/* Incorrect - uses a unit */
-.example {
-   padding: 0px;
-}
-```
-
-# Naming patterns
-
-Airbnb recommends BEM or OOCSS naming. Their implementation may differ as shown below, using `card` as an example:
-
-BEM style:
-
-```css
-.listing-card { }
-.listing-card--blue { }
-.listing-card__title { }
-.listing-card__body { }
-```
-
-OOCSS style:
-
-```css
-.listing-card { }
-.listing-card.card--blue { }
-.listing-card .card-title { }
-.listing-card .card-body { }
-```
-
-We currently recommend BEM as the primary style and OOCSS when BEM cannot be used. See our BEM conventions: [\[CSS\] BEM Concepts and Conventions](https://lyrasoft.atlassian.net/wiki/spaces/MEG/pages/142213177/CSS+BEM)
-
-# SCSS style
-
-Basic SCSS conventions follow Airbnb recommendations, but nesting beyond three levels is allowed. We primarily develop websites rather than reusable libraries; HTML in most large projects is extremely complex and deeply nested, and three nesting levels are insufficient for OOCSS/BEM styles. This can easily cause website elements to affect one another.
-
-The following Bootstrap example uses multiple levels of child selectors (`>`) in some complex, deeply nested components (such as dropdowns) to ensure that the correct elements are selected.
-
-```css
-.navbar-expand {
-  @each $breakpoint in map-keys($grid-breakpoints) {
-
-    &#{$infix} {
-      // ...
-
-      @include media-breakpoint-up($next) {
-        .navbar-nav {
-          flex-direction: row;
-
-          .dropdown-menu-right {
-            right: 0;
-            left: auto; // Reset the default from `.dropdown-menu`
-          }
-        }
-
-        // For nesting containers, have to redeclare for alignment purposes
-        > .container,
-        > .container-fluid {
-          flex-wrap: nowrap;
-        }
-
-        // ...
-      }
+- Use 2 spaces consistently for indentation in all CSS, SASS, and LESS files.
+- Four spaces are acceptable when CSS is written inside HTML or PHP.
+- Declare every block across multiple lines and avoid one-line syntax such as `.example {color: #000; visibility: hidden;}`.
+- Put each selector on its own line. The final selector and the opening brace may be on the same line:
+    ```css
+    .foo,
+    .foo-bar,
+    .baz {
+      display: block;
     }
-  }
-}
-```
+    ```
+- For cross-browser vendor prefix declarations, align the property names:
+    ```css
+    .foo {
+      -webkit-border-radius: 3px;
+         -moz-border-radius: 3px;
+              border-radius: 3px;
+    }
+    ```
 
-Most ordinary components can be kept within five levels. Optimize hierarchy and structure as much as possible to keep the code readable. Consider the following rules:
+- HEX values should use lowercase letters and the shortest possible shorthand, for example `#eee`.
+- Do not add units to zero values.
 
-The first level is the component entry selector. A self-contained section that needs its own styles is called a component; all its styles should be nested inside it:
+## SCSS style
+
+Follow the basic SCSS conventions recommended by Airbnb, although nesting of up to 4–5 levels is allowed.
+
+The first level is usually the component entry selector. A section that needs independent styling is called a component, and all of its styles should be wrapped inside the component:
 
 ```scss
 header.main-header {
@@ -175,7 +47,7 @@ section.feature {
 }
 ```
 
-Within a component entry, class and element selectors should be no more than three levels deep:
+Within a component entry, class and element selectors should be nested no more than three levels deep:
 
 ```scss
 header.main-header {
@@ -189,7 +61,7 @@ header.main-header {
 }
 ```
 
-For subsequent selectors, use only pseudo-element selectors (`::`) or the `&` selector to change styles for different states.
+Subsequent selectors should use only pseudo-class selectors (`::`) or the `&` selector to change styles for different states. The nesting reaches the fourth level here, so it is usually best not to go deeper.
 
 ```scss
 header.main-header {
@@ -213,21 +85,7 @@ header.main-header {
 }
 ```
 
-However, existing classes that change by hierarchy can reduce the number of levels needed. This is the improved structure provided by Bootstrap 4 and later:
-
-```css
-header.main-header {
-  .navbar-nav a.nav-link {
-    // Main menu item
-  }
-
-  a.dropdown-item {
-    // Submenu item
-  }
-}
-```
-
-## Original sources
+### Original sources
 
 (Use Atlassian MCP)
 

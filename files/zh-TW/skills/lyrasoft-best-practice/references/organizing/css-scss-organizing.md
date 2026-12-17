@@ -1,36 +1,8 @@
-# CSS / SCSS Best Practice
+# CSS / SCSS 結構與組織方式
 
-- 使用 Bootstrap 5 作為基底，並用 SCSS 改寫變數後重新編譯，不引入原始 CSS 再大量覆蓋。
-- 使用良好的 flex 結構編寫 HTML。
+- Bootstrap 5 SCSS 指引: `../styling/bootstrap-scss.md`
 
-## 覆蓋 Bootstrap
-
-```scss
-// Bad: 直接覆蓋元件樣式，且色碼寫死
-.btn-primary {
-  background: #FF6666;
-  border: 1px solid #FF6666;
-  border-radius: 8px;
-}
-
-// Good: 在 _variables.scss 覆蓋 Bootstrap 變數
-$primary: #355B81;
-$btn-border-radius: 8px;
-
-// Good: 變數無法調整、且確定全站共用的樣式才覆蓋
-.btn {
-  transition: ...;
-}
-
-// OK: 元件內少量覆蓋，沒有明顯錯誤，但仍建議優先改變數
-.btn-primary {
-  background: #355B81;
-}
-```
-
-詳細說明: `../styling/bootstrap-scss.md`
-
-## 主要入口
+## 主要入口 main.scss
 
 所有頁面會統一載入 `main.scss`，順序為 variables → bootstrap → base → components → layout → pages。
 
@@ -67,6 +39,13 @@ yarn dev # 監聽修改
 - `components/`：可重複使用的元件樣式
 - `layout/`：版面樣式
 - `pages/`：每個頁面的樣式
+
+### 建議檔案組織
+
+- `:root`, `html`, `body` 等全域樣式放在 `base/base.scss`
+- Bootstrap 變數、自訂 global variables 或 design tokens 等放在 `_variables.scss` 不要自己建立檔案
+- 無論是覆蓋元件或是自訂元件，請放在 `components/` 內
+- 延伸 Bootstrap 樣式請依照元件放置在 `components/` 不要額外建立 `_extended.scss`
 
 ## 頁面包覆
 

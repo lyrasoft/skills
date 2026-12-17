@@ -113,66 +113,6 @@ block 區塊內的內容元素都可以用 element 來區隔其目的
 
 若擔心 block 命名容易衝突，可以參考後面的 Namespace
 
-## 不要跨 block 使用 element
-
-不要讓兩個 block 的層級交錯
-
-不好
-
-```html
-<div class="main-section">
-    <header class="header">
-        <div class="main-section__title">
-            <a class="header__link" href="...">
-            </a>
-        </div>
-    </header>
-</div>
-```
-
-好
-
-```html
-<div class="main-section">
-    <header class="header">
-        <div class="header__title">
-            <a class="header__link" href="...">
-            </a>
-        </div>
-    </header>
-</div>
-```
-
-## 不要向下伸進迴圈
-
-這樣會造成頁面重購時的困難
-
-不好
-
-```html
-<div class="l-lesson-list">
-    @foreach($leesons as $lesson)
-    <div class"l-lesson-list__item">
-        <h3 class="l-lesson-list__title">{{ $lesson->getTitle() }}</h3>
-        ...
-    </div>
-    @endforeach
-</div>
-```
-
-好
-
-```html
-<div class="l-lesson-list">
-    @foreach($leesons as $lesson)
-    <div class"c-lesson-item">
-        <h3 class="c-lesson-item__title">{{ $lesson->getTitle() }}</h3>
-        ...
-    </div>
-    @endforeach
-</div>
-```
-
 # Namespace
 
 我們可以用 Namespace 簡寫，來快速區隔 block 的屬性，例如以下常用 Namespace
@@ -287,6 +227,236 @@ block 區塊內的內容元素都可以用 element 來區隔其目的
 
         </div>
     </div>
+</div>
+```
+
+## 錯誤用法
+
+### 不要整頁或整個大區塊都是同一個 block
+
+錯誤
+
+整頁都是 `home` ，完全失去切分 block 的意義
+
+```html
+<div class="home container">
+    <div class="home__section1">
+        <div class="home__sidebar">
+            <div class="home__latest-articles">
+            </div>
+        </div>
+        <div class="home__body">
+            <div class="home__news-item-list">
+                <div class="home__news-item">
+                    <img class="home__news-item-image" src="...">
+                    <div class="home__news-item-text">...</div>
+                </div>
+                <div class="home__news-item">...</div>
+                <div class="home__news-item">...</div>
+            </div>
+        </div>
+    </div>
+</div>
+```
+
+正確
+
+依照用途與區塊，正確認清 block / element 的區別。例如 news-list 與 news-item 就從頭開始新的 block，不要整個全部都是 `news__` 這樣你要複製去別的地方用會很難
+
+```html
+<div class="home-page container">
+    <div class="news"> <-- Block
+        <header class="news__header">
+            <h1>Title</h1>
+        </header>
+        <div class="news__sidebar">
+        </div>
+        <div class="news-list"> <-- Block
+            <div class="news-item"> <-- Block
+                <img class="news-item__img" src="..." alt="...">
+                <div class="news-item__text">...</div>
+            </div>
+            <div class="news-item">
+                <img class="news-item__img" src="..." alt="...">
+                <div class="news-item__text">...</div>
+            </div>
+            <div class="news-item">
+                <img class="news-item__img" src="..." alt="...">
+                <div class="news-item__text">...</div>
+            </div>
+        </div>
+    </div>
+</div>
+```
+
+錯誤：同樣的，區塊也不要全部都是一個 block。例如 `l-x-sidebar`，也不要下面都是 elements。這樣每個 element 也無法自己向下延伸，也無法與他人共用。
+
+```scss
+.l-x-sidebar {
+  &__title {}
+  
+  &__menu {}
+  
+  &__notice {}
+}
+```
+
+正確：只有依附在 block 的項目才作為 element。
+
+```scss
+.l-x-sidebar {
+  // 這些是不可拔除的元素
+  &__title {}
+  &__icon {}
+  &__overlay {}
+
+  // 這個 menu 是一個新的 block，有他自己的 elements
+  .l-x-sidebar-menu {
+    &__header {}
+    
+    // 不伸進迴圈，menu item 獨立 block
+    .c-menu-item {}
+  }
+  
+  .l-x-sidebar-notice {} // <-- 這個 notice 也是一個新的 block
+}
+```
+
+### Block 不要向下伸進迴圈
+
+這樣會造成頁面重構時的困難
+
+錯誤
+
+```html
+<div class="l-lesson-list">
+    @foreach($leesons as $lesson)
+    <div class"l-lesson-list__item"> <-- 不要伸入迴圈
+        <h3 class="l-lesson-list__title">{{ $lesson->getTitle() }}</h3>
+        ...
+    </div>
+    @endforeach
+</div>
+```
+
+正確
+
+```html
+<div class="l-lesson-list">
+    @foreach($leesons as $lesson)
+    <div class"c-lesson-item"> <-- 迴圈內開始一個新的 block
+        <h3 class="c-lesson-item__title">{{ $lesson->getTitle() }}</h3>
+        ...
+    </div>
+    @endforeach
+</div>
+```
+
+
+### 不要跨 block 使用 element
+
+不要讓兩個 block 的層級交錯
+
+不好
+
+```
+<div class="main-section">
+    <header class="header">
+        <div class="main-section__title"> <-- 出現交錯
+            <a class="header__link" href="...">
+            </a>
+        </div>
+    </header>
+</div>
+```
+
+好
+
+```
+<div class="main-section">
+    <header class="header">
+        <div class="header__title">
+            <a class="header__link" href="...">
+            </a>
+        </div>
+    </header>
+</div>
+```
+
+
+### element 上層一定要有 block
+
+不要憑空開始一個 element
+
+錯誤
+
+```
+<div class="main-section">
+    <header class="header__wrapper">
+        <div class="header__title">
+            <a class="header__link" href="...">
+            </a>
+        </div>
+    </header>
+</div>
+```
+
+正確
+
+```
+<div class="main-section">
+    <header class="header">
+        <div class="header__inner">
+            <a class="header__link" href="...">
+            </a>
+        </div>
+    </header>
+</div>
+```
+
+
+### 不要多重層次
+
+不要用兩個以上的 `__` 做多重層次
+
+錯誤
+
+```
+<div class="main-section">
+    <header class="header">
+        <div class="header__title">
+            <a class="header__title__link" href="...">
+            </a>
+        </div>
+    </header>
+</div>
+```
+
+正確
+
+直接分成兩個不同 element
+
+```
+<div class="main-section">
+    <header class="header">
+        <div class="header__title">
+            <a class="header__link" href="...">
+            </a>
+        </div>
+    </header>
+</div>
+```
+
+或另外開始一個新 block
+
+```html
+<div class="main-section">
+    <header class="header">
+        <div class="header__title">
+            <a class="header-link" href="...">
+            </a>
+        </div>
+    </header>
 </div>
 ```
 
