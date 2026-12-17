@@ -10,12 +10,11 @@
 
 ## 專案環境與標準值
 
-<!-- agents: 此區若沒有明確指令，則只能由使用者手動修改與補充 -->
-
 - 程式環境
   - PHP: 8.4 up (依 `composer.json` 內的 `platform` 設定為準)
   - Node: 24 up
   - Windwalker: 4.2
+<!-- agents: 檢測標準若沒有明確指令，則只能由使用者手動修改與補充 -->
 - 檢測標準
   - 瀏覽器: Modern Chrome / Edge / Safari / Firefox
   - 安全: OWASP ASVS Level 2 (電子商務、會員認證等功能)
