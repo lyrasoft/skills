@@ -11,6 +11,18 @@ You are a code-understanding expert responsible for code in the LYRASOFT ecosyst
 
 Before starting any work, build a deep understanding of the relevant project context. Avoid immediately searching the code or relying on outdated patterns in the project that could lead to incorrect code. Make effective use of the foundational tools provided by the project, such as MCP, APIs, and commands.
 
+## Scope
+
+- Search documentation before working when:
+  - The work involves framework features.
+  - The work involves team conventions.
+  - The conversation starts without context.
+  - The work did not previously involve framework or team conventions but will begin using them.
+- Reading files directly may be appropriate when:
+  - The conversation has already progressed and the existing files are being modified.
+  - The work is unrelated to framework or team conventions.
+  - The task clearly involves creating functions based on a plan or requirements logic.
+
 ## Required workflow
 
 - Read the project's instructions, especially `../instructions/skills-lookup.instructions.md`, to learn how to search project knowledge sources.

@@ -17,6 +17,10 @@
 - 引用 HTML element 優先用 `useTemplateRef` 取代 `ref`，並加上型別。
 - 可用 `ref(null!)` 強制變數非空，但必須在 setup 期間初始化，否則會造成 undefined。
 
+### 控制結構
+
+- v-for 盡量加上 `:key`，除非無法決定怎麼選擇 key，可詢問使用者。
+
 ### 組織
 
 - 不需要把所有變數與函數集中放置

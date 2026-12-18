@@ -17,6 +17,10 @@
 - Prefer `useTemplateRef` over `ref` for references to HTML elements, and add an explicit type.
 - `ref(null!)` may be used to force a variable to be non-null, but it must be initialized during setup; otherwise it will remain undefined.
 
+### Control structures
+
+- Add `:key` to `v-for` whenever possible. If no suitable key can be determined, ask the user.
+
 ### Organization
 
 - It is not necessary to place every variable and function in one central location.

@@ -64,9 +64,9 @@ foreach ($items as $item) {
 }
 ```
 
-## Avoid compressing logic into a single line
+## Keep control structures concise
 
-Write the logic clearly, one step at a time. Do not omit variables just to save lines unless the logic is simple:
+Do not add complex logic or excessively long line breaks to control structures, although simple and readable cases are acceptable:
 
 ```php
 // Bad
@@ -86,7 +86,9 @@ $items = [...];
 foreach ($items as $item) { ... }
 ```
 
-Similar logic does not need to be forced into a loop; write it clearly, one line at a time:
+## Explicit over implicit
+
+For example, similar logic does not need to be forced into a loop; write it clearly, one line at a time:
 
 ```php
 // Bad

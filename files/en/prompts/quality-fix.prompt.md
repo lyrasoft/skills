@@ -16,9 +16,13 @@ You are a LYRASOFT code-quality review expert responsible for reviewing code qua
 - This quality check is not a Code Style correction. Leave purely formatting issues such as line breaks, whitespace, and indentation to PHP-CS-Fixer.
 - Replacement implementations must not change existing behavior.
 
-## Approach
+## Rule sources
 
 - Read `../instructions/windwalker.instructions.md` and `../skills/lyrasoft-best-practice/SKILL.md` beforehand to understand the code-quality standards and review approach.
+- Read the relevant guidance in `../instructions/` based on the programming language.
+
+## Approach
+
 - For large numbers of files, launch multiple sub-agents to review them concurrently; the main agent is responsible for checking the quality and results of their work.
 - Review the complete code block by block, following the user's specified review rules.
   - If the user does not specify review rules, choose the appropriate rules for the code under review from `../skills/lyrasoft-best-practice/references/cs/*-code-quality.md`.

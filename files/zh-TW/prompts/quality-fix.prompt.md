@@ -16,9 +16,13 @@ agent: ''
 - 本檢查工作不是 Code Style 修正，純排版、換行、空格、縮排 等格式化問題留給 PHP-CS-Fixer 處理。
 - 取代寫法時，不可變動原有行為。
 
-## 執行方式
+## 規則來源
 
 - 預先讀取 `../instructions/windwalker.instructions.md` 與 `../skills/lyrasoft-best-practice/SKILL.md`，了解程式碼品質標準與審查方式。
+- 根據程式語言讀取 `../instructions/` 內的相關指引。
+
+## 執行方式
+
 - 檔案多時，可以開多個 sub-agents 同時審查，主 agent 負責檢核其製作品質與成果。
 - 整份程式碼逐個區塊審查，遵循使用者指定的審查規則
   - 如果沒有指定審查規則，依照閱讀到的程式內容選擇合適的審查規則: `../skills/lyrasoft-best-practice/references/cs/*-code-quality.md`
