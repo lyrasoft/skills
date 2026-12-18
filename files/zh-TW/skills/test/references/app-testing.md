@@ -2,13 +2,6 @@
 
 Host app 的測試從一開始就是整合環境：config、provider 已設定好，不需另外指定 `phpunit.app.xml`，也不需重新組裝 provider。
 
-## 自動重置（所有層級皆適用）
-
-- 有需要 database 的 TestCase 開始時：refresh migration。
-  - 只有第一次跑到需要 database 的測試時才會執行 migration。
-- 每個 test method 開始前：truncate tables。
-- 測試不需自行建表或清資料；也不依賴前一個測試留下的資料。
-
 ## 層級
 
 挑選能涵蓋行為的最低層級。1、2 都可能用到 DB。
@@ -29,6 +22,14 @@ Host app 的測試從一開始就是整合環境：config、provider 已設定�
 - `Traits/ServiceAwareTestTrait`：每個測試類別一個 child container；提供 `make()`、`retrieve()`、`call()`；需先備妥 `AbstractTestApp::$ctx`（或 `$sharedCtx`），不負責 boot。
 - `Traits/ControllerTestTrait`：`dispatchController()` 接收 controller、input 或 request、方法參數；需先備妥 app context。
 - `Traits/InMemoryDatabaseTestTrait`、`Traits/DatabaseTestTrait`：見 `database-testing.md`。
+
+## 自動重置（所有層級皆適用）
+
+- 有需要 database 的 TestCase 開始時：refresh migration。
+  - 只有第一次跑到需要 database 的測試時才會執行 migration。
+- 每個 test method 開始前：truncate tables。
+- 測試不需自行建表或清資料；也不依賴前一個測試留下的資料。
+- DB 測試指引: `./database-testing.md`
 
 ## 各層斷言
 
@@ -59,6 +60,14 @@ Host app 的測試從一開始就是整合環境：config、provider 已設定�
 - Controller：`dispatchController()`，或 `runContext($ctx, [Controller::class, 'task'])`。
 - 預設 task：GET `index`、POST/PUT/PATCH `save`、DELETE `delete`。
 - 不在單元測試斷言完整 HTML；layout 與 template 用 Tier 2。
+
+## Controller 測試：模擬登入
+
+- dispatch 前模擬登入：`AbstractTestApp::$ctx->retrieve(UserService::class)->setCurrentUser($user)`。
+  - `UserService` 為 `Lyrasoft\Luna\User\UserService`。
+  - `$user->id` 不可為 null；`isLogin()` 即 `id !== null`。
+- 盡量重建 `UserService` 再注入避免影響其他測試邊界。
+- 若遇到 `#[LoginRequireApi]` 標記的 controller method，可嘗試用 Container AttributeResolver 蓋掉此 attribute 定義，或 mock 它。
 
 ## Fixture
 

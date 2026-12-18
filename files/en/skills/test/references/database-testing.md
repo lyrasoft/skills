@@ -42,17 +42,37 @@ Use `setDb($this->db)` to inject the connection into the Repository and avoid th
 
 ## Real DBMS tests (must be explicitly enabled)
 
-Applicable when tests generally need a real database connection and must test dialect-specific SQL behavior. The configured database may be dropped and recreated for each test case.
+Applicable in most cases where tests need a real database connection and must test dialect-specific SQL behavior. The configured database may be dropped and recreated for each test case.
+
+Use `Windwalker\Core\Testing\Traits\DatabaseTestTrait` as the database test trait.
 
 Rules:
 
 - Use a dedicated, disposable database. Never use a shared, staging, or production database.
-- Configure the DSN through `WINDWALKER_TEST_DB_DSN_*` in `phpunit.xml`. Leave it commented out by default
+- Configure the DSN through `WINDWALKER_TEST_DB_DSN_*` in `phpunit.xml`. Keep it commented out by default
   so the test suite remains opt-in.
 - Never run database test suites against the same database in parallel.
-- When running tests in a worktree or when multiple sub-agents run tests concurrently, each agent must append a random suffix to its test database name to avoid conflicts. Do not use sequential numbers as suffixes. Drop the test database when testing is complete.
+- When testing in a worktree or when multiple sub-agents run tests concurrently, each agent must append a random suffix to the database name to avoid conflicts. Do not use sequential numbers as suffixes. Drop the database when testing is complete.
+- Because `DatabaseTestTrait` extends `ServiceAwareTestTrait`, it can also use `make()` to create service instances.
 
-Use `Windwalker\Core\Testing\Traits\DatabaseTestTrait`: it requires an `AbstractTestApp` subclass (such as `TestApp`), migrations, and the app ORM. It drops and recreates the configured database, so use it only with a dedicated disposable database.
+### Preparing database content
+
+- Add `#[AutoMigrate]` to a test class or an individual method to force migrations to refresh and ensure that the database schema is current.
+  - During testing, migrations run lazily only the first time a location with `#[AutoMigrate]` is reached.
+  - If `#[AutoMigrate]` is present but you want to use your own migration logic, override `runMigrations()`.
+- If `#[AutoMigrate]` is not present, override `clearTables()` to clear table contents.
+  ```php
+  protected function clearTables(): void
+  {
+      static::truncateTables(
+          Flower::class,
+          Mountain::class,
+      );
+  }
+  ```
+- Override `prepareTablesBeforeClass()` to create or adjust tables before testing.
+- Override `prepareFixtures()` to prepare test data before testing.
+- To rerun migrations manually, use `TestDatabaseFixtures::reset([$dsn])`.
 
 ## Mock-based tests
 
