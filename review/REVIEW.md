@@ -15,6 +15,7 @@
 
 - [Assets 檔案管理審查指引](instructions/assets-review.instructions.md)
 - [PHP 審查指引](instructions/php-review.instructions.md)
+- [CSS / SCSS / HTML 審查指引](instructions/css-html-review.instructions.md)
 - [SQL 審查指引](instructions/sql-review.instructions.md)
 - [TypeScript 審查指引](instructions/ts-review.instructions.md)
 - [Vue 審查指引](instructions/vue-review.instructions.md)

@@ -14,7 +14,8 @@
 
 ## 品質指引
 
-風格與品質指引見 `../cs/php-code-quality.md`
+- 風格與品質指引見 `../cs/php-code-quality.md`
+- 檔案擺放、命名與組織見 `../organizing/php-service-organizing.md`
 
 ## PHP 型別反射性
 

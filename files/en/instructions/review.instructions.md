@@ -15,6 +15,17 @@
 - CSS/SCSS/HTML code quality standards `../skills/lyrasoft-best-practice/references/cs/css-code-quality.md`
 - TypeScript code quality standards `../skills/lyrasoft-best-practice/references/cs/ts-code-quality.md`
 
+## File placement, naming, and organization
+
+Check file naming, placement, and organization against the organization guidance below.
+
+- Organization and naming guide index `../skills/lyrasoft-best-practice/references/organizing/organizing-index.md`
+  - PHP code organization guide `../skills/lyrasoft-best-practice/references/organizing/php-service-organizing.md`
+  - CSS/SCSS code organization guide `../skills/lyrasoft-best-practice/references/organizing/css-scss-organizing.md`
+  - Vue code organization guide `../skills/lyrasoft-best-practice/references/organizing/vue-service-organizing.md`
+  - Vue I18n organization and naming guide `../skills/lyrasoft-best-practice/references/organizing/vuei18n-locale-key-naming.md`
+  - Windwalker I18n organization and naming guide `../skills/lyrasoft-best-practice/references/organizing/windwalker-locale-key-naming.md`
+
 ## Best practices
 
 - ORM and database operation best practices: `../skills/lyrasoft-best-practice/references/windwalker/orm-best-practices.md`

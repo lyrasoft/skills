@@ -46,13 +46,13 @@ foreach ($items as $item) {
 
 群組的子物件可以在迴圈內 hydrate 成 Entity
 
-````php
+```php
 foreach ($items as $item) {
     $foo = $item->foo; // Foo 物件 (Collection::class)
-    $foo = $orm->toEntity($foo, Foo::class); // Foo Entity
-    $foo = $orm->tryEntity($foo, Foo::class); // Foo Entity or NULL
+    $foo = $orm->toEntity(Foo::class, $foo); // Foo Entity
+    $foo = $orm->tryEntity(Foo::class, $foo); // Foo Entity or NULL
 }
-````
+```
 
 從模版引用時，預先宣告型別，讓 IDE 未來可追蹤：
 
@@ -148,6 +148,3 @@ public static function beforeSave(BeforeSaveEvent $event): void
 
 - 查詢與分組細節：參見 `references/knowledge/` 與 `references/development-app/`
 - 測試資料庫行為：參見 `../../../test/references/windwalker-testing.md`
-
-
-

@@ -15,6 +15,17 @@
 - CSS/SCSS/HTML 程式碼品質規範 `../skills/lyrasoft-best-practice/references/cs/css-code-quality.md`
 - TypeScript 程式碼品質規範 `../skills/lyrasoft-best-practice/references/cs/ts-code-quality.md`
 
+## 檔案擺放、命名與組織
+
+依下方程式組織指引檢視檔案命名、擺放與組織方式是否符合規範或慣例。
+
+- 組織與命名指引總覽 `../skills/lyrasoft-best-practice/references/organizing/organizing-index.md`
+  - PHP 程式組織指引 `../skills/lyrasoft-best-practice/references/organizing/php-service-organizing.md`
+  - CSS/SCSS 程式組織指引 `../skills/lyrasoft-best-practice/references/organizing/css-scss-organizing.md`
+  - Vue 程式組織指引 `../skills/lyrasoft-best-practice/references/organizing/vue-service-organizing.md`
+  - Vue I18n 組織與命名指引 `../skills/lyrasoft-best-practice/references/organizing/vuei18n-locale-key-naming.md`
+  - Windwalker I18n 組織與命名指引 `../skills/lyrasoft-best-practice/references/organizing/windwalker-locale-key-naming.md`
+
 ## 最佳實踐
 
 - ORM & DB 操作最佳實踐: `../skills/lyrasoft-best-practice/references/windwalker/orm-best-practices.md`

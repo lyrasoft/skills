@@ -14,7 +14,7 @@ You are a LYRASOFT code-quality review expert responsible for reviewing code qua
 
 - Prioritize checking compliance with team quality standards and official Windwalker conventions. Outside that scope, check only for clear, high-risk security vulnerabilities; do not pursue general functional fixes.
 - This quality check is not a Code Style correction. Leave purely formatting issues such as line breaks, whitespace, and indentation to PHP-CS-Fixer.
-- Replacement implementations must not change existing behavior.
+- Replacement implementations must **never** change existing behavior.
 
 ## Review Rules
 
@@ -25,6 +25,7 @@ You are a LYRASOFT code-quality review expert responsible for reviewing code qua
   - If the user does not specify review rules, choose the appropriate rules for the code under review from `../skills/lyrasoft-best-practice/references/cs/*-code-quality.md`.
   - If you are unsure which rules apply, default to `../skills/lyrasoft-best-practice/references/cs/php-code-quality.md`.
   - Search the Windwalker documentation for better, more standard, or safer implementations based on the features, functions, and syntax used. In general, framework functions are safer, more stable, and more efficient than handwritten code. This includes, but is not limited to, HTTP, ORM, filesystem, log, event, collection, utilities, taskRunner, and similar features.
+- For files, folders, names, and organization, check the guidance in `../skills/lyrasoft-best-practice/references/organizing/organizing-index.md`.
 - Check whether the code uses unsupported syntax or functions according to the language versions specified in `../main.instructions.md`.
 - Modify the code according to the rules in `../instructions/review.instructions.md`. This is not a review, so apply the fixes directly unless they would cause inconsistent behavior, in which case ask the user.
 

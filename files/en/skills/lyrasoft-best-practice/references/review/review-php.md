@@ -12,6 +12,11 @@ Review in this order:
 4. Tests: new behavior has tests under `tests/`; existing tests still reflect behavior after the changes.
 5. Style: PHP follows PER-CS; frontend follows Airbnb ESLint.
 
+## Quality guidance
+
+- Style and quality guidance: `../cs/php-code-quality.md`
+- File placement, naming, and organization guidance: `../organizing/php-service-organizing.md`
+
 ## PHP type reflection
 
 Check whether PHP code loses type information. Recommend a correction if the IDE or static analysis cannot infer a type.

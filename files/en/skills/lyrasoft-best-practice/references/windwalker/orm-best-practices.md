@@ -46,13 +46,13 @@ Documentation: [ORM Querying](https://windwalker.io/documentation/components/orm
 
 Hydrate grouped child objects as Entities inside the loop:
 
-````php
+```php
 foreach ($items as $item) {
     $foo = $item->foo; // Foo object (Collection::class)
-    $foo = $orm->toEntity($foo, Foo::class); // Foo Entity
-    $foo = $orm->tryEntity($foo, Foo::class); // Foo Entity or NULL
+    $foo = $orm->toEntity(Foo::class, $foo); // Foo Entity
+    $foo = $orm->tryEntity(Foo::class, $foo); // Foo Entity or NULL
 }
-````
+```
 
 When referencing an object from a template, declare its type in advance so the IDE can track it:
 
