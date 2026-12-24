@@ -10,39 +10,12 @@
 | 需求 | 使用 |
 | --- | --- |
 | 純邏輯，不需要資料庫 | Mocks/stubs（`createStub()` / `createMock()`） |
-| 真實 SQL/ORM 行為，不需要 host app，也不需要 DSN | `InMemoryDatabaseTestTrait`（SQLite `:memory:`） |
 | 特定方言行為（MySQL/PostgreSQL） | Core 的 `DatabaseTestTrait`，搭配專用的 DSN |
+| 真實 SQL/ORM 行為，不需要 host app，也不需要 DSN | （SQLite `:memory:`） |
 
-SQLite 與 MySQL 或 PostgreSQL 並非完全等價。當測試依賴特定方言的 SQL 或 DDL 時，
-請使用外部 DBMS。
+SQLite 與 MySQL 或 PostgreSQL 並非完全等價。當測試依賴特定方言的 SQL 或 DDL 時，請使用外部 DBMS。
 
-## 記憶體內測試（純邏輯）
-
-適用範圍: 純邏輯操作，不帶有特殊 SQL features（例如 MySQL 的 `ON DUPLICATE KEY UPDATE`、PostgreSQL 的 `RETURNING`），或 Schema 變動遷移等。
-
-使用 `Windwalker\Core\Testing\Traits\InMemoryDatabaseTestTrait`。它會在每個測試前
-開啟一個全新的 `sqlite::memory:` 連線，並在測試後中斷連線。
-覆寫 `prepareInMemoryDatabaseSchema()` 以建立資料表與植入資料列。
-
-```php
-use Windwalker\Core\Testing\Traits\InMemoryDatabaseTestTrait;
-use Windwalker\Database\DatabaseAdapter;
-
-class ExampleRepositoryTest extends TestCase
-{
-    use InMemoryDatabaseTestTrait;
-
-    protected function prepareInMemoryDatabaseSchema(DatabaseAdapter $db): void
-    {
-        $db->execute('CREATE TABLE examples (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT)');
-    }
-}
-```
-
-使用 `setDb($this->db)` 將連線注入 Repository，可避免 `DatabaseRepositoryTrait::getDb()`
-的容器查詢。
-
-## 真實 DBMS 測試（需主動啟用）
+## DBMS 測試
 
 適用範圍: 大多數情況下，測試需要真實的資料庫連線，並且需要測試特定方言的 SQL 行為，它可能會在每個 test case 刪除並重建已設定的資料庫。
 
@@ -56,6 +29,12 @@ class ExampleRepositoryTest extends TestCase
 - 絕對不要在同一個資料庫平行執行資料庫測試套件。
 - 在 worktree 內測試時，或者有多個 sub-agents 同時測試時，請每個 agent 在資料庫名稱後加上隨機碼，避免踩踏。避免使用數字序號當隨機碼，測試完成後刪除資料庫。
 - `DatabaseTestTrait` 繼承 `ServiceAwareTestTrait` 所以也可以用 `make()` 來建立服務實例。
+
+### 記憶體內測試（純邏輯）
+
+- 適用範圍: 純邏輯操作，不帶有特殊 SQL features（例如 MySQL 的 `ON DUPLICATE KEY UPDATE`、PostgreSQL 的 `RETURNING`），或 Schema 變動遷移等。
+- 使用 `DatabaseTestTrait` 搭配 `getDbDsn()` 回傳 `sqlite::memory:`，即可在記憶體內建立資料庫連線。可使用 `AutoMigrate` 重建資料表或覆蓋 `prepareTablesBeforeClass()` 來建立資料表。
+- 使用 SQLite 時，依然要避免純手工寫 SQL，盡量使用 ORM、Query Builder 或 Table Schema 管理器。
 
 ### 資料庫內容準備
 

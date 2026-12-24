@@ -10,37 +10,13 @@ The project depends on `windwalker/core`, so its traits can be used directly in 
 | Need | Use |
 | --- | --- |
 | Pure logic, no database needed | Mocks/stubs (`createStub()` / `createMock()`) |
-| Real SQL/ORM behavior, no host app or DSN needed | `InMemoryDatabaseTestTrait` (SQLite `:memory:`) |
 | Behavior specific to a dialect (MySQL/PostgreSQL) | Core's `DatabaseTestTrait` with a dedicated DSN |
+| Real SQL/ORM behavior, no host app or DSN needed | (SQLite `:memory:`) |
 
 SQLite is not fully equivalent to MySQL or PostgreSQL. When a test depends on dialect-specific SQL or DDL,
 use an external DBMS.
 
-## In-memory tests (pure logic)
-
-Applicable to pure logical operations without special SQL features (such as MySQL's `ON DUPLICATE KEY UPDATE` or PostgreSQL's `RETURNING`), or schema-changing migrations.
-
-Use `Windwalker\Core\Testing\Traits\InMemoryDatabaseTestTrait`. It opens a new `sqlite::memory:` connection before each test
-and disconnects it afterward. Override `prepareInMemoryDatabaseSchema()` to create tables and insert rows.
-
-```php
-use Windwalker\Core\Testing\Traits\InMemoryDatabaseTestTrait;
-use Windwalker\Database\DatabaseAdapter;
-
-class ExampleRepositoryTest extends TestCase
-{
-    use InMemoryDatabaseTestTrait;
-
-    protected function prepareInMemoryDatabaseSchema(DatabaseAdapter $db): void
-    {
-        $db->execute('CREATE TABLE examples (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT)');
-    }
-}
-```
-
-Use `setDb($this->db)` to inject the connection into the Repository and avoid the container lookup in `DatabaseRepositoryTrait::getDb()`.
-
-## Real DBMS tests (must be explicitly enabled)
+## DBMS tests
 
 Applicable in most cases where tests need a real database connection and must test dialect-specific SQL behavior. The configured database may be dropped and recreated for each test case.
 
@@ -54,6 +30,12 @@ Rules:
 - Never run database test suites against the same database in parallel.
 - When testing in a worktree or when multiple sub-agents run tests concurrently, each agent must append a random suffix to the database name to avoid conflicts. Do not use sequential numbers as suffixes. Drop the database when testing is complete.
 - Because `DatabaseTestTrait` extends `ServiceAwareTestTrait`, it can also use `make()` to create service instances.
+
+### In-memory tests (pure logic)
+
+- Applicable to pure logical operations without special SQL features (such as MySQL's `ON DUPLICATE KEY UPDATE` or PostgreSQL's `RETURNING`), or schema-changing migrations.
+- Use `DatabaseTestTrait` with `getDbDsn()` to return `sqlite::memory:` and create an in-memory database connection. Use `AutoMigrate` to rebuild tables or override `prepareTablesBeforeClass()` to create tables.
+- When using SQLite, still avoid hand-written SQL and use the ORM, Query Builder, or Table Schema manager instead.
 
 ### Preparing database content
 
