@@ -118,7 +118,7 @@ if ($bar) {
 
 ## 避免在型別不清時進行操作
 
-確保大多數物件或 assoc array 的屬性可以被追蹤與識別。
+確保大多數物件或 assoc array 的屬性可以被追蹤與識別，型別語法優先用純 phpdoc -> psalm。
 
 ```php
 // PHP 部分善用 phpdoc

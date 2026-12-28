@@ -118,7 +118,7 @@ if ($bar) {
 
 ## Avoid operations when types are unclear
 
-Ensure that the properties of most objects or associative arrays can be tracked and identified.
+Ensure that the properties of most objects or associative arrays can be tracked and identified. Prefer plain PHPDoc for type syntax, such as Psalm-compatible PHPDoc.
 
 ```php
 // In PHP, use PHPDoc where appropriate

@@ -8,7 +8,9 @@ These rules apply only when the task runs in a git worktree (worktree isolation 
 - **Naming**: when starting a new task in worktree mode, first ask the user whether they want a custom worktree / branch name, then create it. If the user has no preference, name it automatically from the task.
 - **Commit every change**: after completing each change, commit directly inside the worktree with a concise commit message that describes the changes; do not leave uncommitted work.
   - Do not push to the remote or update an existing PR immediately unless the user explicitly asks you to.
+  - When a commit is made, report the commit result or SHA. If no commit was made, explain why to avoid making the user think no commit happened and repeat the instruction.
 - **Merging**: when the user asks to merge the worktree into the current working branch, write the commit message yourself from the actual changes unless the user provides a preference or instructions.
+- **Pushing**: after the user asks to push, push to the remote branch without waiting for remote CI to complete.
 - **Continue working**: after a merge, if the user gives further instructions, keep working in the same worktree and commit each change. Merge it again only when the user requests it.
 - **Database tests**: when a task requires database tests, first check whether the working branch environment already has a running database (local or Docker). If it does, use it directly and refer to [Database testing](../skills/test/references/database-testing.md).
   - When running tests in a worktree or when multiple sub-agents run tests concurrently, each agent must append a random suffix to its test database name to avoid conflicts. Do not use sequential numbers as suffixes. Drop the test database when testing is complete.
