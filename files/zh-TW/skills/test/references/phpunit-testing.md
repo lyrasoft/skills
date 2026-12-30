@@ -99,7 +99,7 @@ $mock->expects($this->once())->method('foo');
   會被回報為 notice，請改用 `createStub()`。
 - 多介面 double 使用 `createStubForIntersectionOfInterfaces()` / `createMockForIntersectionOfInterfaces()`。
 - 使用 `willReturnCallback()`、`willReturnOnConsecutiveCalls()` 或 `willReturnMap()`；`withConsecutive()` 已不存在。
-- 不要使用 `setMethods()`、`addMethods()` 或 `onlyMethods()`；請改為 mock 介面或抽出協作者。
+- 使用 `setMethods()`、`addMethods()` 或 `onlyMethods()` 或注入 mock/stub 協作者以避免邊界擴大，除非當下在進行整合測試。
 - 單純的值物件優先使用匿名類別或小型具名測試 stub。
 
 ```php

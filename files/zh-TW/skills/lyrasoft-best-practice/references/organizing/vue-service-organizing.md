@@ -22,7 +22,7 @@
 | Store | `*.store.ts`（如 `auth.store.ts`） | 全域變數，只放 getter / setter 與資料轉換，不含業務邏輯（register / login / create / delete、呼叫遠端 API 屬於 controller / service） |
 | Service | `useFlowerService.ts`、`flower.service.ts` | 商業邏輯、API 呼叫、單一項目 CRUD，會被多處重用 |
 | Controller | `useFlowerController.ts`、`flower.controller.ts` | 頁面跳轉、呼叫 API 前的資料整理，可組合多個 service；API 回應後透過 store setter 寫入；中小型專案可省略 Service |
-| 散裝函式 | `flower.ts`、`unit.converters.ts`、`currency.formatters.ts` | 無狀態、無 storage 的純函式集合；小寫 kebab-case 或複數名詞 |
+| 散裝函式 | `flower.ts`、`tag-display.helpers.ts`、`currency.formatters.ts` | 無狀態、無 storage 的純函式集合；小寫 kebab-case 或複數名詞 |
 | 過渡用 class | `main.controller.ts`、`user.service.ts` | 仍為 class 的檔案，未來不應再新增 |
 
 - 無狀態、`use` 開頭的簡單函式（如 `useScrollToTop(root)`）可放散裝函式檔案
@@ -64,7 +64,7 @@ src/
 │   ├── api/          （useApiFetcher / createApiState）
 │   └── auth/         （useAuthStore / useUser）
 ├── features/
-│   ├── project/      （useProjectcontroller / useProjectPresenter / project.helpers.ts）
+│   ├── project/      （useProjectcontroller / useProjectPresenter / project-display.helpers.ts）
 │   └── task/         （useTaskComposer / useTaskScroller / useTaskController）
 └── shared/
     ├── currency/     （useCurrency / currency.formatter.ts / v-currency.ts）

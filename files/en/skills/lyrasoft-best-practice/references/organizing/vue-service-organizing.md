@@ -22,7 +22,7 @@
 | Store | `*.store.ts` (such as `auth.store.ts`) | Global variables; contains only getters / setters and data conversion, not business logic (register / login / create / delete, or remote API calls belong in a controller / service). |
 | Service | `useFlowerService.ts`, `flower.service.ts` | Business logic, API calls, and CRUD for an individual item; reused from multiple places. |
 | Controller | `useFlowerController.ts`, `flower.controller.ts` | Page navigation and data preparation before API calls; can compose multiple services. After an API response, writes to the store through a setter. Small and medium projects may omit a Service. |
-| Miscellaneous functions | `flower.ts`, `unit.converters.ts`, `currency.formatters.ts` | Collections of stateless pure functions without storage; use lowercase kebab-case or plural nouns. |
+| Miscellaneous functions | `flower.ts`, `tag-display.helpers.ts`, `currency.formatters.ts` | Collections of stateless pure functions without storage; use lowercase kebab-case or plural nouns. |
 | Transitional classes | `main.controller.ts`, `user.service.ts` | Files that are still classes; do not add more of these in the future. |
 
 - A simple stateless function starting with `use` (such as `useScrollToTop(root)`) can go in a miscellaneous functions file.
@@ -64,7 +64,7 @@ src/
 │   ├── api/          （useApiFetcher / createApiState）
 │   └── auth/         （useAuthStore / useUser）
 ├── features/
-│   ├── project/      （useProjectcontroller / useProjectPresenter / project.helpers.ts）
+│   ├── project/      （useProjectcontroller / useProjectPresenter / project-display.helpers.ts）
 │   └── task/         （useTaskComposer / useTaskScroller / useTaskController）
 └── shared/
     ├── currency/     （useCurrency / currency.formatter.ts / v-currency.ts）

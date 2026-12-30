@@ -99,7 +99,7 @@ Use the PHPUnit 13 API:
 - Use `$this->createMock(Foo::class)` only when the test verifies interactions (such as `expects($this->once())`). A mock without `expects()` will produce a notice; use `createStub()` instead.
 - For a double implementing multiple interfaces, use `createStubForIntersectionOfInterfaces()` / `createMockForIntersectionOfInterfaces()`.
 - Use `willReturnCallback()`, `willReturnOnConsecutiveCalls()`, or `willReturnMap()`; `withConsecutive()` no longer exists.
-- Do not use `setMethods()`, `addMethods()`, or `onlyMethods()`; mock an interface or extract a collaborator instead.
+- Use `setMethods()`, `addMethods()`, or `onlyMethods()` or inject mock/stub collaborators to avoid broadening boundaries, unless performing integration testing.
 - For simple value objects, prefer an anonymous class or a small named test stub.
 
 ```php
