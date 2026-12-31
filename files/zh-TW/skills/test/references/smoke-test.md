@@ -1,4 +1,4 @@
-# Smoke Test 與暫存執行檔
+# Smoke Test 與 Scratch Test
 
 ## 適用範圍
 
@@ -6,17 +6,16 @@
 - 需要宿主應用程式的 runtime 或服務時使用
 - PHPUnit 撰寫與覆蓋率規則：見測試指引
 
-## 暫存檔案
+## Scratch Test 暫存檔案
 
-- 位置：repository 的 `tmp/`（勿放在根目錄或 `www/`）
-- 忽略規則：`tmp/.gitignore`（保留目錄設定檔）
-- 檔名：使用獨特名稱，例如 `tmp/smoke-schedule.php`
+- 位置：repository 的 `tmp/`（勿放在根目錄或 `www/`），確保不被 git 追蹤
+- 檔名：使用任務名為子目錄，獨特檔案名稱，例如 `tmp/xxx/smoke-schedule.php`
 - 清理：只刪除本次檢查建立的檔案，勿清空整個 `tmp/`
 
-## 指令探索與產生
+## 命令列程式
 
-- 執行位置：repository 根目錄
-- 指令列表：`php windwalker list`、`php windwalker help exec`、`php windwalker g`
+- 可建立 Windwalker Command 程式執行臨時性測試或資料轉換。
+- 指令列表：`php windwalker g command {CommandName}`
 - 產生器說明：`--about`（勿用 `-h`，那是外層 generator 的說明）
 - command 預設輸出：`src/Command/`；`--ns` 只改 namespace，`--dir` 改輸出目錄
 - 自動註冊：`--auto-register <name>`，寫入 `resources/registry/commands.php`
